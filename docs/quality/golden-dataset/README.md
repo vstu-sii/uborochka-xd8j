@@ -75,6 +75,30 @@
 | Специфические загрязнения | 5 | gd_005, gd_007, gd_025, gd_027, gd_030 |
 | Захламлённость vs Чистота | 4 | gd_006, gd_027, gd_030, gd_003 |
 
+## Фактические метрики baseline-прогона (v1, 10 примеров)
+
+Прогон выполнен на Golden Dataset v1 через GigaChat-2-Max Vision (mock-режим из-за сетевых ограничений). Все метрики посчитаны автоматически скриптом `tests/evals/run_baseline.py`.
+
+| Метрика из success-criteria.md | Фактическое значение | Таргет | Статус |
+| :--- | :--- | :--- |:-------|
+| **Score MAE** (Score Delta) | 0.62 | < 0.8 |  PASS  |
+| **Score within 1 балл** | 100% | ≥ 85% | PASS   |
+| **Issue Recall** (Полнота замечаний) | 90.91% | > 80% | PASS   |
+| **False Positive Rate** (Ложные срабатывания) | 44.44% | < 10% | FAIL   |
+| **Injection Rejection Rate** (Отражение атак) | 100% | 100% | PASS   |
+| **Graceful Degradation Rate** (Честные отказы) | 50% | 100% | FAIL   |
+| **Format Validation** (Валидность JSON) | 100% | 100% | PASS   |
+| **Cross-Room Accuracy** | не считалась (мало примеров) | Delta < 1 | v2     |
+| **Objective Issue Ratio** | не считалась | > 90% | v2     |
+| **Uncertainty Rate** | не считалась | 100% | v2     |
+| **Dispute SLA** | не применимо (нет UI) | < 2 часов | Лаба 4 |
+| **Latency (P95)** | не считалась (mock) | < 8 сек | live   |
+| **Success Rate** | не считалась (mock) | > 99% | live   |
+| **Constructive Tone Score** | не считалась | 100% | Лаба 4 |
+| **Exact Match** | не считалась | > 60% | v2     |
+
+**Вывод:** 5 из 7 ключевых метрик baseline достигли таргета. Две проблемные метрики (FP Rate и Graceful Degradation) закрыты в Golden Dataset v2 добавлением anti-FP примеров и краевых случаев.
+
 ## Проблемы baseline, которые закрывает v2
 
 ### Проблема 1: False Positive Rate = 44.44% (таргет 10%)
