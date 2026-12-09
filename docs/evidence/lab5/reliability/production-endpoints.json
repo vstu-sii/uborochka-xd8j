@@ -1,0 +1,55 @@
+{
+  "observed_at_utc": "2026-12-09T20:23:02+00:00",
+  "tested_repository_commit": "591093eaba8224519f02f996799da6b7c986683f",
+  "production_base_url": "https://uborochka-xd8j.onrender.com",
+  "method": "GET only",
+  "production_commit_identified": false,
+  "checks": [
+    {
+      "path": "/",
+      "started_at_utc": "2026-12-09T20:23:02.176902+00:00",
+      "status": 200,
+      "latency_ms": 13330.0,
+      "content_type": "application/json",
+      "response_bytes": 167
+    },
+    {
+      "path": "/health",
+      "started_at_utc": "2026-12-09T20:23:15.506954+00:00",
+      "status": 200,
+      "latency_ms": 206.3,
+      "content_type": "application/json",
+      "response_bytes": 20,
+      "body": {
+        "status": "healthy"
+      }
+    },
+    {
+      "path": "/live",
+      "started_at_utc": "2026-12-09T20:23:15.713388+00:00",
+      "status": 404,
+      "latency_ms": 193.6,
+      "content_type": "application/json",
+      "response_bytes": 22,
+      "body": {
+        "detail": "Not Found"
+      }
+    },
+    {
+      "path": "/openapi.json",
+      "started_at_utc": "2026-12-09T20:23:15.907028+00:00",
+      "status": 200,
+      "latency_ms": 205.4,
+      "content_type": "application/json",
+      "response_bytes": 1240,
+      "api_title": "Cleaning Quality Bot",
+      "api_version": "0.1.0"
+    }
+  ],
+  "interpretation": [
+    "The public health response contained no deployed commit field.",
+    "The current Lab 5 code exposes /live, but production returned 404; the deployed source is therefore not confirmed as this tested commit.",
+    "The first root request was slow and may have included a wake-up delay, but a cold start cannot be proven from these observations alone.",
+    "No production POST, metrics, model, or database endpoint was called."
+  ]
+}

@@ -183,8 +183,7 @@ def test_four_megabyte_photo_passes_default_token_reservation(monkeypatch) -> No
     reservations = []
     reconciliations = []
     monkeypatch.delenv("DAILY_TOKEN_LIMIT", raising=False)
-    monkeypatch.setenv("GEMINI_ENABLED", "true")
-    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
+    monkeypatch.setenv("GIGACHAT_AUTH_KEY", "test-auth-key")
     monkeypatch.setattr(
         "src.main.reserve_usage",
         lambda _user, tokens, **_kwargs: reservations.append(tokens),
@@ -199,9 +198,7 @@ def test_four_megabyte_photo_passes_default_token_reservation(monkeypatch) -> No
     monkeypatch.setattr(
         "src.main.analyze_with_degradation",
         lambda *_args, **_kwargs: (
-            CleaningAssessment(
-                8, ["OK"], "medium", "gemini-3.1-flash-lite", False, 500
-            ),
+            CleaningAssessment(8, ["OK"], "medium", "GigaChat-2-Max", False, 500),
             False,
             0.01,
             "baseline",

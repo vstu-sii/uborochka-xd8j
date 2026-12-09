@@ -1,0 +1,51 @@
+services:
+  app:
+    env_file: !override
+      - path: /dev/null
+        required: true
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    environment:
+      APP_ENV: staging
+      DATABASE_URL: postgresql://uborochka:uborochka@host.docker.internal:5432/uborochka
+      GIGACHAT_AUTH_KEY: ""
+      GIGACHAT_MODEL: GigaChat-2-Max
+      INSPECTION_API_KEY: ""
+      AUTHORIZED_USER_IDS: ""
+      DAILY_REQUEST_LIMIT: ${LOAD_DAILY_REQUEST_LIMIT:-1000000}
+      DAILY_TOKEN_LIMIT: ${LOAD_DAILY_TOKEN_LIMIT:-1000000000}
+      MONTHLY_BUDGET_USD: ${LOAD_MONTHLY_BUDGET_USD:-1000}
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://host.docker.internal:4317
+    volumes:
+      - ./tests/load:/app/tests/load:ro
+
+  migrate:
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    environment:
+      DATABASE_URL: postgresql://uborochka:uborochka@host.docker.internal:5432/uborochka
+
+  prometheus:
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    volumes: !override
+      - ./tests/load/prometheus.codespaces.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+
+  alloy:
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    volumes: !override
+      - ./tests/load/alloy.codespaces.alloy:/etc/alloy/config.alloy:ro
+      - /var/lib/docker/containers:/var/lib/docker/containers:ro
+      - alloy_data:/var/lib/alloy/data
+
+  grafana:
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    volumes: !override
+      - grafana_data:/var/lib/grafana
+      - ./tests/load/grafana-datasources.codespaces.yml:/etc/grafana/provisioning/datasources/datasources.yml:ro
+      - ./monitoring/grafana/provisioning/dashboards:/etc/grafana/provisioning/dashboards:ro
+      - ./monitoring/grafana/provisioning/alerting:/etc/grafana/provisioning/alerting:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro

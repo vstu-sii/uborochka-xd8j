@@ -1,0 +1,119 @@
+{
+  "scenario": "reliability-mock-token-increase",
+  "created_at_utc": "2026-12-09T20:29:38.593776+00:00",
+  "tested_commit": "591093eaba8224519f02f996799da6b7c986683f",
+  "system": {
+    "python": "3.14.2",
+    "platform": "Linux-6.8.0-1070-azure-x86_64-with-glibc2.39",
+    "logical_cpu_count": 2
+  },
+  "runner": {
+    "base_url": "http://127.0.0.1:8000",
+    "think_time_seconds": 0.0,
+    "request_timeout_seconds": 15,
+    "slo_p95_seconds": 2.0,
+    "slo_error_percent": 1.0,
+    "docker_project": "lab5reliability",
+    "image": "synthetic Pillow ImageEffect.noise, PNG, 320x320",
+    "image_bytes": 147006,
+    "max_requests_per_stage": 1
+  },
+  "stages": [
+    {
+      "users": 1,
+      "duration_target_seconds": 3.0,
+      "duration_actual_seconds": 2.1,
+      "start_time_utc": "2026-12-09T20:29:36.419462+00:00",
+      "image_width": 320,
+      "image_height": 320,
+      "image_bytes": 147130,
+      "request_count": 1,
+      "successful": 1,
+      "rate_limited_429": 0,
+      "http_5xx": 0,
+      "timeouts": 0,
+      "transport_errors": 0,
+      "unexpected_errors": 0,
+      "unexpected_error_percent": 0.0,
+      "rps": 0.4762326236846854,
+      "mean_latency_ms": 164.04416399927868,
+      "p50_ms": 164.04416399927868,
+      "p95_ms": 164.04416399927868,
+      "p99_ms": 164.04416399927868,
+      "http_statuses": {
+        "200": 1
+      },
+      "errors": {},
+      "providers": {
+        "gigachat": 1
+      },
+      "models": {
+        "GigaChat-2-Max": 1
+      },
+      "degraded_responses": 0,
+      "max_in_flight": 1,
+      "docker_stats_samples": [
+        {
+          "container": "lab5reliability-app-1",
+          "cpu_percent": 0.55,
+          "memory_bytes": 72697774,
+          "memory_usage": "69.33MiB",
+          "memory_percent": 0.87
+        },
+        {
+          "container": "lab5reliability-db-1",
+          "cpu_percent": 4.14,
+          "memory_bytes": 46389002,
+          "memory_usage": "44.24MiB",
+          "memory_percent": 0.56
+        }
+      ],
+      "postgres_before": {
+        "numbackends": 1,
+        "xact_commit": 210,
+        "xact_rollback": 1,
+        "blocks_hit": 26229,
+        "blocks_read": 267,
+        "deadlocks": 0
+      },
+      "postgres_after": {
+        "numbackends": 1,
+        "xact_commit": 220,
+        "xact_rollback": 1,
+        "blocks_hit": 27885,
+        "blocks_read": 267,
+        "deadlocks": 0
+      },
+      "postgres_delta": {
+        "xact_commit": 10,
+        "xact_rollback": 0,
+        "blocks_hit": 1656,
+        "blocks_read": 0,
+        "deadlocks": 0
+      },
+      "time_buckets": [
+        {
+          "bucket_start_seconds": 0,
+          "requests": 1,
+          "rps": 0.2,
+          "successful": 1,
+          "rate_limited_429": 0,
+          "http_5xx": 0,
+          "p95_ms": 164.04416399927868
+        }
+      ]
+    }
+  ],
+  "resource_summary": {
+    "lab5reliability-app-1": {
+      "max_cpu_percent": 0.55,
+      "max_memory_bytes": 72697774,
+      "max_memory_usage": "69.33MiB"
+    },
+    "lab5reliability-db-1": {
+      "max_cpu_percent": 4.14,
+      "max_memory_bytes": 46389002,
+      "max_memory_usage": "44.24MiB"
+    }
+  }
+}

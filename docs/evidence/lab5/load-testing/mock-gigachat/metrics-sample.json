@@ -1,0 +1,21 @@
+{
+  "source": "Direct /metrics scrape and Prometheus /api/v1/query after the recorded mock suite",
+  "prometheus_target": {
+    "job": "uborochka",
+    "health": "up"
+  },
+  "observed_metrics": {
+    "model_calls_total": {
+      "provider": "gigachat",
+      "model": "GigaChat-2-Max",
+      "degraded": "false",
+      "value": 1645
+    },
+    "model_tokens_total": {
+      "provider": "gigachat",
+      "model": "GigaChat-2-Max",
+      "value": 60865
+    }
+  },
+  "note": "The provider was a local mock; these are instrumentation checks, not GigaChat usage."
+}

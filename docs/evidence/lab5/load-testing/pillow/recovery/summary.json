@@ -1,0 +1,271 @@
+{
+  "scenario": "pillow-recovery-after-50",
+  "created_at_utc": "2026-12-09T19:06:42.823354+00:00",
+  "tested_commit": "75455b0cd84a7986659b787ae99b2a977fc6c650",
+  "system": {
+    "python": "3.14.2",
+    "platform": "Linux-6.8.0-1070-azure-x86_64-with-glibc2.39",
+    "logical_cpu_count": 2
+  },
+  "runner": {
+    "base_url": "http://127.0.0.1:8000",
+    "think_time_seconds": 0.5,
+    "request_timeout_seconds": 15.0,
+    "slo_p95_seconds": 2.0,
+    "slo_error_percent": 1.0,
+    "docker_project": "lab5load-fallback",
+    "image": "synthetic Pillow ImageEffect.noise, PNG, 320x320",
+    "image_bytes": 147006,
+    "max_requests_per_stage": null
+  },
+  "stages": [
+    {
+      "users": 5,
+      "duration_target_seconds": 30.0,
+      "duration_actual_seconds": 30.549,
+      "start_time_utc": "2026-12-09T19:06:12.102856+00:00",
+      "image_width": 320,
+      "image_height": 320,
+      "image_bytes": 147130,
+      "request_count": 236,
+      "successful": 236,
+      "rate_limited_429": 0,
+      "http_5xx": 0,
+      "timeouts": 0,
+      "transport_errors": 0,
+      "unexpected_errors": 0,
+      "unexpected_error_percent": 0.0,
+      "rps": 7.725366414160061,
+      "mean_latency_ms": 136.45542366949655,
+      "p50_ms": 93.15483200043673,
+      "p95_ms": 329.1794340002525,
+      "p99_ms": 361.165925000023,
+      "http_statuses": {
+        "200": 236
+      },
+      "errors": {},
+      "providers": {
+        "baseline": 236
+      },
+      "models": {
+        "baseline-heuristic-v1": 236
+      },
+      "degraded_responses": 0,
+      "max_in_flight": 5,
+      "docker_stats_samples": [
+        {
+          "container": "lab5load-fallback-app-1",
+          "cpu_percent": 22.15,
+          "memory_bytes": 85731573,
+          "memory_usage": "81.76MiB",
+          "memory_percent": 1.03
+        },
+        {
+          "container": "lab5load-fallback-db-1",
+          "cpu_percent": 27.29,
+          "memory_bytes": 43065016,
+          "memory_usage": "41.07MiB",
+          "memory_percent": 0.52
+        },
+        {
+          "container": "lab5load-fallback-app-1",
+          "cpu_percent": 24.19,
+          "memory_bytes": 85091942,
+          "memory_usage": "81.15MiB",
+          "memory_percent": 1.02
+        },
+        {
+          "container": "lab5load-fallback-db-1",
+          "cpu_percent": 33.69,
+          "memory_bytes": 44847595,
+          "memory_usage": "42.77MiB",
+          "memory_percent": 0.54
+        },
+        {
+          "container": "lab5load-fallback-app-1",
+          "cpu_percent": 25.09,
+          "memory_bytes": 85584773,
+          "memory_usage": "81.62MiB",
+          "memory_percent": 1.03
+        },
+        {
+          "container": "lab5load-fallback-db-1",
+          "cpu_percent": 33.51,
+          "memory_bytes": 44218449,
+          "memory_usage": "42.17MiB",
+          "memory_percent": 0.53
+        },
+        {
+          "container": "lab5load-fallback-app-1",
+          "cpu_percent": 23.05,
+          "memory_bytes": 85941288,
+          "memory_usage": "81.96MiB",
+          "memory_percent": 1.03
+        },
+        {
+          "container": "lab5load-fallback-db-1",
+          "cpu_percent": 31.46,
+          "memory_bytes": 41397780,
+          "memory_usage": "39.48MiB",
+          "memory_percent": 0.5
+        },
+        {
+          "container": "lab5load-fallback-app-1",
+          "cpu_percent": 18.53,
+          "memory_bytes": 85406515,
+          "memory_usage": "81.45MiB",
+          "memory_percent": 1.03
+        },
+        {
+          "container": "lab5load-fallback-db-1",
+          "cpu_percent": 31.1,
+          "memory_bytes": 43232788,
+          "memory_usage": "41.23MiB",
+          "memory_percent": 0.52
+        },
+        {
+          "container": "lab5load-fallback-app-1",
+          "cpu_percent": 29.47,
+          "memory_bytes": 85857402,
+          "memory_usage": "81.88MiB",
+          "memory_percent": 1.03
+        },
+        {
+          "container": "lab5load-fallback-db-1",
+          "cpu_percent": 27.86,
+          "memory_bytes": 42477813,
+          "memory_usage": "40.51MiB",
+          "memory_percent": 0.51
+        },
+        {
+          "container": "lab5load-fallback-app-1",
+          "cpu_percent": 29.25,
+          "memory_bytes": 86004203,
+          "memory_usage": "82.02MiB",
+          "memory_percent": 1.03
+        },
+        {
+          "container": "lab5load-fallback-db-1",
+          "cpu_percent": 34.53,
+          "memory_bytes": 41576038,
+          "memory_usage": "39.65MiB",
+          "memory_percent": 0.5
+        },
+        {
+          "container": "lab5load-fallback-app-1",
+          "cpu_percent": 38.73,
+          "memory_bytes": 86109061,
+          "memory_usage": "82.12MiB",
+          "memory_percent": 1.03
+        },
+        {
+          "container": "lab5load-fallback-db-1",
+          "cpu_percent": 32.17,
+          "memory_bytes": 42656071,
+          "memory_usage": "40.68MiB",
+          "memory_percent": 0.51
+        }
+      ],
+      "postgres_before": {
+        "numbackends": 1,
+        "xact_commit": 26380,
+        "xact_rollback": 0,
+        "blocks_hit": 4550347,
+        "blocks_read": 274,
+        "deadlocks": 0
+      },
+      "postgres_after": {
+        "numbackends": 1,
+        "xact_commit": 28288,
+        "xact_rollback": 0,
+        "blocks_hit": 4879172,
+        "blocks_read": 274,
+        "deadlocks": 0
+      },
+      "postgres_delta": {
+        "xact_commit": 1908,
+        "xact_rollback": 0,
+        "blocks_hit": 328825,
+        "blocks_read": 0,
+        "deadlocks": 0
+      },
+      "time_buckets": [
+        {
+          "bucket_start_seconds": 0,
+          "requests": 33,
+          "rps": 6.6,
+          "successful": 33,
+          "rate_limited_429": 0,
+          "http_5xx": 0,
+          "p95_ms": 361.165925000023
+        },
+        {
+          "bucket_start_seconds": 5,
+          "requests": 38,
+          "rps": 7.6,
+          "successful": 38,
+          "rate_limited_429": 0,
+          "http_5xx": 0,
+          "p95_ms": 267.8738380000141
+        },
+        {
+          "bucket_start_seconds": 10,
+          "requests": 42,
+          "rps": 8.4,
+          "successful": 42,
+          "rate_limited_429": 0,
+          "http_5xx": 0,
+          "p95_ms": 167.82051199970738
+        },
+        {
+          "bucket_start_seconds": 15,
+          "requests": 37,
+          "rps": 7.4,
+          "successful": 37,
+          "rate_limited_429": 0,
+          "http_5xx": 0,
+          "p95_ms": 352.6992010001777
+        },
+        {
+          "bucket_start_seconds": 20,
+          "requests": 43,
+          "rps": 8.6,
+          "successful": 43,
+          "rate_limited_429": 0,
+          "http_5xx": 0,
+          "p95_ms": 188.6011780006811
+        },
+        {
+          "bucket_start_seconds": 25,
+          "requests": 42,
+          "rps": 8.4,
+          "successful": 42,
+          "rate_limited_429": 0,
+          "http_5xx": 0,
+          "p95_ms": 197.7593909996358
+        },
+        {
+          "bucket_start_seconds": 30,
+          "requests": 1,
+          "rps": 0.2,
+          "successful": 1,
+          "rate_limited_429": 0,
+          "http_5xx": 0,
+          "p95_ms": 67.97644500056776
+        }
+      ]
+    }
+  ],
+  "resource_summary": {
+    "lab5load-fallback-app-1": {
+      "max_cpu_percent": 38.73,
+      "max_memory_bytes": 86109061,
+      "max_memory_usage": "82.12MiB"
+    },
+    "lab5load-fallback-db-1": {
+      "max_cpu_percent": 34.53,
+      "max_memory_bytes": 44847595,
+      "max_memory_usage": "42.77MiB"
+    }
+  }
+}

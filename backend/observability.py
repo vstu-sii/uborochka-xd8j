@@ -23,6 +23,20 @@ MODEL_TOKENS_TOTAL = Counter(
     "Tokens processed by provider and model",
     ["provider", "model"],
 )
+MODEL_PROVIDER_FAILURES_TOTAL = Counter(
+    "model_provider_failures_total",
+    "Model provider failures by provider, model, and reason",
+    ["provider", "model", "reason"],
+)
+MODEL_FALLBACK_FAILURES_TOTAL = Counter(
+    "model_fallback_failures_total",
+    "Failures of the configured baseline fallback",
+)
+DATABASE_ERRORS_TOTAL = Counter(
+    "database_errors_total",
+    "Database errors by application operation",
+    ["operation"],
+)
 LIMIT_TRIGGERS_TOTAL = Counter(
     "limit_triggers_total", "User usage limits reached", ["limit"]
 )

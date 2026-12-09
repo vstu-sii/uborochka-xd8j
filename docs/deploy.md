@@ -14,8 +14,8 @@ manual migration step. The service must have a reachable PostgreSQL
 3. Configure the production `DATABASE_URL`, usage limits, and other required
    environment variables from `.env.example` in Render. Set `APP_ENV=production`
    and a private `INSPECTION_API_KEY`; optionally constrain identities with
-   `AUTHORIZED_USER_IDS`. For model integration, keep `GEMINI_ENABLED=false`
-   unless a valid `GEMINI_API_KEY` is configured.
+   `AUTHORIZED_USER_IDS`. Without `GIGACHAT_AUTH_KEY`, the application uses its
+   local Pillow baseline; configure that secret to enable GigaChat-2-Max.
 4. In the service's **Settings → Auto-Deploy**, select **Off**. GitHub Actions
    is the only deploy trigger; leaving Render auto-deploy on causes duplicate
    builds/deploys.

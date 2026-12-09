@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420">
+<rect width="100%" height="100%" fill="white"/>
+<text x="78" y="30" font-family="sans-serif" font-size="18" font-weight="bold">Requests per second vs concurrent users</text>
+<line x1="78" y1="356" x2="770" y2="356" stroke="#444"/>
+<line x1="78" y1="58" x2="78" y2="356" stroke="#444"/>
+<text x="400.0" y="402" text-anchor="middle" font-family="sans-serif" font-size="14">Concurrent users</text>
+<text x="20" y="210.0" text-anchor="middle" transform="rotate(-90 20 210.0)" font-family="sans-serif" font-size="14">Requests per second</text>
+<line x1="78" y1="356.0" x2="770" y2="356.0" stroke="#e5e7eb"/>
+<text x="70" y="360.0" text-anchor="end" font-family="sans-serif" font-size="11">0.0</text>
+<line x1="78" y1="281.5" x2="770" y2="281.5" stroke="#e5e7eb"/>
+<text x="70" y="285.5" text-anchor="end" font-family="sans-serif" font-size="11">4.1</text>
+<line x1="78" y1="207.0" x2="770" y2="207.0" stroke="#e5e7eb"/>
+<text x="70" y="211.0" text-anchor="end" font-family="sans-serif" font-size="11">8.3</text>
+<line x1="78" y1="132.5" x2="770" y2="132.5" stroke="#e5e7eb"/>
+<text x="70" y="136.5" text-anchor="end" font-family="sans-serif" font-size="11">12.4</text>
+<line x1="78" y1="58.0" x2="770" y2="58.0" stroke="#e5e7eb"/>
+<text x="70" y="62.0" text-anchor="end" font-family="sans-serif" font-size="11">16.5</text>
+<polyline points="78.0,324.8 134.5,203.1 205.1,116.1 416.9,96.9 770.0,102.7" fill="none" stroke="#2563eb" stroke-width="3"/>
+<circle cx="78.0" cy="324.8" r="4" fill="#2563eb"/>
+<circle cx="134.5" cy="203.1" r="4" fill="#2563eb"/>
+<circle cx="205.1" cy="116.1" r="4" fill="#2563eb"/>
+<circle cx="416.9" cy="96.9" r="4" fill="#2563eb"/>
+<circle cx="770.0" cy="102.7" r="4" fill="#2563eb"/>
+<text x="94" y="378" fill="#2563eb" font-family="sans-serif" font-size="13">pillow</text>
+<polyline points="78.0,327.2 134.5,221.0 205.1,201.8 416.9,201.2" fill="none" stroke="#dc2626" stroke-width="3"/>
+<circle cx="78.0" cy="327.2" r="4" fill="#dc2626"/>
+<circle cx="134.5" cy="221.0" r="4" fill="#dc2626"/>
+<circle cx="205.1" cy="201.8" r="4" fill="#dc2626"/>
+<circle cx="416.9" cy="201.2" r="4" fill="#dc2626"/>
+<text x="284" y="378" fill="#dc2626" font-family="sans-serif" font-size="13">mock-gigachat</text>
+</svg>

@@ -20,7 +20,7 @@ AI-модель анализирует чистоту/порядок и выст
 /health возвращает 200, если база доступна, иначе 503
 Продакшен: https://uborochka-xd8j.onrender.com (Render, первый запрос после
 простоя может занять до 50 секунд). Фактический статус сервиса проверяйте
-по `/health`.
+по `/health` (readiness БД); `/live` проверяет только работоспособность процесса.
 
 ## Как поднять проект локально (dev)
 
@@ -28,19 +28,36 @@ AI-модель анализирует чистоту/порядок и выст
 
 ```bash
 cp .env.example .env
-# локально секреты не нужны для baseline-эвристики; Gemini включается отдельно
+# локально секреты не нужны для baseline-эвристики; GigaChat включается отдельно
 docker compose up --build
 ```
 
+Для разработки и запуска тестов используется Python 3.14.2 и dev-lock:
+
+```bash
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install --require-hashes -r requirements-dev.txt
+python -m pytest -q
+```
+
+Для production-образа Docker устанавливает только зависимости из
+`requirements.txt` с проверкой хешей. Исходные ограничения прямых зависимостей
+находятся в `requirements.in`; генерация lock-файлов описана в
+[`docs/release.md`](docs/release.md).
+
 Миграции БД применяются при старте. Интерфейс: `http://localhost:8000`,
 API документация: `http://localhost:8000/docs`, health-check —
-`http://localhost:8000/health`. Фото отправляются в `POST /inspection`
+`http://localhost:8000/health`; liveness без проверки БД —
+`http://localhost:8000/live`. Фото отправляются в `POST /inspection`
 и сведения о проверке сохраняются в PostgreSQL. Загруженные изображения
 не сохраняются.
 
 По умолчанию анализ выполняет baseline-эвристика (Pillow); это ограниченная
-эвристическая оценка, а не профессиональная приёмка качества. Gemini Flash-Lite
-можно включить отдельно через `GEMINI_ENABLED` и `GEMINI_API_KEY`.
+эвристическая оценка, а не профессиональная приёмка качества. Чтобы включить
+primary-модель GigaChat-2-Max, задайте `GIGACHAT_AUTH_KEY`; при достижении 80%
+дневного токенного лимита или ошибке провайдера применяется baseline-fallback.
+Имя модели можно переопределить через `GIGACHAT_MODEL`.
 
 Время подъёма окружения должно быть < 10 минут. Если дольше — это баг,
 заводи issue.
@@ -61,6 +78,7 @@ API документация: `http://localhost:8000/docs`, health-check —
 │   ├── deploy.md            # CI/CD, Render и откат
 │   ├── environments.md      # local/staging/prod
 │   ├── lab4-delivery.md     # DoD и команды проверки Lab 4
+│   ├── release.md           # lockfiles и подготовка релиза
 │   └── agent-workflow.md    # отчёт DELIVERY
 ├── .github/
 │   ├── workflows/ci.yml     # CI на PR и push
@@ -68,7 +86,10 @@ API документация: `http://localhost:8000/docs`, health-check —
 │   └── workflows/rollback.yml
 │   └── PULL_REQUEST_TEMPLATE.md
 ├── Dockerfile                # прод-образ
+├── requirements.in           # прямые production-зависимости
 ├── requirements.txt
+├── requirements-dev.in       # прямые dev/CI-зависимости
+├── requirements-dev.txt
 ├── .env.example
 └── README.md
 ```
@@ -109,3 +130,9 @@ docker compose -f compose.yml -f monitoring/compose.monitoring.yml up --build
 Grafana: <http://localhost:3000> (`admin` / `change-me` только для локального
 стека). Описание dashboard, лимитов, CI/CD и того, что ещё требует ручной
 проверки: [docs/lab4-delivery.md](docs/lab4-delivery.md).
+
+## Lab 5: Delivery — Testing Deliverables
+
+Сводный статус артефактов Delivery, результаты проверок и ограничения:
+[docs/lab5-delivery.md](docs/lab5-delivery.md). Документ отдельно отмечает
+незакрытые требования других ролей и не объявляет всю Lab 5 завершённой.

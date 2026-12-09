@@ -2,8 +2,7 @@
 
 import os
 
-import psycopg
-
+from backend.database import connect_database
 from backend.guards.actions import authorize_action
 from src.vision.analyze import CleaningAssessment
 
@@ -17,7 +16,7 @@ def check_database() -> None:
     if not database_url:
         raise DatabaseNotConfigured("DATABASE_URL is not set")
 
-    with psycopg.connect(database_url, connect_timeout=2) as connection:
+    with connect_database(database_url) as connection:
         connection.execute("SELECT 1")
 
 
@@ -33,7 +32,7 @@ def create_assessment(
     if not database_url:
         raise DatabaseNotConfigured("DATABASE_URL is not set")
 
-    with psycopg.connect(database_url) as connection:
+    with connect_database(database_url) as connection:
         user_id = connection.execute(
             """
             INSERT INTO users (external_id, username)

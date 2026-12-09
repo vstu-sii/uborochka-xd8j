@@ -1,0 +1,5 @@
+services:
+  app:
+    command: ["sh", "-c", "PYTHONPATH=/app python /app/tests/load/mock_app.py"]
+    environment:
+      LOAD_MOCK_DELAY_SECONDS: ${LOAD_MOCK_DELAY_SECONDS:-0.05}

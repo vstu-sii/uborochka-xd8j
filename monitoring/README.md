@@ -43,15 +43,18 @@ Tempo search and recent logs panels side by side.
 Grafana provisions two independent alerts:
 
 - **Аномальный расход токенов**: `sum(increase(model_tokens_total[5m])) > 1`.
-  This smoke-test threshold is intentionally conservative. Five successful
-  Gemini responses with nonzero `usage_metadata.total_token_count` contribute
-  at least 1 token apiece: five calls contribute at least 5 in total, so the
-  `> 1` threshold is reachable without assuming a fixed image-token cost.
-  Raise the smoke-test threshold for production once normal traffic is known.
-  For this rule, enable Gemini and provide a valid key.
+  This smoke-test threshold is intentionally conservative. Each successful
+  GigaChat response reports `usage.total_tokens`; any nonzero usage across the
+  five successful requests makes the sum exceed 1. No fixed image-token cost
+  is assumed. Raise the threshold for production once normal traffic is known.
+  To test provider instrumentation and this alert without credentials, use the
+  test-only delayed mock in `tests/load/compose.mock-gigachat.yml`; it reports
+  37 synthetic tokens per call and never invokes the GigaChat SDK. A real
+  `GIGACHAT_AUTH_KEY` is only needed to test the external service and must not be
+  used for routine alert checks.
 - **Сработали лимиты пользователя**:
-  `sum(increase(limit_triggers_total[5m])) > 0`. Run the script with Gemini
-  disabled or no key; the first five baseline-эвристика (Pillow) requests
+  `sum(increase(limit_triggers_total[5m])) > 0`. Run the script without
+  `GIGACHAT_AUTH_KEY`; the first five baseline-эвристика (Pillow) requests
   succeed and request six returns HTTP 429, incrementing the limit metric.
 
 Configure `DAILY_REQUEST_LIMIT=5`, `DAILY_TOKEN_LIMIT=5000000`, and
@@ -61,19 +64,22 @@ Configure `DAILY_REQUEST_LIMIT=5`, `DAILY_TOKEN_LIMIT=5000000`, and
 API_BASE_URL=http://localhost:8000 python scripts/simulate_anomaly.py
 ```
 
-The configured token cap is 5,000,000; five Gemini calls reserve 5 × 1,000 =
-5,000 tokens before calls, then reconcile those reservations to the actual
+The configured token cap is 5,000,000; five GigaChat calls reserve 5 × 1,000 =
+5,000 tokens before calls, then reconcile those reservations to actual
 provider-reported token totals. This leaves substantial headroom for the
 script's five-call batch; the sixth request is rejected by the request limit
 before invoking a provider. Run the batch within five minutes for the rolling
 alert window. Use a fresh `MAID_ID` for each run, because request counters
-persist per user and day. With baseline and no Gemini key, paid-model tokens
+persist per user and day. With baseline and no GigaChat key, paid-model tokens
 remain zero, but the sixth request still triggers the user-limit alert. If
 production auth is enabled, set `INSPECTION_API_KEY` in the process environment
 for the script. Use a disposable staging database/user because usage counters
 persist for the current day.
 
 Screenshots: `docs/img/` contains a TODO for a person to capture the dashboard;
-no screenshots are claimed as verified here. Starting the Grafana stack and
-verifying a live alert were not checked in this environment and need a human
-check.
+no screenshots are claimed as verified here. The test-only Grafana,
+Prometheus, Loki, Tempo, Alloy, dashboard provisioning, and mock-provider alert
+checks are recorded in
+`docs/evidence/lab5/reliability/observability-smoke.json`. These local results
+do not verify the production Render monitoring setup or the external
+GigaChat-2-Max service.
