@@ -171,44 +171,59 @@ def test_caller_guard_checks_secret_and_user_allow_list(monkeypatch):
         authorize_caller("local-test-secret", user_id="maid-002")
 
 
-def test_enabled_gemini_provider_uses_mock_without_network(monkeypatch):
+def test_enabled_gigachat_provider_uses_mock_without_network(monkeypatch):
     import backend.providers as providers
+    from prometheus_client import generate_latest
     from src.vision.analyze import CleaningAssessment
 
     calls = []
 
-    class MockGeminiProvider:
-        name = "gemini"
-        model = "gemini-3.1-flash-lite"
+    class MockGigaChatProvider:
+        name = "gigachat"
+        model = "GigaChat-2-Max"
 
-        def __init__(self, api_key):
-            assert api_key == "test-key"
+        def __init__(self, auth_key):
+            assert auth_key == "test-auth-key"
 
         def analyze(self, photo):
             calls.append(photo)
             return CleaningAssessment(8, ["ok"], "high", self.model, False, 9)
 
-    monkeypatch.setenv("GEMINI_ENABLED", "true")
-    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
-    monkeypatch.setattr(providers, "GeminiFlashLiteProvider", MockGeminiProvider)
+    monkeypatch.setenv("GIGACHAT_AUTH_KEY", "test-auth-key")
+    monkeypatch.setattr(providers, "GigaChatProvider", MockGigaChatProvider)
 
     assessment, degraded, _, provider = providers.analyze_with_degradation(b"photo")
 
-    assert provider == "gemini"
+    assert provider == "gigachat"
     assert degraded is False
     assert assessment.tokens_used == 9
     assert calls == [b"photo"]
+    metrics = generate_latest().decode()
+    assert any(
+        line.startswith("model_calls_total{")
+        and 'provider="gigachat"' in line
+        and 'model="GigaChat-2-Max"' in line
+        and 'degraded="false"' in line
+        for line in metrics.splitlines()
+    )
+    assert any(
+        line.startswith("model_tokens_total{")
+        and 'provider="gigachat"' in line
+        and 'model="GigaChat-2-Max"' in line
+        and line.endswith("9.0")
+        for line in metrics.splitlines()
+    )
 
 
 def test_provider_failure_calls_baseline_fallback(monkeypatch):
     import backend.providers as providers
     from src.vision.analyze import CleaningAssessment
 
-    class FailingGeminiProvider:
-        name = "gemini"
-        model = "gemini-3.1-flash-lite"
+    class FailingGigaChatProvider:
+        name = "gigachat"
+        model = "GigaChat-2-Max"
 
-        def __init__(self, api_key):
+        def __init__(self, auth_key):
             pass
 
         def analyze(self, _photo):
@@ -221,9 +236,8 @@ def test_provider_failure_calls_baseline_fallback(monkeypatch):
         def analyze(self, _photo):
             return CleaningAssessment(7, ["ok"], "medium", self.model, False)
 
-    monkeypatch.setenv("GEMINI_ENABLED", "true")
-    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
-    monkeypatch.setattr(providers, "GeminiFlashLiteProvider", FailingGeminiProvider)
+    monkeypatch.setenv("GIGACHAT_AUTH_KEY", "test-auth-key")
+    monkeypatch.setattr(providers, "GigaChatProvider", FailingGigaChatProvider)
     monkeypatch.setattr(providers, "BaselineProvider", MockBaselineProvider)
 
     assessment, degraded, _, provider = providers.analyze_with_degradation(b"photo")
@@ -233,64 +247,180 @@ def test_provider_failure_calls_baseline_fallback(monkeypatch):
     assert assessment.degraded is True
 
 
-def test_enabled_gemini_without_key_fails_explicitly(monkeypatch):
+def test_primary_without_gigachat_auth_key_uses_baseline(monkeypatch):
     import backend.providers as providers
+    from src.vision.analyze import CleaningAssessment
 
-    monkeypatch.setenv("GEMINI_ENABLED", "true")
-    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    class MockBaselineProvider:
+        name = "baseline"
+        model = "baseline-heuristic-v1"
 
-    with pytest.raises(providers.ProviderConfigurationError):
-        providers.validate_provider_configuration()
+        def analyze(self, _photo):
+            return CleaningAssessment(7, ["ok"], "medium", self.model, False)
+
+    monkeypatch.delenv("GIGACHAT_AUTH_KEY", raising=False)
+    monkeypatch.setattr(providers, "BaselineProvider", MockBaselineProvider)
+
+    assert providers.primary_provider_enabled() is False
+    assessment, degraded, _, provider = providers.analyze_with_degradation(b"photo")
+    assert provider == "baseline"
+    assert degraded is False
+    assert assessment.degraded is False
 
 
-def test_gemini_parses_text_when_sdk_parsed_is_none(monkeypatch):
+def test_requested_degradation_skips_primary_and_marks_baseline(monkeypatch):
+    import backend.providers as providers
+    from src.vision.analyze import CleaningAssessment
+
+    class MockBaselineProvider:
+        name = "baseline"
+        model = "baseline-heuristic-v1"
+
+        def analyze(self, _photo):
+            return CleaningAssessment(7, ["ok"], "medium", self.model, False)
+
+    monkeypatch.setenv("GIGACHAT_AUTH_KEY", "test-auth-key")
+    monkeypatch.setattr(
+        providers,
+        "GigaChatProvider",
+        lambda **_kwargs: pytest.fail("primary must be skipped when degraded"),
+    )
+    monkeypatch.setattr(providers, "BaselineProvider", MockBaselineProvider)
+
+    assessment, degraded, _, provider = providers.analyze_with_degradation(
+        b"photo", use_fallback=True
+    )
+
+    assert provider == "baseline"
+    assert degraded is True
+    assert assessment.degraded is True
+
+
+def test_gigachat_uploads_jpeg_and_parses_assessment(monkeypatch):
     import io
     from types import SimpleNamespace
 
-    from google import genai
+    import gigachat
+    from gigachat.models import Chat, MessagesRole
     from PIL import Image
 
     from backend.providers import (
-        DEFAULT_GEMINI_MODEL,
-        GeminiAssessmentSchema,
-        GeminiFlashLiteProvider,
+        DEFAULT_GIGACHAT_MODEL,
+        GIGACHAT_PROMPT,
+        GigaChatProvider,
     )
 
     response = SimpleNamespace(
-        parsed=None,
-        text='{"score": 9, "recommendations": ["Убрано"], "confidence": "high"}',
-        usage_metadata=SimpleNamespace(total_token_count=37),
+        model="GigaChat-2-Max",
+        choices=[
+            SimpleNamespace(
+                message=SimpleNamespace(
+                    content=(
+                        '{"checklist":{"trash":"No"},"violations":["Убрано"],'
+                        '"score":9,"confidence":"high"}'
+                    )
+                )
+            )
+        ],
+        usage=SimpleNamespace(total_tokens=37),
     )
-    call = {}
-
-    class Models:
-        def generate_content(self, **kwargs):
-            call.update(kwargs)
-            return response
+    calls = {}
 
     class Client:
-        def __init__(self, *, api_key):
-            assert api_key == "test-key"
-            self.models = Models()
+        def __init__(self, **kwargs):
+            calls["client_options"] = kwargs
 
-    monkeypatch.setattr(genai, "Client", Client)
-    monkeypatch.delenv("GEMINI_MODEL", raising=False)
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_args):
+            return False
+
+        def upload_file(self, *, file, purpose):
+            filename, image_file, mime_type = file
+            calls["upload"] = {
+                "filename": filename,
+                "bytes": image_file.read(),
+                "mime_type": mime_type,
+                "purpose": purpose,
+            }
+            return SimpleNamespace(id_="uploaded-image-id")
+
+        def chat(self, request):
+            calls["request"] = request
+            return response
+
+        def delete_file(self, file_id):
+            calls["deleted_file_id"] = file_id
+
+    monkeypatch.setattr(gigachat, "GigaChat", Client)
+    monkeypatch.delenv("GIGACHAT_MODEL", raising=False)
     image = io.BytesIO()
     Image.new("RGB", (16, 16), (120, 120, 120)).save(image, format="PNG")
 
-    assessment = GeminiFlashLiteProvider(api_key="test-key").analyze(image.getvalue())
+    assessment = GigaChatProvider(auth_key="test-auth-key").analyze(image.getvalue())
 
     assert assessment.score == 9
     assert assessment.recommendations == ["Убрано"]
     assert assessment.confidence == "high"
     assert assessment.tokens_used == 37
-    assert call["model"] == DEFAULT_GEMINI_MODEL == "gemini-3.1-flash-lite"
-    assert call["config"].response_schema is GeminiAssessmentSchema
+    assert assessment.model_used == DEFAULT_GIGACHAT_MODEL == "GigaChat-2-Max"
+    assert calls["client_options"]["credentials"] == "test-auth-key"
+    assert calls["client_options"]["verify_ssl_certs"] is True
+    assert calls["upload"]["filename"] == "inspection.jpg"
+    assert calls["upload"]["mime_type"] == "image/jpeg"
+    assert calls["upload"]["purpose"] == "general"
+    with Image.open(io.BytesIO(calls["upload"]["bytes"])) as uploaded_image:
+        assert uploaded_image.format == "JPEG"
+    request = calls["request"]
+    assert isinstance(request, Chat)
+    assert request.model == DEFAULT_GIGACHAT_MODEL
+    assert request.messages[0].role == MessagesRole.SYSTEM
+    assert request.messages[0].content == GIGACHAT_PROMPT
+    assert request.messages[1].attachments == ["uploaded-image-id"]
+    assert calls["deleted_file_id"] == "uploaded-image-id"
 
 
-def test_gemini_model_can_be_configured_from_environment(monkeypatch):
-    from backend.providers import GeminiFlashLiteProvider
+def test_gigachat_model_can_be_configured_from_environment(monkeypatch):
+    from backend.providers import GigaChatProvider
 
-    monkeypatch.setenv("GEMINI_MODEL", "custom-gemini-model")
+    monkeypatch.setenv("GIGACHAT_MODEL", "custom-gigachat-model")
 
-    assert GeminiFlashLiteProvider(api_key="test-key").model == "custom-gemini-model"
+    assert GigaChatProvider(auth_key="test-auth-key").model == "custom-gigachat-model"
+
+
+def test_gigachat_sdk_error_is_converted_to_provider_unavailable(monkeypatch):
+    import io
+    from types import SimpleNamespace
+
+    import gigachat
+    from gigachat.exceptions import GigaChatException
+    from PIL import Image
+
+    from backend.providers import GigaChatProvider, ProviderUnavailable
+
+    class Client:
+        def __init__(self, **_kwargs):
+            pass
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_args):
+            return False
+
+        def upload_file(self, **_kwargs):
+            return SimpleNamespace(id_="uploaded-image-id")
+
+        def chat(self, _request):
+            raise GigaChatException("mocked provider outage")
+
+        def delete_file(self, _file_id):
+            pass
+
+    monkeypatch.setattr(gigachat, "GigaChat", Client)
+    image = io.BytesIO()
+    Image.new("RGB", (16, 16), (120, 120, 120)).save(image, format="PNG")
+
+    with pytest.raises(ProviderUnavailable, match="GigaChat request failed"):
+        GigaChatProvider(auth_key="test-auth-key").analyze(image.getvalue())

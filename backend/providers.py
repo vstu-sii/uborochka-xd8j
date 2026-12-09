@@ -1,34 +1,47 @@
-import json
 import io
+import logging
 import os
+import re
 import time
 from dataclasses import dataclass, field
 from typing import Literal, Protocol
 
+import httpx
 from opentelemetry import trace
-from PIL import Image
-from pydantic import BaseModel, ValidationError
+from PIL import Image, UnidentifiedImageError
+from pydantic import BaseModel, Field, ValidationError
 
 from backend.observability import MODEL_CALLS_TOTAL, MODEL_TOKENS_TOTAL
 from src.vision.analyze import CleaningAssessment, analyze_photo
 
+logger = logging.getLogger(__name__)
 tracer = trace.get_tracer(__name__)
 FALLBACK_MODEL = "baseline-heuristic-v1"
-DEFAULT_GEMINI_MODEL = "gemini-3.1-flash-lite"
+DEFAULT_GIGACHAT_MODEL = "GigaChat-2-Max"
+GIGACHAT_PROMPT = """Ты — строгий инспектор качества уборки в гостинице.
+Проверь фото по чек-листу:
+1. Есть ли мусор на полу?
+2. Есть ли пятна на полу?
+3. Заправлена ли кровать?
+4. Чиста ли сантехника?
+
+Игнорируй тени и блики. Влажный пол после уборки — это норма.
+Если фото размытое или тёмное, укажи confidence: low.
+Верни только JSON с английскими ключами в формате:
+{"checklist":{"trash":"Yes/No/Not visible","stains":"Yes/No/Not visible",
+"bed_made":"Yes/No/Not visible","bathroom_clean":"Yes/No/Not visible"},
+"violations":["описания нарушений"],"score":0,"confidence":"low"}"""
 
 
-class GeminiAssessmentSchema(BaseModel):
-    score: int
-    recommendations: list[str]
-    confidence: Literal["low", "medium", "high"]
+class GigaChatAssessmentSchema(BaseModel):
+    checklist: dict[str, str] = Field(default_factory=dict)
+    violations: list[str] = Field(default_factory=list)
+    score: int = Field(ge=0, le=10)
+    confidence: Literal["high", "medium", "low"]
 
 
 class ProviderUnavailable(RuntimeError):
     """Raised when an external model provider cannot complete a request."""
-
-
-class ProviderConfigurationError(RuntimeError):
-    """Raised when a configured provider is missing required credentials."""
 
 
 class ModelProvider(Protocol):
@@ -48,71 +61,96 @@ class BaselineProvider:
 
 
 @dataclass
-class GeminiFlashLiteProvider:
-    api_key: str
-    name: str = "gemini"
+class GigaChatProvider:
+    auth_key: str
+    name: str = "gigachat"
     model: str = field(
-        default_factory=lambda: os.getenv("GEMINI_MODEL") or DEFAULT_GEMINI_MODEL
+        default_factory=lambda: os.getenv("GIGACHAT_MODEL") or DEFAULT_GIGACHAT_MODEL
     )
 
     def analyze(self, photo: bytes) -> CleaningAssessment:
-        from google import genai
-        from google.genai.errors import APIError
-        from google.genai import types
+        from gigachat import GigaChat
+        from gigachat.exceptions import GigaChatException
+        from gigachat.models import Chat, Messages, MessagesRole
+
+        image_bytes = _to_jpeg(photo)
+        uploaded_file_id = None
+        try:
+            with GigaChat(
+                credentials=self.auth_key,
+                model=self.model,
+                verify_ssl_certs=True,
+                ca_bundle_file=os.getenv("GIGACHAT_CA_BUNDLE_FILE") or None,
+            ) as client:
+                uploaded_file = client.upload_file(
+                    file=(
+                        "inspection.jpg",
+                        io.BytesIO(image_bytes),
+                        "image/jpeg",
+                    ),
+                    purpose="general",
+                )
+                uploaded_file_id = uploaded_file.id_
+                try:
+                    response = client.chat(
+                        Chat(
+                            model=self.model,
+                            messages=[
+                                Messages(
+                                    role=MessagesRole.SYSTEM,
+                                    content=GIGACHAT_PROMPT,
+                                ),
+                                Messages(
+                                    role=MessagesRole.USER,
+                                    content="Оцени качество уборки на приложенном фото.",
+                                    attachments=[uploaded_file_id],
+                                ),
+                            ],
+                            max_tokens=500,
+                            temperature=0.1,
+                        )
+                    )
+                finally:
+                    _delete_uploaded_file(client, uploaded_file_id, GigaChatException)
+        except (GigaChatException, httpx.HTTPError) as error:
+            raise ProviderUnavailable("GigaChat request failed") from error
 
         try:
-            client = genai.Client(api_key=self.api_key)
-            image = Image.open(io.BytesIO(photo))
-            response = client.models.generate_content(
-                model=self.model,
-                contents=[
-                    "Оцени чистоту помещения от 1 до 10. Верни JSON: score (int), "
-                    "recommendations (array of strings), confidence (low/medium/high).",
-                    image,
-                ],
-                config=types.GenerateContentConfig(
-                    response_mime_type="application/json",
-                    response_schema=GeminiAssessmentSchema,
-                ),
+            if not response.choices:
+                raise ValueError("GigaChat returned no completion choices")
+            raw_text = response.choices[0].message.content
+            result = GigaChatAssessmentSchema.model_validate_json(
+                _strip_json_fence(raw_text)
             )
-        except APIError as error:
-            raise ProviderUnavailable("Gemini request failed") from error
-        try:
-            if response.parsed is not None:
-                result = GeminiAssessmentSchema.model_validate(response.parsed)
-            elif response.text:
-                result = GeminiAssessmentSchema.model_validate_json(response.text)
-            else:
-                raise ValueError("Gemini response did not contain structured output")
-        except (ValidationError, ValueError, json.JSONDecodeError) as error:
+        except (AttributeError, TypeError, ValueError, ValidationError) as error:
             raise ProviderUnavailable(
-                "Gemini returned an invalid assessment"
+                "GigaChat returned an invalid assessment"
             ) from error
-        usage = response.usage_metadata
+
+        usage = getattr(response, "usage", None)
+        recommendations = result.violations or [
+            "Явных нарушений по чек-листу не обнаружено."
+        ]
         return CleaningAssessment(
             score=max(1, min(10, result.score)),
-            recommendations=result.recommendations,
+            recommendations=recommendations,
             confidence=result.confidence,
-            model_used=self.model,
+            model_used=getattr(response, "model", None) or self.model,
             is_demo=False,
-            tokens_used=int(getattr(usage, "total_token_count", 0) or 0),
+            tokens_used=max(0, int(getattr(usage, "total_tokens", 0) or 0)),
         )
 
 
 def analyze_with_degradation(
     photo: bytes, *, use_fallback: bool = False
 ) -> tuple[CleaningAssessment, bool, float, str]:
-    """Call the enabled primary provider or the deterministic Pillow fallback."""
-    validate_provider_configuration()
-    key = os.getenv("GEMINI_API_KEY")
-    enabled = os.getenv("GEMINI_ENABLED", "false").lower() == "true"
-    provider: ModelProvider
+    """Use GigaChat when configured; preserve Pillow as the deterministic fallback."""
+    auth_key = os.getenv("GIGACHAT_AUTH_KEY")
     degraded = use_fallback
-    if use_fallback or not enabled or not key:
-        provider = BaselineProvider()
-        degraded = use_fallback
+    if use_fallback or not auth_key:
+        provider: ModelProvider = BaselineProvider()
     else:
-        provider = GeminiFlashLiteProvider(api_key=key)
+        provider = GigaChatProvider(auth_key=auth_key)
 
     request_started = time.perf_counter()
     try:
@@ -127,18 +165,8 @@ def analyze_with_degradation(
     return assessment, degraded, latency, provider.name
 
 
-def validate_provider_configuration() -> None:
-    enabled = os.getenv("GEMINI_ENABLED", "false").lower() == "true"
-    if enabled and not os.getenv("GEMINI_API_KEY"):
-        raise ProviderConfigurationError(
-            "GEMINI_API_KEY is required when GEMINI_ENABLED=true"
-        )
-
-
 def primary_provider_enabled() -> bool:
-    return os.getenv("GEMINI_ENABLED", "false").lower() == "true" and bool(
-        os.getenv("GEMINI_API_KEY")
-    )
+    return bool(os.getenv("GIGACHAT_AUTH_KEY"))
 
 
 def _call_provider(
@@ -160,6 +188,15 @@ def _call_provider(
                 model=provider.model,
                 degraded="true",
             ).inc()
+            logger.warning(
+                "primary_provider_unavailable",
+                extra={
+                    "event": "primary_provider_unavailable",
+                    "provider": provider.name,
+                    "model": provider.model,
+                    "degraded": True,
+                },
+            )
             raise
         latency = time.perf_counter() - started
         tokens = max(0, assessment.tokens_used)
@@ -175,3 +212,31 @@ def _call_provider(
             tokens
         )
     return assessment, latency
+
+
+def _to_jpeg(photo: bytes) -> bytes:
+    try:
+        with Image.open(io.BytesIO(photo)) as image:
+            converted = image.convert("RGB")
+    except (UnidentifiedImageError, OSError) as error:
+        raise ProviderUnavailable("Uploaded image could not be decoded") from error
+    output = io.BytesIO()
+    converted.save(output, format="JPEG")
+    return output.getvalue()
+
+
+def _strip_json_fence(content: str) -> str:
+    if not isinstance(content, str) or not content.strip():
+        raise ValueError("GigaChat returned an empty assessment")
+    fenced = re.fullmatch(r"\s*```(?:json)?\s*(.*?)\s*```\s*", content, re.DOTALL)
+    return (fenced.group(1) if fenced else content).strip()
+
+
+def _delete_uploaded_file(client, file_id: str, api_error: type[Exception]) -> None:
+    try:
+        client.delete_file(file_id)
+    except (api_error, httpx.HTTPError):
+        logger.warning(
+            "gigachat_uploaded_file_cleanup_failed",
+            extra={"event": "gigachat_uploaded_file_cleanup_failed"},
+        )

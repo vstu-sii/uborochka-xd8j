@@ -34,10 +34,8 @@ from backend.observability import (
     HTTP_REQUESTS_TOTAL,
 )
 from backend.providers import (
-    ProviderConfigurationError,
     analyze_with_degradation,
     primary_provider_enabled,
-    validate_provider_configuration,
 )
 from src.storage import DatabaseNotConfigured, check_database, create_assessment
 from src.vision.analyze import validate_image
@@ -64,6 +62,7 @@ class JsonFormatter(logging.Formatter):
             "action",
             "limit",
             "score",
+            "provider",
             "model",
             "degraded",
             "tokens",
@@ -205,13 +204,6 @@ async def inspect_photo(
             detail="Не удалось прочитать изображение. Загрузите другое фото.",
         ) from error
 
-    try:
-        validate_provider_configuration()
-    except ProviderConfigurationError as error:
-        raise HTTPException(
-            status_code=503, detail="Провайдер модели не настроен."
-        ) from error
-
     estimated_tokens = TOKEN_RESERVATION_PER_IMAGE
     try:
         degraded = token_usage_ratio(maid_id) >= 0.8
@@ -277,6 +269,7 @@ async def inspect_photo(
             "event": "inspection_completed",
             "user_id": maid_id,
             "score": assessment.score,
+            "provider": provider_name,
             "model": assessment.model_used,
             "degraded": degraded,
             "tokens": assessment.tokens_used,
