@@ -120,22 +120,20 @@ multi-platform manifest index; `latest` не используется.
 ## Релизный тег
 
 Официальная роль Lab 5 требует Git tag и lock-файлы, но не задаёт точный
-формат имени тега. `git fetch --tags` и `git tag -l` не обнаружили существующих
-тегов. Предпочтительное имя для финального проверенного commit:
-`lab5-delivery-release`.
+формат имени тега. Для проверенной версии используется
+`lab5-delivery-release`; тег указывает на финальный проверенный commit.
 
-После выполнения оставшихся задач Lab 5 и проверки итогового commit:
+После проверки итогового commit создать и опубликовать аннотированный тег:
 
 ```bash
 git rev-parse HEAD
-git tag -a lab5-delivery-release -m "Lab 5 Delivery release"
+git tag -a lab5-delivery-release -m "Lab 5 Delivery: testing, reliability and reproducible release"
 git push origin lab5-delivery-release
 ```
 
-Тег пока **не создан и не опубликован**. Проверенные workflows запускаются на
-push/PR в ветки либо через `workflow_dispatch`; автоматического production
-deploy по Git tag в `.github/workflows/` нет. Merge и production deployment
-этим шагом не выполняются.
+CI проверяет теги `lab5-*`, включая release tag. Production deployment
+workflow запускается только при push в `main`; Git tag не запускает deploy.
+Merge и production deployment этим шагом не выполняются.
 
 ## Ограничения воспроизводимости
 

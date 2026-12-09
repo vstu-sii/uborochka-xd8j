@@ -130,3 +130,9 @@ docker compose -f compose.yml -f monitoring/compose.monitoring.yml up --build
 Grafana: <http://localhost:3000> (`admin` / `change-me` только для локального
 стека). Описание dashboard, лимитов, CI/CD и того, что ещё требует ручной
 проверки: [docs/lab4-delivery.md](docs/lab4-delivery.md).
+
+## Lab 5: Delivery — Testing Deliverables
+
+Сводный статус артефактов Delivery, результаты проверок и ограничения:
+[docs/lab5-delivery.md](docs/lab5-delivery.md). Документ отдельно отмечает
+незакрытые требования других ролей и не объявляет всю Lab 5 завершённой.
