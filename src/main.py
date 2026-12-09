@@ -29,11 +29,13 @@ from backend.limits.service import (
     token_usage_ratio,
 )
 from backend.observability import (
+    DATABASE_ERRORS_TOTAL,
     HTTP_ERRORS_TOTAL,
     HTTP_REQUEST_DURATION_SECONDS,
     HTTP_REQUESTS_TOTAL,
 )
 from backend.providers import (
+    ModelAnalysisUnavailable,
     analyze_with_degradation,
     primary_provider_enabled,
 )
@@ -66,6 +68,11 @@ class JsonFormatter(logging.Formatter):
             "model",
             "degraded",
             "tokens",
+            "operation",
+            "error_type",
+            "failure_reason",
+            "attempt",
+            "delay_seconds",
         ):
             if hasattr(record, key):
                 event[key] = getattr(record, key)
@@ -156,16 +163,23 @@ def health() -> dict:
     try:
         check_database()
     except DatabaseNotConfigured as error:
+        _log_database_failure("health", error)
         raise HTTPException(
             status_code=503,
             detail="Хранилище не настроено. Укажите DATABASE_URL.",
         ) from error
-    except psycopg.OperationalError as error:
+    except psycopg.Error as error:
+        _log_database_failure("health", error)
         raise HTTPException(
             status_code=503,
             detail="База данных временно недоступна.",
         ) from error
     return {"status": "healthy", "commit": os.getenv("RENDER_GIT_COMMIT") or None}
+
+
+@app.get("/live")
+def live() -> dict:
+    return {"status": "alive"}
 
 
 @app.post("/inspection")
@@ -232,8 +246,19 @@ async def inspect_photo(
         )
         raise HTTPException(status_code=429, detail=error.message) from error
     except (UsageStorageUnavailable, psycopg.OperationalError) as error:
+        _log_database_failure("usage", error)
         raise HTTPException(
             status_code=503, detail="Сервис лимитов временно недоступен."
+        ) from error
+    except psycopg.Error as error:
+        _log_database_failure("usage", error)
+        raise HTTPException(
+            status_code=503, detail="Сервис лимитов временно недоступен."
+        ) from error
+    except ModelAnalysisUnavailable as error:
+        raise HTTPException(
+            status_code=503,
+            detail="Сейчас не удалось оценить фото. Попробуйте позже.",
         ) from error
     except ValueError as error:
         raise HTTPException(
@@ -249,11 +274,13 @@ async def inspect_photo(
             assessment=assessment,
         )
     except DatabaseNotConfigured as error:
+        _log_database_failure("assessment_write", error)
         raise HTTPException(
             status_code=503,
             detail="Хранилище не настроено. Укажите DATABASE_URL.",
         ) from error
-    except psycopg.OperationalError as error:
+    except psycopg.Error as error:
+        _log_database_failure("assessment_write", error)
         raise HTTPException(
             status_code=503,
             detail="База данных временно недоступна.",
@@ -289,6 +316,18 @@ async def inspect_photo(
             "tokens_used": assessment.tokens_used,
         },
     }
+
+
+def _log_database_failure(operation: str, error: Exception) -> None:
+    DATABASE_ERRORS_TOTAL.labels(operation=operation).inc()
+    logger.warning(
+        "database_unavailable",
+        extra={
+            "event": "database_unavailable",
+            "operation": operation,
+            "error_type": type(error).__name__,
+        },
+    )
 
 
 @app.post("/webhook/telegram")

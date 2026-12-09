@@ -79,15 +79,15 @@ class MemoryConnection:
 
 @pytest.fixture
 def usage_db(monkeypatch):
-    import backend.limits.service as service
+    import backend.database as database_module
 
-    database = MemoryDatabase()
-    monkeypatch.setattr(service.psycopg, "connect", database.connect)
+    memory_database = MemoryDatabase()
+    monkeypatch.setattr(database_module.psycopg, "connect", memory_database.connect)
     monkeypatch.setenv("DATABASE_URL", "postgresql://test")
     monkeypatch.setenv("DAILY_REQUEST_LIMIT", "2")
     monkeypatch.setenv("DAILY_TOKEN_LIMIT", "20")
     monkeypatch.setenv("MONTHLY_BUDGET_USD", "10")
-    return database
+    return memory_database
 
 
 def test_daily_request_limit_is_enforced(usage_db):
@@ -173,6 +173,7 @@ def test_caller_guard_checks_secret_and_user_allow_list(monkeypatch):
 
 def test_enabled_gigachat_provider_uses_mock_without_network(monkeypatch):
     import backend.providers as providers
+    from backend.observability import MODEL_TOKENS_TOTAL
     from prometheus_client import generate_latest
     from src.vision.analyze import CleaningAssessment
 
@@ -191,6 +192,9 @@ def test_enabled_gigachat_provider_uses_mock_without_network(monkeypatch):
 
     monkeypatch.setenv("GIGACHAT_AUTH_KEY", "test-auth-key")
     monkeypatch.setattr(providers, "GigaChatProvider", MockGigaChatProvider)
+    tokens_before = MODEL_TOKENS_TOTAL.labels(
+        provider="gigachat", model="GigaChat-2-Max"
+    )._value.get()
 
     assessment, degraded, _, provider = providers.analyze_with_degradation(b"photo")
 
@@ -206,13 +210,13 @@ def test_enabled_gigachat_provider_uses_mock_without_network(monkeypatch):
         and 'degraded="false"' in line
         for line in metrics.splitlines()
     )
-    assert any(
-        line.startswith("model_tokens_total{")
-        and 'provider="gigachat"' in line
-        and 'model="GigaChat-2-Max"' in line
-        and line.endswith("9.0")
-        for line in metrics.splitlines()
+    assert (
+        MODEL_TOKENS_TOTAL.labels(
+            provider="gigachat", model="GigaChat-2-Max"
+        )._value.get()
+        == tokens_before + 9
     )
+    assert "model_tokens_total" in metrics
 
 
 def test_provider_failure_calls_baseline_fallback(monkeypatch):

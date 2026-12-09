@@ -20,7 +20,7 @@ AI-модель анализирует чистоту/порядок и выст
 /health возвращает 200, если база доступна, иначе 503
 Продакшен: https://uborochka-xd8j.onrender.com (Render, первый запрос после
 простоя может занять до 50 секунд). Фактический статус сервиса проверяйте
-по `/health`.
+по `/health` (readiness БД); `/live` проверяет только работоспособность процесса.
 
 ## Как поднять проект локально (dev)
 
@@ -34,7 +34,8 @@ docker compose up --build
 
 Миграции БД применяются при старте. Интерфейс: `http://localhost:8000`,
 API документация: `http://localhost:8000/docs`, health-check —
-`http://localhost:8000/health`. Фото отправляются в `POST /inspection`
+`http://localhost:8000/health`; liveness без проверки БД —
+`http://localhost:8000/live`. Фото отправляются в `POST /inspection`
 и сведения о проверке сохраняются в PostgreSQL. Загруженные изображения
 не сохраняются.
 

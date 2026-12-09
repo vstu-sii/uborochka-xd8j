@@ -3,8 +3,7 @@ from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal
 
-import psycopg
-
+from backend.database import connect_database
 from backend.observability import LIMIT_TRIGGERS_TOTAL
 
 TOKEN_COST_USD = Decimal("0.0000001")
@@ -63,7 +62,7 @@ def reserve_usage(
     reserved_budget_tokens = max(0, budget_reservation)
     cost = TOKEN_COST_USD * reserved_budget_tokens
 
-    with psycopg.connect(database_url) as connection:
+    with connect_database(database_url) as connection:
         connection.execute(
             """
             INSERT INTO daily_usage (user_key, usage_date)
@@ -142,7 +141,7 @@ def add_usage_tokens(
     cost_delta = TOKEN_COST_USD * (tokens - reserved_budget_tokens)
     limit_exceeded = None
 
-    with psycopg.connect(database_url) as connection:
+    with connect_database(database_url) as connection:
         daily = connection.execute(
             """
             SELECT token_count FROM daily_usage
@@ -193,7 +192,7 @@ def token_usage_ratio(user_key: str, *, today: date | None = None) -> float:
     if not database_url:
         raise UsageStorageUnavailable("DATABASE_URL is not set")
     usage_day = today or date.today()
-    with psycopg.connect(database_url) as connection:
+    with connect_database(database_url) as connection:
         row = connection.execute(
             """
             SELECT token_count FROM daily_usage
