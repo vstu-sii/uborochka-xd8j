@@ -2,9 +2,10 @@ name: CI
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, lab4-delivery-infrastructure]
   push:
     branches: [main]
+    tags: ["lab5-*"]
 
 jobs:
   lint-format-build:
