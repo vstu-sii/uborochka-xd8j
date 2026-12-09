@@ -1,0 +1,32 @@
+{
+  "started_at_utc": "2026-12-09T20:30:06.388953+00:00",
+  "wait_seconds": 80,
+  "checks": [
+    {
+      "at_utc": "2026-12-09T20:30:06.443980+00:00",
+      "http_status": 200,
+      "rules": [
+        {
+          "name": "Аномальный расход токенов",
+          "state": "firing",
+          "alert_states": [
+            "Alerting"
+          ],
+          "health": "ok",
+          "last_evaluation": "2026-12-09T20:29:50Z"
+        },
+        {
+          "name": "Сработали лимиты пользователя",
+          "state": "firing",
+          "alert_states": [
+            "Alerting"
+          ],
+          "health": "ok",
+          "last_evaluation": "2026-12-09T20:29:50Z"
+        }
+      ]
+    }
+  ],
+  "ended_at_utc": "2026-12-09T20:30:06.457361+00:00",
+  "alerts_became_active": true
+}

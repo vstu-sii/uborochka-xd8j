@@ -1,0 +1,29 @@
+{
+  "url": "https://uborochka-xd8j.onrender.com/health",
+  "observation_started_at_utc": "2026-12-09T20:25:07.419282+00:00",
+  "observation_ended_at_utc": "2026-12-09T20:35:07.634418+00:00",
+  "requested_duration_seconds": 600.0,
+  "actual_duration_seconds": 600.215,
+  "interval_seconds": 30.0,
+  "timeout_seconds": 10.0,
+  "checks": 21,
+  "successful_checks": 21,
+  "failed_checks": 0,
+  "availability_percent": 100.0,
+  "mean_latency_ms": 255.781,
+  "p50_latency_ms": 218.235,
+  "p95_latency_ms": 512.77,
+  "p99_latency_ms": 534.697,
+  "first_probe": {
+    "started_at_utc": "2026-12-09T20:25:07.419282+00:00",
+    "finished_at_utc": "2026-12-09T20:25:07.697957+00:00",
+    "status_code": 200,
+    "success": true,
+    "latency_ms": 278.677,
+    "error_type": "",
+    "error_message": ""
+  },
+  "first_probe_is_cold_start_candidate": true,
+  "interrupted": false,
+  "latency_population": "all probes, including unsuccessful probes"
+}

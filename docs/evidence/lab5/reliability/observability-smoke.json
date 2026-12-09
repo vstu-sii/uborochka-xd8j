@@ -1,0 +1,293 @@
+{
+  "recorded_at_utc": "2026-12-09T20:32:02.040124+00:00",
+  "tested_commit": "591093eaba8224519f02f996799da6b7c986683f",
+  "environment": {
+    "compose_project": "lab5reliability",
+    "network_override": "tests/load/compose.codespaces.yml (host.docker.internal host-gateway)",
+    "production_database_used": false,
+    "gigachat_api_called": false,
+    "mock_provider_delay_seconds": 0.05,
+    "mock_tokens_per_call": 37,
+    "daily_request_limit": 5,
+    "isolation": "new Compose project and project-scoped volumes",
+    "python_host": "Python 3.14.2",
+    "docker_engine": "29.8.0-1"
+  },
+  "app_endpoints": {
+    "/health": {
+      "status": 200,
+      "body": {
+        "status": "healthy",
+        "commit": null
+      }
+    },
+    "/live": {
+      "status": 200,
+      "body": {
+        "status": "alive"
+      }
+    },
+    "/metrics": {
+      "status": 200,
+      "response_bytes": 6187,
+      "required_metric_families_present": {
+        "http_requests_total": true,
+        "http_errors_total": true,
+        "http_request_duration_seconds": true,
+        "model_calls_total": true,
+        "model_tokens_total": true,
+        "limit_triggers_total": true,
+        "guard_denied_total": true
+      }
+    }
+  },
+  "prometheus": {
+    "health_status": 200,
+    "targets": [
+      {
+        "job": "uborochka",
+        "health": "up",
+        "last_error": ""
+      }
+    ],
+    "queries": {
+      "sum(rate(http_requests_total[5m]))": [
+        {
+          "labels": {},
+          "value": "0.14093959731543626"
+        }
+      ],
+      "sum(http_errors_total{endpoint=\"/inspection\",status=\"429\"})": [
+        {
+          "labels": {},
+          "value": "2"
+        }
+      ],
+      "histogram_quantile(0.95,sum by (le,endpoint)(rate(http_request_duration_seconds_bucket[5m])))": [
+        {
+          "labels": {
+            "endpoint": "/live"
+          },
+          "value": "NaN"
+        },
+        {
+          "labels": {
+            "endpoint": "/inspection"
+          },
+          "value": "0.24156249999999999"
+        },
+        {
+          "labels": {
+            "endpoint": "/health"
+          },
+          "value": "0.037499999999999985"
+        }
+      ],
+      "sum by (provider,model,degraded)(model_calls_total)": [
+        {
+          "labels": {
+            "degraded": "false",
+            "model": "GigaChat-2-Max",
+            "provider": "gigachat"
+          },
+          "value": "16"
+        }
+      ],
+      "sum by (provider,model)(model_tokens_total)": [
+        {
+          "labels": {
+            "model": "GigaChat-2-Max",
+            "provider": "gigachat"
+          },
+          "value": "592"
+        }
+      ],
+      "sum by (limit)(limit_triggers_total)": [
+        {
+          "labels": {
+            "limit": "daily_requests"
+          },
+          "value": "2"
+        }
+      ],
+      "sum(increase(model_tokens_total[5m]))": [
+        {
+          "labels": {},
+          "value": "413.5992142857143"
+        }
+      ],
+      "sum(increase(limit_triggers_total[5m]))": [
+        {
+          "labels": {},
+          "value": "1.0067114093959733"
+        }
+      ]
+    }
+  },
+  "grafana": {
+    "health_status": 200,
+    "version": "11.3.1",
+    "dashboard_status": 200,
+    "dashboard_uid": "uborochka-production",
+    "panel_count": 9,
+    "panel_titles": [
+      "Запросы в секунду",
+      "Ошибки запросов",
+      "p95 задержка",
+      "Вызовы модели по провайдерам и моделям",
+      "Токены по моделям",
+      "Срабатывания лимитов",
+      "Отказы защитных проверок",
+      "Свежие события приложения",
+      "Tempo search"
+    ],
+    "alert_evaluation": [
+      {
+        "name": "Аномальный расход токенов",
+        "state": "firing",
+        "alert_states": [
+          "Alerting"
+        ],
+        "health": "ok",
+        "last_evaluation": "2026-12-09T20:29:50Z"
+      },
+      {
+        "name": "Сработали лимиты пользователя",
+        "state": "firing",
+        "alert_states": [
+          "Alerting"
+        ],
+        "health": "ok",
+        "last_evaluation": "2026-12-09T20:29:50Z"
+      }
+    ],
+    "datasource_health": {
+      "prometheus": {
+        "status": 200,
+        "message": "Successfully queried the Prometheus API."
+      },
+      "loki": {
+        "status": 200,
+        "message": "Data source successfully connected."
+      },
+      "tempo": {
+        "status": 404,
+        "message": "{\"message\":\"Method not implemented\",\"messageId\":\"plugin.notImplemented\",\"statusCode\":404,\"traceID\":\"\"}",
+        "interpretation": "Tempo datasource plugin returns Method not implemented for the generic CheckHealth endpoint; the plugin buildinfo and search proxy routes were checked separately."
+      }
+    },
+    "active_alertmanager_instances_status": 200,
+    "active_alertmanager_instances_count": 2,
+    "tempo_plugin_proxy": {
+      "buildinfo_status": 200,
+      "tempo_version": "2.6.1",
+      "traceql_search_status": 200,
+      "llm_call_traces_returned": 20,
+      "search_route": "/api/datasources/proxy/uid/tempo/api/search",
+      "dashboard_query": {
+        "query": "{ resource.service.name=\"uborochka-api\" }",
+        "status": 200,
+        "traces_returned": 20
+      },
+      "llm_call_query": {
+        "query": "{ name=\"llm.call\" }",
+        "status": 200,
+        "traces_returned": 20
+      },
+      "check_health_status": 404,
+      "check_health_note": "The Tempo datasource plugin does not implement the generic health check; its buildinfo and search proxy routes returned HTTP 200."
+    },
+    "backend_query_api_diagnostic": {
+      "status": 500,
+      "reason": "The Tempo backend query plugin does not accept queryType=traceql through the generic /api/ds/query endpoint. The provisioned dashboard uses the frontend Tempo datasource search route, which returned HTTP 200."
+    }
+  },
+  "loki": {
+    "query_status": "success",
+    "inspection_events_returned": 21,
+    "provider_model_counts": {
+      "gigachat/GigaChat-2-Max": 16,
+      "baseline/baseline-heuristic-v1": 5
+    },
+    "limit_event_lines_returned": 7
+  },
+  "tempo": {
+    "search_status": 200,
+    "llm_call_trace_count": 21,
+    "accepted_span_metrics": [
+      "tempo_receiver_accepted_spans{receiver=\"tempo/otlp_receiver\",transport=\"grpc\"} 1160"
+    ]
+  },
+  "services": [
+    {
+      "service": "alloy",
+      "state": "running",
+      "status": "Up 6 minutes",
+      "image": "grafana/alloy:v1.5.1@sha256:01a63f4e032ce54ee94b22049bc27f597e74f85566478c377f4b5c7f020c1eb3"
+    },
+    {
+      "service": "app",
+      "state": "running",
+      "status": "Up 3 minutes (healthy)",
+      "image": "lab5reliability-app"
+    },
+    {
+      "service": "db",
+      "state": "running",
+      "status": "Up 6 minutes (healthy)",
+      "image": "postgres:16.15-alpine@sha256:aa6cb33cf4c19c765cefcf48d96176258800870a9a1e930ad126200f9d825139"
+    },
+    {
+      "service": "grafana",
+      "state": "running",
+      "status": "Up 6 minutes",
+      "image": "grafana/grafana:11.3.1@sha256:fa801ab6e1ae035135309580891e09f7eb94d1abdbd2106bdc288030b028158c"
+    },
+    {
+      "service": "loki",
+      "state": "running",
+      "status": "Up 6 minutes",
+      "image": "grafana/loki:3.2.1@sha256:09a53b4a4ff81ffcd8f13886df19d33fac7a8d3aaf952e3c7e66cbade5b2fc31"
+    },
+    {
+      "service": "migrate",
+      "state": "exited",
+      "status": "Exited (0) 3 minutes ago",
+      "image": "postgres:16.15-alpine@sha256:aa6cb33cf4c19c765cefcf48d96176258800870a9a1e930ad126200f9d825139"
+    },
+    {
+      "service": "prometheus",
+      "state": "running",
+      "status": "Up 6 minutes",
+      "image": "prom/prometheus:v2.55.1@sha256:2659f4c2ebb718e7695cb9b25ffa7d6be64db013daba13e05c875451cf51b0d3"
+    },
+    {
+      "service": "tempo",
+      "state": "running",
+      "status": "Up 6 minutes",
+      "image": "grafana/tempo:2.6.1@sha256:ef4384fce6e8ad22b95b243d8fc165628cda655376fd50e7850536ad89d71d50"
+    }
+  ],
+  "postgres": {
+    "pg_isready": "/var/run/postgresql:5432 - accepting connections",
+    "assessments": 21,
+    "daily_usage_rows": 5,
+    "migrations": [
+      "0001_init.sql",
+      "0002_prototype_inspections.sql",
+      "0003_usage_limits.sql"
+    ],
+    "migration_exit_code": 0
+  },
+  "cleanup": {
+    "compose_down_v_completed": true,
+    "remaining_containers": 0,
+    "remaining_volumes": 0,
+    "remaining_networks": 0,
+    "resources": {
+      "containers": [],
+      "volumes": [],
+      "networks": []
+    }
+  }
+}

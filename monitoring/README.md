@@ -47,7 +47,11 @@ Grafana provisions two independent alerts:
   GigaChat response reports `usage.total_tokens`; any nonzero usage across the
   five successful requests makes the sum exceed 1. No fixed image-token cost
   is assumed. Raise the threshold for production once normal traffic is known.
-  To test this alert, configure a valid `GIGACHAT_AUTH_KEY`.
+  To test provider instrumentation and this alert without credentials, use the
+  test-only delayed mock in `tests/load/compose.mock-gigachat.yml`; it reports
+  37 synthetic tokens per call and never invokes the GigaChat SDK. A real
+  `GIGACHAT_AUTH_KEY` is only needed to test the external service and must not be
+  used for routine alert checks.
 - **Сработали лимиты пользователя**:
   `sum(increase(limit_triggers_total[5m])) > 0`. Run the script without
   `GIGACHAT_AUTH_KEY`; the first five baseline-эвристика (Pillow) requests
@@ -73,6 +77,9 @@ for the script. Use a disposable staging database/user because usage counters
 persist for the current day.
 
 Screenshots: `docs/img/` contains a TODO for a person to capture the dashboard;
-no screenshots are claimed as verified here. Starting the Grafana stack and
-verifying a live alert were not checked in this environment and need a human
-check.
+no screenshots are claimed as verified here. The test-only Grafana,
+Prometheus, Loki, Tempo, Alloy, dashboard provisioning, and mock-provider alert
+checks are recorded in
+`docs/evidence/lab5/reliability/observability-smoke.json`. These local results
+do not verify the production Render monitoring setup or the external
+GigaChat-2-Max service.
