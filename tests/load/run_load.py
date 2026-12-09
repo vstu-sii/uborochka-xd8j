@@ -465,7 +465,7 @@ def write_results(
         "max_in_flight",
     ]
     with (output_dir / "summary.csv").open("w", newline="") as file:
-        writer = csv.DictWriter(file, fieldnames=columns)
+        writer = csv.DictWriter(file, fieldnames=columns, lineterminator="\n")
         writer.writeheader()
         writer.writerows(
             {key: stage.get(key, 0) for key in columns} for stage in stages
@@ -482,7 +482,7 @@ def write_results(
         "p95_ms",
     ]
     with (output_dir / "timeseries.csv").open("w", newline="") as file:
-        writer = csv.DictWriter(file, fieldnames=bucket_columns)
+        writer = csv.DictWriter(file, fieldnames=bucket_columns, lineterminator="\n")
         writer.writeheader()
         for stage in stages:
             for bucket in stage["time_buckets"]:
