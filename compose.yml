@@ -22,7 +22,7 @@ services:
       - uborochka
 
   db:
-    image: postgres:16-alpine
+    image: postgres:16.15-alpine@sha256:aa6cb33cf4c19c765cefcf48d96176258800870a9a1e930ad126200f9d825139
     environment:
       POSTGRES_USER: uborochka
       POSTGRES_PASSWORD: uborochka
@@ -40,7 +40,7 @@ services:
       - uborochka
 
   migrate:
-    image: postgres:16-alpine
+    image: postgres:16.15-alpine@sha256:aa6cb33cf4c19c765cefcf48d96176258800870a9a1e930ad126200f9d825139
     depends_on:
       db:
         condition: service_healthy

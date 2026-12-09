@@ -32,6 +32,20 @@ cp .env.example .env
 docker compose up --build
 ```
 
+Для разработки и запуска тестов используется Python 3.14.2 и dev-lock:
+
+```bash
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install --require-hashes -r requirements-dev.txt
+python -m pytest -q
+```
+
+Для production-образа Docker устанавливает только зависимости из
+`requirements.txt` с проверкой хешей. Исходные ограничения прямых зависимостей
+находятся в `requirements.in`; генерация lock-файлов описана в
+[`docs/release.md`](docs/release.md).
+
 Миграции БД применяются при старте. Интерфейс: `http://localhost:8000`,
 API документация: `http://localhost:8000/docs`, health-check —
 `http://localhost:8000/health`; liveness без проверки БД —
@@ -64,6 +78,7 @@ primary-модель GigaChat-2-Max, задайте `GIGACHAT_AUTH_KEY`; при 
 │   ├── deploy.md            # CI/CD, Render и откат
 │   ├── environments.md      # local/staging/prod
 │   ├── lab4-delivery.md     # DoD и команды проверки Lab 4
+│   ├── release.md           # lockfiles и подготовка релиза
 │   └── agent-workflow.md    # отчёт DELIVERY
 ├── .github/
 │   ├── workflows/ci.yml     # CI на PR и push
@@ -71,7 +86,10 @@ primary-модель GigaChat-2-Max, задайте `GIGACHAT_AUTH_KEY`; при 
 │   └── workflows/rollback.yml
 │   └── PULL_REQUEST_TEMPLATE.md
 ├── Dockerfile                # прод-образ
+├── requirements.in           # прямые production-зависимости
 ├── requirements.txt
+├── requirements-dev.in       # прямые dev/CI-зависимости
+├── requirements-dev.txt
 ├── .env.example
 └── README.md
 ```
