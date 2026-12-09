@@ -94,7 +94,7 @@ docker build .
 | Отчёт нагрузочного тестирования | [docs/load-testing.md](./load-testing.md), [load-testing evidence](./evidence/lab5/load-testing/) |
 | Сценарии отказов модели и БД | [docs/failure-scenarios.md](./failure-scenarios.md), [PostgreSQL outage evidence](./evidence/lab5/failure-scenarios/postgres-outage.json) |
 | Фиксация релизных зависимостей | [requirements.in](../requirements.in), [requirements.txt](../requirements.txt), [requirements-dev.in](../requirements-dev.in), [requirements-dev.txt](../requirements-dev.txt), [docs/release.md](./release.md) |
-| Релизный Git tag | `lab5-delivery-release`; аннотированный тег на финальном проверенном commit |
+| Релизный Git tag | `lab5-delivery-release-v2`; аннотированный тег на финальном проверенном commit. Первый тег оставлен неизменным после ошибки runner |
 | Отчёт надёжности и доступности | [docs/reliability.md](./reliability.md), [reliability evidence](./evidence/lab5/reliability/) |
 | Принятый выбор primary/fallback | [ADR-0001](./adr/0001-model-degradation.md), [ADR-0002](./adr/0002-ai-engineer-model.md) |
 | Набор load / uptime сценариев | [tests/load/](../tests/load/), [scripts/check_uptime.py](../scripts/check_uptime.py) |
@@ -113,10 +113,10 @@ docker build .
 | Названы решения, давшие прирост, и те, что не сработали | Ablation / experiment report в доступном репозитории не найден | `docs/experiments/lab5.md` отсутствует | не выполнено |
 | Отчёт качества содержит динамику за семестр и ограничения | Артефакт Quality & Safety в этой проверке не найден | `docs/quality/final-quality-report.md` отсутствует | не выполнено |
 | Отчёт безопасности содержит повторные атаки и оценку рисков | Артефакт Quality & Safety в этой проверке не найден | `docs/quality/final-security-report.md` отсутствует | не выполнено |
-| Quality-gates зелёные на релизе | CI проверяет PR в `lab4-delivery-infrastructure` и запускается на `lab5-*` tags; фактический GitHub check нужно оценить после публикации PR/tag | [CI workflow](../.github/workflows/ci.yml), [final check](./evidence/lab5/final-check.md) | выполнено с ограничениями |
+| Quality-gates зелёные на релизе | CI runner закреплён на Ubuntu 24.04; новый PR/tag run проверяется отдельно. Первый tag run завершился до тестов из-за недоступности Python 3.14.2 на Ubuntu 26.04 | [CI workflow](../.github/workflows/ci.yml), [final check](./evidence/lab5/final-check.md) | выполнено с ограничениями |
 | Нагрузочное проведено, предел системы записан | Матрица измерений, SLO-порог и максимальные проверенные ступени записаны отдельно для Pillow и mock | [load report](./load-testing.md), commit `75455b0cd84a7986659b787ae99b2a977fc6c650` | выполнено |
 | Отказ модели и БД обрабатывается штатно | DB outage возвращал ожидаемый 503 и восстановился; provider retries/fallback проверены с SDK-моками | [failure report](./failure-scenarios.md), commit `9727563b1d5d80e84688ef0ffcf9a64fa60acf9d` | выполнено с ограничениями |
-| Релизный тег собирается воспроизводимо | Hash-locked dependencies, pinned runtime/container digests, tag CI; tag указывает на финальный commit | [release guide](./release.md), [final check](./evidence/lab5/final-check.md) | выполнено |
+| Релизный тег собирается воспроизводимо | Hash-locked dependencies, pinned runtime/container digests; новый tag v2 указывает на финальный commit | [release guide](./release.md), [final check](./evidence/lab5/final-check.md) | выполнено с ограничениями |
 | Аптайм и латентность за период приведены в отчёте | 21/21 `/health` check за 600.215 секунд; долгосрочная стабильность не подтверждена | [reliability report](./reliability.md), [uptime CSV](./evidence/lab5/reliability/uptime.csv) | выполнено с ограничениями |
 | North Star измерена и сравнена с целью | Product артефакт не обнаружен | `docs/north-star.md` отсутствует | не выполнено |
 | Каждая боль PRD классифицирована с примером | Product acceptance артефакт не обнаружен | `docs/acceptance.md` отсутствует | не выполнено |
@@ -138,3 +138,7 @@ docker build .
 - В доступной ветке отсутствуют обязательные Product, AI Engineer и Quality &
   Safety артефакты, перечисленные в таблице DoD. Эта Delivery сдача не заменяет
   PR остальных ролей и не подтверждает их выполнение.
+- Первый release tag `lab5-delivery-release` не перемещался: его GitHub Actions
+  run завершился на выборе Python для Ubuntu 26.04 до установки зависимостей.
+  Новый candidate tag `lab5-delivery-release-v2` должен быть создан только
+  после успешной проверки исправленного runner в PR.

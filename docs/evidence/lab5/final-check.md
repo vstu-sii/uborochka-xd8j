@@ -2,13 +2,11 @@
 
 Дата фиксации результатов: **2026-12-09 UTC**
 Ветка: `lab5-delivery-testing`
-Базовый commit исходного дерева: `34eba4fca23203d87e107f874d46a6a7c2131019`
+Commit приложения и дерева перед первым tag: `715704c0ba575d9fc99596fcdd4e179586553622`
 
-Финальные docs/README/CI изменения проверялись в рабочем дереве поверх
-указанного commit. Runtime-код и lockfiles этой задачей не менялись. Указанный
-SHA — версия приложения для финальных локальных тестов, а не SHA будущего
-финального documentation commit. Проверки GitHub Actions на PR и release tag
-нужно оценивать отдельно после публикации.
+Локальные app tests и Docker checks выполнены на этом SHA и рабочем дереве.
+Последующие изменения затрагивают только GitHub runner configuration и
+документацию; runtime-код и lockfiles не менялись.
 
 ## Локальные проверки
 
@@ -61,17 +59,26 @@ requirements выполнена на commit `948d491ef6d2c99687641592496e81b21c4
 - Lab 4 ещё не в `main`; его PR #8 в `main` открыт и имеет состояние
   `MERGEABLE`. Lab 5 поэтому оформляется как stacked PR с base
   `lab4-delivery-infrastructure`.
-- Тег `lab5-delivery-release` отсутствовал на локальных и origin refs перед
-  публикацией. CI настроен на PR в `main` и `lab4-delivery-infrastructure`, а
-  также на `lab5-*` tags. Production deploy workflow запускается только push в
-  `main`; Git tag не запускает deployment.
+- Первый тег `lab5-delivery-release` оставлен неизменным. Его push и PR run на
+  SHA `715704c0ba575d9fc99596fcdd4e179586553622` завершились до тестов:
+  `actions/setup-python@v5` не нашёл Python 3.14.2 на Ubuntu 26.04, выбранной
+  `ubuntu-latest`. Неуспешные [tag run 48404648589](https://github.com/vstu-sii/uborochka-xd8j/actions/runs/48404648589)
+  и [PR run 48404796029](https://github.com/vstu-sii/uborochka-xd8j/actions/runs/48404796029)
+  остановились на setup-python; установка зависимостей, тесты и build были
+  skipped. Runner CI и deploy verification закреплён на Ubuntu 24.04; итог
+  PR/tag CI после этого исправления фиксируется по новым фактическим runs.
+- Новый release tag `lab5-delivery-release-v2` предназначен для финального
+  исправленного commit; существующий тег не перемещается. CI настроен на PR в
+  `main` и `lab4-delivery-infrastructure`, а также на `lab5-*` tags. Production
+  deploy workflow запускается только в `main`; Git tag не запускает deployment.
 - `GIGACHAT_AUTH_KEY` отсутствует в process environment и локальном `.env`.
   Реальный API smoke-test не запускался; моки не выдаются за реальные
   измерения. В `infrastructure-check.md` scanner находил только пустую строку
   `GIGACHAT_AUTH_KEY=`, не credential.
-- Настоящий GitHub Actions status на PR и release tag не был доступен до их
-  публикации. Он не выводится из локальных тестов; проверяется отдельно и
-  сообщается как success, failure или pending по фактическому результату.
+- GitHub Actions для исходного PR и первого release tag завершился failure на
+  setup-python; это runner image/version availability, а не тест или сборка.
+  Исправление проверяется новым PR run. Статус нового tag run сообщается по
+  фактическому результату, а не выводится из локальных тестов.
 
 Предыдущие load, DB failure/recovery и Render результаты имеют отдельные SHA и
 пределы применения; они не объединяются в один прогон. Сводка и общий DoD

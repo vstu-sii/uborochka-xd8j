@@ -120,20 +120,24 @@ multi-platform manifest index; `latest` не используется.
 ## Релизный тег
 
 Официальная роль Lab 5 требует Git tag и lock-файлы, но не задаёт точный
-формат имени тега. Для проверенной версии используется
-`lab5-delivery-release`; тег указывает на финальный проверенный commit.
+формат имени тега. Первый тег `lab5-delivery-release` опубликован на commit
+`715704c0ba575d9fc99596fcdd4e179586553622`. Его CI остановился на setup-python:
+`ubuntu-latest` выбрал Ubuntu 26.04, где `actions/setup-python@v5` не нашёл
+Python 3.14.2. Тег сохранён неизменным. После фикса runner на Ubuntu 24.04
+проверенная версия будет помечена новым тегом `lab5-delivery-release-v2`.
 
-После проверки итогового commit создать и опубликовать аннотированный тег:
+После успешных PR checks создать и опубликовать аннотированный тег:
 
 ```bash
 git rev-parse HEAD
-git tag -a lab5-delivery-release -m "Lab 5 Delivery: testing, reliability and reproducible release"
-git push origin lab5-delivery-release
+git tag -a lab5-delivery-release-v2 -m "Lab 5 Delivery: testing, reliability and reproducible release"
+git push origin lab5-delivery-release-v2
 ```
 
-CI проверяет теги `lab5-*`, включая release tag. Production deployment
-workflow запускается только при push в `main`; Git tag не запускает deploy.
-Merge и production deployment этим шагом не выполняются.
+CI проверяет теги `lab5-*`, включая новый release tag. Production deployment
+workflow запускается только при push в `main`; Git tag не запускает deployment.
+Изменение runner в deploy verification не запускает deployment. Merge и
+production deployment этим шагом не выполняются.
 
 ## Ограничения воспроизводимости
 
