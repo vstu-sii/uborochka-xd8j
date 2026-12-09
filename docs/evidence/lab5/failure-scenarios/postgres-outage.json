@@ -1,0 +1,96 @@
+{
+  "date_utc": "2026-12-09T19:57:37Z",
+  "tested_commit": "9727563b1d5d80e84688ef0ffcf9a64fa60acf9d",
+  "branch": "lab5-delivery-testing",
+  "environment": {
+    "host_python": "3.14.2",
+    "docker_engine": "29.8.0-1",
+    "docker_compose": "v5.5.1",
+    "app_python_image": "python:3.12-slim",
+    "compose_project": "lab5failures",
+    "network_override": "tests/load/compose.codespaces.yml",
+    "production_database_used": false,
+    "gigachat_api_called": false
+  },
+  "commands": [
+    "DOCKER_BUILDKIT=0 docker compose --env-file /dev/null -p lab5failures -f compose.yml -f monitoring/compose.monitoring.yml -f tests/load/compose.codespaces.yml up -d --build",
+    "docker compose --env-file /dev/null -p lab5failures -f compose.yml -f monitoring/compose.monitoring.yml -f tests/load/compose.codespaces.yml stop db",
+    "docker compose --env-file /dev/null -p lab5failures -f compose.yml -f monitoring/compose.monitoring.yml -f tests/load/compose.codespaces.yml start db",
+    "docker compose --env-file /dev/null -p lab5failures -f compose.yml -f monitoring/compose.monitoring.yml -f tests/load/compose.codespaces.yml down -v"
+  ],
+  "migrations": {
+    "exit_code": 0,
+    "files_applied": [
+      "0001_init.sql",
+      "0002_prototype_inspections.sql",
+      "0003_usage_limits.sql"
+    ]
+  },
+  "database_outage": {
+    "synthetic_image": "PNG 32x32",
+    "before_outage": {
+      "post_inspection_status": 200,
+      "elapsed_ms": 77.5,
+      "provider": "baseline",
+      "model": "baseline-heuristic-v1"
+    },
+    "while_stopped": {
+      "health_status": 503,
+      "health_elapsed_ms": 7.6,
+      "live_status": 200,
+      "live_elapsed_ms": 2.6,
+      "post_inspection_status": 503,
+      "post_inspection_elapsed_ms": 8.8,
+      "post_inspection_detail": "Сервис лимитов временно недоступен.",
+      "assessment_rows_before_retry": 0
+    },
+    "recovery": {
+      "pg_isready_ready_on_attempt": 1,
+      "health_status": 200,
+      "retry_status": 200,
+      "retry_elapsed_ms": 127,
+      "assessment_rows_after_retry": 1
+    }
+  },
+  "monitoring": {
+    "prometheus_target": {
+      "job": "uborochka",
+      "up": 1
+    },
+    "prometheus_metrics": {
+      "database_errors_total_operation_usage": 1,
+      "http_errors_total_inspection_503": 1,
+      "baseline_calls_degraded_false": 2,
+      "baseline_tokens": 0
+    },
+    "loki": {
+      "query": "{job=\"docker\"} |= \"database_unavailable\"",
+      "usage_event_found": true,
+      "event": {
+        "event": "database_unavailable",
+        "operation": "usage",
+        "error_type": "OperationalError"
+      }
+    },
+    "grafana_health_status": 200,
+    "tempo": {
+      "inspection_trace_found": true,
+      "span": "llm.call",
+      "provider": "baseline",
+      "model": "baseline-heuristic-v1",
+      "tokens": 0,
+      "degraded": false
+    }
+  },
+  "cleanup": {
+    "compose_down_v": "completed",
+    "project_containers_remaining": 0,
+    "project_volumes_remaining": 0
+  },
+  "limitations": [
+    "PostgreSQL failure used a stopped local test container; production and external databases were not touched.",
+    "The request failed before model invocation and persistence; ambiguous commit recovery and general API idempotency were not tested.",
+    "GigaChat behavior was tested with SDK mocks only; no real key or network request was used.",
+    "Codespaces bridge networking required the host-gateway test-only override."
+  ]
+}
