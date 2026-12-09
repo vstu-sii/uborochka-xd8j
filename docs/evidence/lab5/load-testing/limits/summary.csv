@@ -1,0 +1,2 @@
+users,duration_target_seconds,duration_actual_seconds,request_count,successful,rate_limited_429,http_5xx,timeouts,transport_errors,unexpected_errors,unexpected_error_percent,rps,mean_latency_ms,p50_ms,p95_ms,p99_ms,degraded_responses,max_in_flight
+12,10.0,2.122,20,5,15,0,0,0,0,0.0,9.425378953886627,419.39298494999093,560.9660300005999,567.9765509994468,632.720961000814,0,12

@@ -1,0 +1,55 @@
+{
+  "captured_at_utc": "2026-12-09T19:31:29.889214+00:00",
+  "project": "lab5load-limits",
+  "target_health": [
+    {
+      "job": "uborochka",
+      "health": "up"
+    }
+  ],
+  "queries": {
+    "sum(limit_triggers_total)": [
+      {
+        "labels": {},
+        "value": "15"
+      }
+    ],
+    "model_calls_total": [
+      {
+        "labels": {
+          "__name__": "model_calls_total",
+          "degraded": "false",
+          "instance": "host.docker.internal:8000",
+          "job": "uborochka",
+          "model": "baseline-heuristic-v1",
+          "provider": "baseline"
+        },
+        "value": "5"
+      }
+    ],
+    "http_200": [
+      {
+        "labels": {
+          "__name__": "http_requests_total",
+          "endpoint": "/inspection",
+          "instance": "host.docker.internal:8000",
+          "job": "uborochka",
+          "status": "200"
+        },
+        "value": "5"
+      }
+    ],
+    "http_429": [
+      {
+        "labels": {
+          "__name__": "http_requests_total",
+          "endpoint": "/inspection",
+          "instance": "host.docker.internal:8000",
+          "job": "uborochka",
+          "status": "429"
+        },
+        "value": "15"
+      }
+    ]
+  }
+}

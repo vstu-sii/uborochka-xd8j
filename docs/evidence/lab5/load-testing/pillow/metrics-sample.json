@@ -1,0 +1,25 @@
+{
+  "source": "Direct /metrics scrape after the recorded Pillow suites; Prometheus /api/v1/targets",
+  "prometheus_target": {
+    "job": "uborochka",
+    "health": "up"
+  },
+  "observed_metrics": {
+    "http_requests_total": {
+      "endpoint": "/inspection",
+      "status": "200",
+      "value": 7622
+    },
+    "model_calls_total": {
+      "provider": "baseline",
+      "model": "baseline-heuristic-v1",
+      "degraded": "false",
+      "value": 7622
+    },
+    "model_tokens_total": {
+      "provider": "baseline",
+      "model": "baseline-heuristic-v1",
+      "value": 0
+    }
+  }
+}
