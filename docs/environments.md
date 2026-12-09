@@ -7,7 +7,7 @@
 | Порты | API `8000`, PostgreSQL `5432` | API `8001`, PostgreSQL `5433` | Render HTTPS; database private URL |
 | Лимиты (по умолчанию) | 100 запросов / 100 000 токенов в день, $10/месяц | те же, можно задать отдельно | задаются Render env vars |
 | Авторизация | API key не обязателен локально | API key включается при задании `INSPECTION_API_KEY` | `APP_ENV=production` требует `INSPECTION_API_KEY` |
-| Провайдер модели | baseline-эвристика (Pillow); Gemini выключен | baseline-эвристика (Pillow); Gemini выключен | baseline-эвристика (Pillow), Gemini опционально |
+| Провайдер модели | baseline-эвристика (Pillow); GigaChat опционально через `GIGACHAT_AUTH_KEY` | baseline-эвристика (Pillow); GigaChat опционально через `GIGACHAT_AUTH_KEY` | baseline-эвристика (Pillow); GigaChat-2-Max опционально |
 | Уровень логов | `INFO` | `INFO` | `INFO` (Render env) |
 
 `/metrics` остаётся открытым, когда `METRICS_TOKEN` не задан. В локальном
@@ -33,8 +33,9 @@ production. Токены для базовой эвристики оценива
 
 ## Запуск staging на чистой машине
 
-Нужны Docker Engine и Docker Compose v2. Секреты не требуются при выключенном
-Gemini. Для собственного набора параметров создайте `.env.staging` из
+Нужны Docker Engine и Docker Compose v2. Секреты не требуются, если
+`GIGACHAT_AUTH_KEY` не задан: приложение использует baseline. Для собственного
+набора параметров создайте `.env.staging` из
 `.env.staging.example`; этот файл игнорируется Git.
 
 ```bash

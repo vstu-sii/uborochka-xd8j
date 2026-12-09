@@ -43,15 +43,14 @@ Tempo search and recent logs panels side by side.
 Grafana provisions two independent alerts:
 
 - **Аномальный расход токенов**: `sum(increase(model_tokens_total[5m])) > 1`.
-  This smoke-test threshold is intentionally conservative. Five successful
-  Gemini responses with nonzero `usage_metadata.total_token_count` contribute
-  at least 1 token apiece: five calls contribute at least 5 in total, so the
-  `> 1` threshold is reachable without assuming a fixed image-token cost.
-  Raise the smoke-test threshold for production once normal traffic is known.
-  For this rule, enable Gemini and provide a valid key.
+  This smoke-test threshold is intentionally conservative. Each successful
+  GigaChat response reports `usage.total_tokens`; any nonzero usage across the
+  five successful requests makes the sum exceed 1. No fixed image-token cost
+  is assumed. Raise the threshold for production once normal traffic is known.
+  To test this alert, configure a valid `GIGACHAT_AUTH_KEY`.
 - **Сработали лимиты пользователя**:
-  `sum(increase(limit_triggers_total[5m])) > 0`. Run the script with Gemini
-  disabled or no key; the first five baseline-эвристика (Pillow) requests
+  `sum(increase(limit_triggers_total[5m])) > 0`. Run the script without
+  `GIGACHAT_AUTH_KEY`; the first five baseline-эвристика (Pillow) requests
   succeed and request six returns HTTP 429, incrementing the limit metric.
 
 Configure `DAILY_REQUEST_LIMIT=5`, `DAILY_TOKEN_LIMIT=5000000`, and
@@ -61,13 +60,13 @@ Configure `DAILY_REQUEST_LIMIT=5`, `DAILY_TOKEN_LIMIT=5000000`, and
 API_BASE_URL=http://localhost:8000 python scripts/simulate_anomaly.py
 ```
 
-The configured token cap is 5,000,000; five Gemini calls reserve 5 × 1,000 =
-5,000 tokens before calls, then reconcile those reservations to the actual
+The configured token cap is 5,000,000; five GigaChat calls reserve 5 × 1,000 =
+5,000 tokens before calls, then reconcile those reservations to actual
 provider-reported token totals. This leaves substantial headroom for the
 script's five-call batch; the sixth request is rejected by the request limit
 before invoking a provider. Run the batch within five minutes for the rolling
 alert window. Use a fresh `MAID_ID` for each run, because request counters
-persist per user and day. With baseline and no Gemini key, paid-model tokens
+persist per user and day. With baseline and no GigaChat key, paid-model tokens
 remain zero, but the sixth request still triggers the user-limit alert. If
 production auth is enabled, set `INSPECTION_API_KEY` in the process environment
 for the script. Use a disposable staging database/user because usage counters
