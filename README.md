@@ -146,3 +146,10 @@ Grafana: <http://localhost:3000> (`admin` / `change-me` только для ло
 [scripts/demo-seed/README.md](scripts/demo-seed/README.md). Команда `seed`/`reset`
 принимает только loopback URL к базе `uborochka_demo` пользователем
 `uborochka_demo` и удаляет только записи `demo-lab6:*`.
+
+План отказов, резервный сценарий на 2–3 минуты и инструкция записи видео:
+[план Б](docs/demo/plan-b.md),
+[резервный сценарий](docs/demo/fallback-demo.md),
+[инструкция видео](docs/demo/video-recording.md).
+Результаты проверки и состояние Telegram stub:
+[evidence Lab 6](docs/evidence/lab6/delivery-check.md).
