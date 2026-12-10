@@ -9,7 +9,7 @@
 |---|---|
 | Public URL | [uborochka-xd8j.onrender.com](https://uborochka-xd8j.onrender.com) |
 | Render status / deployed time / duration | `Live`, 2026-12-10 17:49:59 UTC, 28.3 sec — сообщил пользователь со страницы Render; снимок dashboard в репозитории отсутствует |
-| Deployed SHA | `9a18d638749d7bcd7a621bdf20ab373fa677738b` — SHA сообщён пользователем и независимо совпал с production `/health`, текущим `HEAD` и release tag |
+| Deployed SHA | `9a18d638749d7bcd7a621bdf20ab373fa677738b` — SHA сообщён пользователем и независимо совпал с production `/health` и commit, на который указывает release tag; документационная ветка после релиза содержит дополнительные commits |
 | Release tag | `lab6-delivery-release` — annotated tag существует в origin и указывает на SHA выше |
 | Auto-Deploy | Пользователь сообщает, что отключён; настройки Render из этой сессии не доступны для независимой проверки |
 

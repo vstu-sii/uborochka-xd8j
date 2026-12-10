@@ -66,8 +66,8 @@ production failover подтверждён отдельно пользовате
   demo monitoring stack.
 - Проверка Markdown-ссылок и `git diff --check` для текущих doc changes
   фиксируются после их выполнения.
-- Статус GitHub checks существующего PR #12 проверяется после обновления base и
-  описания; локальные тесты не считаются результатом GitHub Actions.
+- Текущий GitHub Actions status нужно смотреть в PR #12; локальные тесты не
+  считаются результатом GitHub Actions.
 
 ## Production status
 
