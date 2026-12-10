@@ -1,0 +1,58 @@
+# Production deployment and fallback evidence
+
+Дата фиксации: **2026-12-10 UTC**. Проверка только GET-запросами; production
+не деплоился и production PostgreSQL не изменялась.
+
+## Deployment
+
+| Факт | Результат и источник |
+|---|---|
+| Public URL | [uborochka-xd8j.onrender.com](https://uborochka-xd8j.onrender.com) |
+| Render status / deployed time / duration | `Live`, 2026-12-10 17:49:59 UTC, 28.3 sec — сообщил пользователь со страницы Render; снимок dashboard в репозитории отсутствует |
+| Deployed SHA | `9a18d638749d7bcd7a621bdf20ab373fa677738b` — SHA сообщён пользователем и независимо совпал с production `/health`, текущим `HEAD` и release tag |
+| Release tag | `lab6-delivery-release` — annotated tag существует в origin и указывает на SHA выше |
+| Auto-Deploy | Пользователь сообщает, что отключён; настройки Render из этой сессии не доступны для независимой проверки |
+
+## Read-only production probes
+
+GET-проверки выполнены при обновлении документации, **без POST и без записи в
+production БД**:
+
+| Endpoint | Фактический результат |
+|---|---|
+| `/` | HTTP 200, `text/html`, 4222 bytes; UI-маркеры присутствуют |
+| `/health` | HTTP 200, `status=healthy`, `commit=9a18d638749d7bcd7a621bdf20ab373fa677738b` |
+| `/live` | HTTP 200 |
+| `/prototype/app.js` | HTTP 200, JavaScript |
+| `/openapi.json` | HTTP 200; paths включают `/inspection`, `/live`, `/webhook/telegram` |
+
+UI, публичный health/liveness и deployed SHA подтверждены GET-проверкой. Успешная
+обработка фото и рекомендации в production сообщены пользователем; повторно
+отправлять фото из этой сессии не стали, чтобы не создавать production-запись.
+
+## Production model failure and fallback
+
+Следующие события и значения **переданы пользователем из логов Render**; raw
+export/log attachment в `docs/evidence/lab6/` не предоставлен:
+
+- primary: `provider=gigachat`, `model=GigaChat-2-Max`;
+- `primary_provider_unavailable`, `failure_reason=connect_error`;
+- `model_degraded_to_fallback`, `degraded=true`;
+- завершённый `inspection_completed`: `provider=baseline`, `score=4`, `tokens=0`;
+- в более поздних SDK логах: `Invalid credentials format`.
+
+Это пользовательское свидетельство реального production failover, а не mock.
+Основной провайдер в данный момент не работает. По инструкции пользователя
+credentials и модель не исправлялись; fallback не изменялся. Секреты и значения
+ключей не записывались.
+
+## Video and freeze
+
+Пользователь сообщает, что резервное видео записано и отправлено в чат команды.
+Ссылка, файл, длительность и источник видео в этой задаче не предоставлены;
+доступность и соответствие требованию 2–5 минут с production URL не проверены.
+См. [`docs/demo/video-link.md`](../../demo/video-link.md).
+
+Время объявления freeze в командном чате в доступном контексте отсутствует.
+Auto-Deploy, по сообщению пользователя, выключен, но дату/время freeze нельзя
+подставлять по времени deploy. **Истечение 24 часов не подтверждено.**

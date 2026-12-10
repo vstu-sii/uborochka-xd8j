@@ -1,12 +1,9 @@
-# Lab 6 Delivery — финальная проверка
+# Lab 6 Delivery — evidence и статус DoD
 
-Дата: **2026-12-10 UTC**. Ветка: `lab6-delivery-demo`; исходное состояние до
-этого аудита — `8c1355be4f50ac2822f2a0607c6de8eac0d1efa8`. Код и это evidence
-обновлены в том же рабочем наборе; итоговый commit приведён в отчёте задачи.
-
-Production Render, его БД и внешние Telegram/GigaChat API не изменялись.
-Измерения приложения и мониторинга ниже выполнены только на локальном изолированном
-Compose project `uborochka-lab6-demo`.
+Дата обновления: **2026-12-10 UTC**. Release commit: `9a18d638749d7bcd7a621bdf20ab373fa677738b`;
+annotated tag `lab6-delivery-release` указывает на него. Изменения этого отчёта
+документационные: production не деплоился, production DB не изменялась, Telegram
+бот не запускался.
 
 ## Telegram
 
@@ -22,15 +19,11 @@ Compose project `uborochka-lab6-demo`.
   но настоящим локальным demo PostgreSQL: handler вернул Pillow score 8 и
   recommendations; проверен один сохранённый assessment для тестового Telegram
   user ID. Это не live Telegram вызов.
-- Переменные `TELEGRAM_BOT_TOKEN`, `TELEGRAM_WEBHOOK_SECRET` и
-  `GIGACHAT_AUTH_KEY` в доступном окружении отсутствуют или не заданы. Значения
-  не читались и не выводились; live Bot API/GigaChat smoke-test и регистрация
-  webhook не выполнялись. Также проверены process env и локальные `.env`-файлы
-  без вывода значений. Инвентарь GitHub Actions secrets недоступен: запрос
-  `gh secret list` получил HTTP 403; Render environment из этой сессии проверить
-  нельзя.
-- Инструкция: [`docs/demo/telegram.md`](../../demo/telegram.md). Не
-  регистрировать webhook до разрешённого деплоя версии с handler.
+- В production OpenAPI присутствует `/webhook/telegram`, но бот не запускался,
+  webhook не регистрировался, а доступ к Render/GitHub secrets не подтверждён.
+  Проверки наличия значений в локальном shell и `.env` не раскрывали их;
+  инвентарь GitHub secrets вернул HTTP 403. Не считать Telegram активированным.
+- Инструкция и список нужных secrets: [`docs/demo/telegram.md`](../../demo/telegram.md).
 
 ## Локальный demo runtime и мониторинг
 
@@ -39,9 +32,10 @@ Compose project `uborochka-lab6-demo`.
 reset не удаляет данные вне namespace `demo-lab6:`. Здесь seed/reset повторно
 не запускались, существующие demo данные не удалялись.
 
-В этом аудите добавлен совместимый Codespaces port mapping для готового
-Prometheus host-gateway scrape. Запущены существующие Compose конфигурации
-Grafana, Prometheus, Loki, Tempo и Alloy совместно с demo app/DB. Два
+В предыдущей локальной проверке на release commit добавлен совместимый
+Codespaces port mapping для готового Prometheus host-gateway scrape. Запускались
+существующие Compose конфигурации Grafana, Prometheus, Loki, Tempo и Alloy
+совместно с demo app/DB. Два
 synthetic photo POST сохранены только в `uborochka_demo`; модель вернула
 `baseline-heuristic-v1`, score 8, `degraded=false`.
 
@@ -53,63 +47,63 @@ synthetic photo POST сохранены только в `uborochka_demo`; мод
 | Grafana | `/api/health` HTTP 200; provisioned dashboard «Уборочка — Production overview», 9 панелей |
 | Loki/Alloy | Loki ready; после нового POST app event найден через Loki query |
 | Tempo | найден `POST /inspection` trace `3a717c43090e9b15e75873dd61967491`, включая `llm.call` |
-| Реальная деградация модели | не выполнялась: GigaChat key отсутствует; `degraded=true` подтвержден mock-тестами, не live GigaChat |
+| Реальная деградация модели | production logs, переданные пользователем, показывают GigaChat connect failure → baseline, `degraded=true`, score 4, tokens 0; см. production evidence |
 
-Мониторинг показывает **только локальные demo данные**, а не production
-telemetry. В этой среде baseline — штатный provider, поэтому live-лейбл
-`degraded=false`.
+Мониторинг этой таблицы показывает **только локальные demo данные**, а не
+production telemetry. Локально baseline — штатный provider (`degraded=false`);
+production failover подтверждён отдельно пользовательскими Render logs, см.
+[`production-release.md`](./production-release.md). Raw log export не приложен.
 
 ## Локальные quality gates и CI
 
-- Python **3.14.2**; `python -m ruff check .` — pass; `python -m black --check .`
+- На release commit до этого документационного обновления: Python **3.14.2**;
+  `python -m ruff check .` — pass; `python -m black --check .`
   — pass; `python -m pytest -q` — **61 passed**, 39 upstream deprecation
   warnings от Starlette/FastAPI; `python -m pip check` — конфликтов нет.
 - `docker build .` — pass.
 - `docker compose config -q` — pass для base, staging, monitoring,
   metrics-auth, mock-provider, Codespaces monitoring и комбинированного Lab 6
   demo monitoring stack.
-- `git diff --check` — pass; локальные ссылки в изменённых Markdown — 0
-  отсутствующих.
-- GitHub Actions run отсутствует: CI workflow не запускает push на
-  `lab6-delivery-demo`; он запускается для PR в `main`/`lab4-delivery-infrastructure`,
-  push в `main` и тегов `lab5-*`. PR Lab 6 не создавался, поэтому GitHub CI не
-  заявляется как прошедший.
+- Проверка Markdown-ссылок и `git diff --check` для текущих doc changes
+  фиксируются после их выполнения.
+- Статус GitHub checks существующего PR #12 проверяется после обновления base и
+  описания; локальные тесты не считаются результатом GitHub Actions.
 
-## Production и причина JSON/404
+## Production status
 
-Повторные read-only проверки:
+Read-only проверки подтвердили рабочую UI-разметку, `/health`, `/live`,
+`/prototype/app.js`, путь `/inspection` в OpenAPI и SHA в `/health`. Он совпадает
+с `lab6-delivery-release` и HEAD релизного commit. Время/длительность и статус
+Auto-Deploy взяты из сообщения пользователя о Render dashboard; подтверждение
+по dashboard не доступно. Реальная деградация приведена из пользовательских
+Render logs, не из raw export.
 
-- `/`: HTTP 200, JSON `cleaning-quality-bot` placeholder, не UI;
-- `/health`: HTTP 200, без SHA;
-- `/live`: HTTP 404;
-- `/openapi.json`: version `0.1.0`, routes только `/`, `/health`,
-  `/webhook/telegram`; `/inspection` отсутствует.
-
-Состояние GitHub: `origin/main` = `a04ff36ee4b60470a7df748bc7e554f993be7c43`;
-PR #7 (Lab 3), #8 (Lab 4), #11 (Lab 5) остаются открытыми. Код `origin/main`
-содержит тот же JSON placeholder и Telegram stub, что согласуется с публичным
-поведением. Render commit SHA не опубликован, поэтому точный развернутый SHA
-не подтверждён. Deploy workflow срабатывает только при push в `main`; никакого
-merge, deploy hook, production DB запроса или production deployment не было.
-
-**Вывод:** production не готов для Lab 6 public-URL Demo Day. Release tag и
-PR Lab 6 не создавались; это не объявляется завершённым релизом.
+Подробные источники, точные probes, model failure/fallback и ограничения
+freeze/video собраны в [`production-release.md`](./production-release.md).
+Старые наблюдения JSON/404 относились к состоянию до деплоя; они больше не
+описывают текущий production.
 
 ## Официальный Definition of Done — Delivery
 
 | Требование Lab 6 | Реализация | Файл или доказательство | Статус |
 |---|---|---|---|
-| Демо идёт по публичному production URL | Публичный root — JSON; UI/API inspection отсутствуют | Read-only Render probes выше | не выполнено |
-| Релизный тег deployed и production заморожен | Не деплоили; версия и deployed SHA неизвестны | `docs/deploy.md`; Render probe | не выполнено |
-| Не деплоить в день демо | В этой задаче deploy не запускался; freeze за сутки человеком не подтверждён | GitHub deploy workflow запускается только на `main` | выполнено с ограничениями |
-| Demo data наполнены, сброс одной командой, тестовые аккаунты готовы | Изолированный seed/reset и ранее повторённый UI/API flow | [`scripts/demo-seed/README.md`](../../../scripts/demo-seed/README.md), предыдущие записи этого evidence | выполнено |
-| План Б: деградация, видео-бэкап, запасной интернет | Degradation проверена mocks; реального GigaChat failover и записанного видео нет; mobile hotspot остаётся ручным резервом | [`docs/demo/plan-b.md`](../../demo/plan-b.md), [`docs/demo/video-recording.md`](../../demo/video-recording.md) | не выполнено |
-| Prompt-injection red-team сценария | Относится к Quality & Safety, не проверялся в Delivery изменениях; общий DoD не подтверждён | Результаты роли Quality | не применимо |
+| Демо идёт по публичному production URL | GET подтвердил UI, `/health`, `/live` и `/inspection`; пользователь сообщает об успешной обработке фото. Production POST повторно не отправлялся | [`production-release.md`](./production-release.md) | выполнено с ограничениями |
+| Релизный тег deployed | Annotated `lab6-delivery-release` в origin и production `/health` указывают на один SHA | [`production-release.md`](./production-release.md) | выполнено |
+| Релиз заморожен за сутки; нет деплоя в день демо | Auto-Deploy отключён по сообщению пользователя. Freeze announcement time и дата Demo Day недоступны; 24 часа не подтверждены. В рамках этой задачи deploy не запускался | [`production-release.md`](./production-release.md) | выполнено с ограничениями |
+| Демо-данные наполнены | Ранее выполнены seed и UI/API сценарий на отдельной demo PostgreSQL | [`scripts/demo-seed/README.md`](../../../scripts/demo-seed/README.md), предыдущие локальные записи этого evidence | выполнено |
+| Сброс demo-состояния — одной командой | Команда reset ограничена loopback demo DB и namespace `demo-lab6:` | [`scripts/demo-seed/README.md`](../../../scripts/demo-seed/README.md) | выполнено |
+| Тестовые аккаунты готовы | Synthetic demo IDs подготовлены; ранее проверены в изолированном demo flow | [`scripts/demo-seed/README.md`](../../../scripts/demo-seed/README.md) | выполнено |
+| Деградация проверена на демо-сценарии | Production logs, переданные пользователем, показывают GigaChat failure → baseline, `degraded=true`; локальный baseline dashboard отдельно показывает `degraded=false` | [`production-release.md`](./production-release.md), [`docs/demo/plan-b.md`](../../demo/plan-b.md) | выполнено с ограничениями |
+| Видео-бэкап под рукой и открывается мгновенно | Пользователь сообщает, что видео записано и отправлено в чат; доступная ссылка, файл, duration и время открытия не предоставлены | [`docs/demo/video-link.md`](../../demo/video-link.md) | выполнено с ограничениями |
+| Мобильный интернет — запасной канал | Plan B содержит переход на заранее подготовленный hotspot, но hotspot фактически не проверялся | [`docs/demo/plan-b.md`](../../demo/plan-b.md) | выполнено с ограничениями |
+| Prompt-injection red-team сценария | Относится к Quality & Safety; Delivery его не выполнял, общий DoD не подтверждён | Результаты роли Quality | не применимо |
 
-## Запись видео и следующие действия
+## Видео, freeze и ограничения
 
-Видео не создано: нет browser recording tool в этой сессии, а production UI
-не работает. Пользователю нужно после разрешённого деплоя записать 2–5 минут
-с публичного Render URL, показать реальную загрузку фото/результат и открыть
-видео-бэкап мгновенно; не выдавать localhost или mock API за production.
-Инструкция: [`docs/demo/video-recording.md`](../../demo/video-recording.md).
+Видео-бэкап, по сообщению пользователя, записан и отправлен в чат команды, но
+его ссылка не предоставлена; см. [`docs/demo/video-link.md`](../../demo/video-link.md).
+Нельзя подтвердить длительность, что это production URL, или что ролик доступен
+за три секунды. Время объявления freeze нужно взять из командного чата; пока
+его нет, нельзя заявлять, что прошло 24 часа. Основной GigaChat provider в
+production сейчас не работает (`connect_error` и `Invalid credentials format`);
+fallback работает, credentials не исправлялись.

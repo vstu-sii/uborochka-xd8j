@@ -14,13 +14,16 @@ AI-модель анализирует чистоту/порядок и выст
 
 ## Прод
 
-Публичный URL Render: **`https://uborochka-xd8j.onrender.com`**.
-Настройки деплоя описаны в [docs/deploy.md](docs/deploy.md). При read-only
-проверке 2026-12-10 `/` ответил HTTP 200 с JSON placeholder (не веб-UI),
-`/health` — HTTP 200, `/live` — HTTP 404. Публичный OpenAPI не предоставил
-commit SHA; связь production с релизным тегом `lab5-delivery-release-v2` не
-подтверждена. Проверяйте `/health` после каждого деплоя; Render после простоя
-может отвечать медленнее.
+Публичный URL Render: **[uborochka-xd8j.onrender.com](https://uborochka-xd8j.onrender.com)**.
+Read-only проверки 2026-12-10 подтвердили UI, `/health` и `/live`; health
+сообщает SHA `9a18d638749d7bcd7a621bdf20ab373fa677738b`, совпадающий с
+аннотированным тегом [`lab6-delivery-release`](docs/evidence/lab6/production-release.md).
+По сообщению пользователя, Render deployment стал `Live` 10.12.2026 в 17:49:59
+UTC, а Auto-Deploy выключен. Production logs, переданные пользователем,
+показывают отказ GigaChat и успешный Pillow fallback с `degraded=true`;
+подробности, provenance и ограничения приведены в
+[production evidence](docs/evidence/lab6/production-release.md). GigaChat
+primary сейчас не работает; его credentials не исправлялись.
 
 ## Как поднять проект локально (dev)
 
@@ -137,7 +140,15 @@ Grafana: <http://localhost:3000> (`admin` / `change-me` только для ло
 [docs/lab5-delivery.md](docs/lab5-delivery.md). Документ отдельно отмечает
 незакрытые требования других ролей и не объявляет всю Lab 5 завершённой.
 
-## Lab 6: локальное демо
+## Lab 6: Demo Day — Delivery
+
+Production URL и deployed release описаны выше; read-only evidence, DoD и
+ограничения собраны в [docs/evidence/lab6/delivery-check.md](docs/evidence/lab6/delivery-check.md).
+План Б и сценарий выступления: [docs/demo/plan-b.md](docs/demo/plan-b.md).
+Пользователь сообщил о записи видео-бэкапа в командный чат, но shareable URL не
+предоставлен; см. [docs/demo/video-link.md](docs/demo/video-link.md). Время
+объявления freeze в доступном контексте отсутствует, поэтому истечение 24 часов
+не заявляется.
 
 Изолированный demo stack использует свои database, volume и host ports; он не
 подключается к Render. Для демонстрации интерфейса используйте его локальный UI
@@ -153,8 +164,9 @@ Grafana: <http://localhost:3000> (`admin` / `change-me` только для ло
 [инструкция видео](docs/demo/video-recording.md).
 Telegram webhook, `/start`, приём фото и безопасная регистрация:
 [инструкция Telegram](docs/demo/telegram.md). Webhook вызывает существующий
-inspection flow, поэтому сохраняет guards, лимиты, выбор модели и PostgreSQL.
-Live Telegram credentials в проверочном окружении отсутствуют; webhook нельзя
-регистрировать до разрешённого деплоя версии с этой реализацией.
+inspection flow, поэтому сохраняет guards,
+лимиты, выбор модели и PostgreSQL. Реализация webhook включена в production
+версию, но Telegram bot не запускался, live secrets и регистрация webhook не
+проверялись.
 Результаты проверки и текущий статус production:
 [evidence Lab 6](docs/evidence/lab6/delivery-check.md).

@@ -31,10 +31,12 @@ Telegram user ID используется как `maid_id`, chat ID — как `
 
 `GIGACHAT_AUTH_KEY` необязателен для Pillow fallback, но нужен для реальных
 вызовов GigaChat. Не передавайте ключи в Git, issue, видеозапись или чат.
-Ключи Telegram и GigaChat в доступном окружении этой проверки отсутствовали;
-поэтому live Telegram API и регистрацию webhook не вызывали. Текущий Render
-также не содержит реализацию этого webhook, поэтому не регистрируйте URL до
-разрешённого деплоя подходящего commit.
+В production OpenAPI присутствует `/webhook/telegram`; код маршрута
+развёрнут, но бот не запускался, webhook не регистрировался, а наличие Telegram
+secrets в Render не подтверждено. В доступном локальном окружении при прежней
+проверке Telegram token/secret отсутствовали. Пользовательские production logs
+сообщают об ошибке формата GigaChat credentials; ключ не выводился и не
+изменялся.
 
 ## Запуск приложения
 
@@ -47,10 +49,11 @@ docker compose up -d --build
 ```
 
 Откройте `http://localhost:8000`; endpoint `POST /webhook/telegram` доступен
-внутри FastAPI. Для получения реальных updates нужен публичный HTTPS endpoint
-после разрешённого production deployment. Локальный localhost не доступен
-Telegram напрямую, поэтому не регистрируйте для него production бота и не
-используйте туннели без отдельного согласования.
+внутри FastAPI. Для реальных updates нужны публичный HTTPS endpoint и настроенные
+secrets. Локальный localhost не доступен Telegram напрямую, поэтому не
+регистрируйте для него production бота и не используйте туннели без отдельного
+согласования. Наличие live webhook не проверено; в рамках текущей задачи бот
+не запускать.
 
 ## Регистрация webhook после деплоя
 
