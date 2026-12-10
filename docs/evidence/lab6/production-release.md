@@ -57,3 +57,28 @@ production URL не проверены. См. [`docs/demo/video-link.md`](../../
 Время объявления freeze в командном чате в доступном контексте отсутствует.
 Auto-Deploy, по сообщению пользователя, выключен, но дату/время freeze нельзя
 подставлять по времени deploy. **Истечение 24 часов не подтверждено.**
+
+## Production fallback evidence
+
+Original Render production log records copied by the
+Delivery engineer are available in
+[production-fallback.log](./production-fallback.log).
+
+Observed: 2026-12-10 17:42:52–17:42:53 UTC.
+
+Trace ID: 411b0a292ded8c126876f97445febbd6.
+
+The primary GigaChat provider failed due to an
+authentication credentials format error. The application
+automatically switched to baseline-heuristic-v1 and
+successfully completed the inspection with:
+
+- degraded: true
+- provider: baseline
+- score: 4
+- tokens: 0
+
+This is evidence from a real production request,
+not a mock test. The primary provider remains unavailable.
+The records precede the final production redeployment
+at 17:49:59 UTC on the same day.
