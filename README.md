@@ -68,7 +68,7 @@ primary-модель GigaChat-2-Max, задайте `GIGACHAT_AUTH_KEY`; при 
 .
 ├── src/                    # код приложения
 │   ├── main.py              # FastAPI-приложение и API оценки
-│   ├── bot/                  # логика Telegram-бота
+│   ├── bot/                  # совместимый package; webhook — в backend/telegram.py
 │   └── vision/                # обёртка над AI-моделью для анализа фото
 ├── compose.yml              # API, PostgreSQL и миграции
 ├── compose.staging.yml      # изолированный staging поверх локального Compose
@@ -151,5 +151,10 @@ Grafana: <http://localhost:3000> (`admin` / `change-me` только для ло
 [план Б](docs/demo/plan-b.md),
 [резервный сценарий](docs/demo/fallback-demo.md),
 [инструкция видео](docs/demo/video-recording.md).
-Результаты проверки и состояние Telegram stub:
+Telegram webhook, `/start`, приём фото и безопасная регистрация:
+[инструкция Telegram](docs/demo/telegram.md). Webhook вызывает существующий
+inspection flow, поэтому сохраняет guards, лимиты, выбор модели и PostgreSQL.
+Live Telegram credentials в проверочном окружении отсутствуют; webhook нельзя
+регистрировать до разрешённого деплоя версии с этой реализацией.
+Результаты проверки и текущий статус production:
 [evidence Lab 6](docs/evidence/lab6/delivery-check.md).
