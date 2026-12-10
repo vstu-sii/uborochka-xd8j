@@ -145,10 +145,11 @@ Grafana: <http://localhost:3000> (`admin` / `change-me` только для ло
 Production URL и deployed release описаны выше; read-only evidence, DoD и
 ограничения собраны в [docs/evidence/lab6/delivery-check.md](docs/evidence/lab6/delivery-check.md).
 План Б и сценарий выступления: [docs/demo/plan-b.md](docs/demo/plan-b.md).
-Пользователь сообщил о записи видео-бэкапа в командный чат, но shareable URL не
-предоставлен; см. [docs/demo/video-link.md](docs/demo/video-link.md). Время
-объявления freeze в доступном контексте отсутствует, поэтому истечение 24 часов
-не заявляется.
+Ссылка на видео-бэкап в Google Drive добавлена в
+[docs/demo/video-link.md](docs/demo/video-link.md); страница предпросмотра
+ответила, но воспроизведение и длительность не проверены. Время объявления
+freeze в доступном контексте отсутствует, поэтому истечение 24 часов не
+заявляется.
 
 Изолированный demo stack использует свои database, volume и host ports; он не
 подключается к Render. Для демонстрации интерфейса используйте его локальный UI

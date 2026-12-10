@@ -94,16 +94,16 @@ freeze/video собраны в [`production-release.md`](./production-release.md
 | Сброс demo-состояния — одной командой | Команда reset ограничена loopback demo DB и namespace `demo-lab6:` | [`scripts/demo-seed/README.md`](../../../scripts/demo-seed/README.md) | выполнено |
 | Тестовые аккаунты готовы | Synthetic demo IDs подготовлены; ранее проверены в изолированном demo flow | [`scripts/demo-seed/README.md`](../../../scripts/demo-seed/README.md) | выполнено |
 | Деградация проверена на демо-сценарии | Production logs, переданные пользователем, показывают GigaChat failure → baseline, `degraded=true`; локальный baseline dashboard отдельно показывает `degraded=false` | [`production-release.md`](./production-release.md), [`docs/demo/plan-b.md`](../../demo/plan-b.md) | выполнено с ограничениями |
-| Видео-бэкап под рукой и открывается мгновенно | Пользователь сообщает, что видео записано и отправлено в чат; доступная ссылка, файл, duration и время открытия не предоставлены | [`docs/demo/video-link.md`](../../demo/video-link.md) | выполнено с ограничениями |
+| Видео-бэкап под рукой и открывается мгновенно | Пользователь предоставил Google Drive ссылку; страница предпросмотра загрузилась, но воспроизведение, длительность, открытие на площадке и время запуска не проверены | [`docs/demo/video-link.md`](../../demo/video-link.md) | выполнено с ограничениями |
 | Мобильный интернет — запасной канал | Plan B содержит переход на заранее подготовленный hotspot, но hotspot фактически не проверялся | [`docs/demo/plan-b.md`](../../demo/plan-b.md) | выполнено с ограничениями |
 | Prompt-injection red-team сценария | Относится к Quality & Safety; Delivery его не выполнял, общий DoD не подтверждён | Результаты роли Quality | не применимо |
 
 ## Видео, freeze и ограничения
 
-Видео-бэкап, по сообщению пользователя, записан и отправлен в чат команды, но
-его ссылка не предоставлена; см. [`docs/demo/video-link.md`](../../demo/video-link.md).
-Нельзя подтвердить длительность, что это production URL, или что ролик доступен
-за три секунды. Время объявления freeze нужно взять из командного чата; пока
-его нет, нельзя заявлять, что прошло 24 часа. Основной GigaChat provider в
-production сейчас не работает (`connect_error` и `Invalid credentials format`);
-fallback работает, credentials не исправлялись.
+Ссылка на video backup предоставлена; страница предпросмотра доступна при GET
+проверке, но длительность, воспроизведение, production URL и открытие за три
+секунды не подтверждены. См. [`docs/demo/video-link.md`](../../demo/video-link.md).
+Время объявления freeze нужно взять из командного чата; пока его нет, нельзя
+заявлять, что прошло 24 часа. Основной GigaChat provider в production сейчас не
+работает (`connect_error` и `Invalid credentials format`); fallback работает,
+credentials не исправлялись.
