@@ -47,7 +47,7 @@ synthetic photo POST сохранены только в `uborochka_demo`; мод
 | Grafana | `/api/health` HTTP 200; provisioned dashboard «Уборочка — Production overview», 9 панелей |
 | Loki/Alloy | Loki ready; после нового POST app event найден через Loki query |
 | Tempo | найден `POST /inspection` trace `3a717c43090e9b15e75873dd61967491`, включая `llm.call` |
-| Реальная деградация модели | production logs, переданные пользователем, показывают GigaChat connect failure → baseline, `degraded=true`, score 4, tokens 0; см. production evidence |
+| Реальная деградация модели | Оригинальные [production logs](./production-fallback.log) из Render подтверждают GigaChat connect failure → baseline, `degraded=true`, score 4, tokens 0; см. production evidence |
 
 Мониторинг этой таблицы показывает **только локальные demo данные**, а не
 production telemetry. Локально baseline — штатный provider (`degraded=false`);
@@ -93,7 +93,7 @@ freeze/video собраны в [`production-release.md`](./production-release.md
 | Демо-данные наполнены | Ранее выполнены seed и UI/API сценарий на отдельной demo PostgreSQL | [`scripts/demo-seed/README.md`](../../../scripts/demo-seed/README.md), предыдущие локальные записи этого evidence | выполнено |
 | Сброс demo-состояния — одной командой | Команда reset ограничена loopback demo DB и namespace `demo-lab6:` | [`scripts/demo-seed/README.md`](../../../scripts/demo-seed/README.md) | выполнено |
 | Тестовые аккаунты готовы | Synthetic demo IDs подготовлены; ранее проверены в изолированном demo flow | [`scripts/demo-seed/README.md`](../../../scripts/demo-seed/README.md) | выполнено |
-| Деградация проверена на демо-сценарии | Production logs, переданные пользователем, показывают GigaChat failure → baseline, `degraded=true`; локальный baseline dashboard отдельно показывает `degraded=false` | [`production-release.md`](./production-release.md), [`docs/demo/plan-b.md`](../../demo/plan-b.md) | выполнено с ограничениями |
+| Деградация проверена на демо-сценарии | Оригинальные [production logs](./production-fallback.log) подтверждают полный цикл отказа GigaChat, автоматического переключения на baseline и успешного завершения inspection с `degraded=true`, score 4, tokens 0. Все события имеют один trace_id. Прогон выполнен 10.12.2026 в 17:42 UTC до последнего деплоя; локальный baseline dashboard отдельно показывает `degraded=false` | [`production-release.md`](./production-release.md), [`docs/demo/plan-b.md`](../../demo/plan-b.md) | выполнено с ограничениями |
 | Видео-бэкап под рукой и открывается мгновенно | Пользователь предоставил Google Drive ссылку; страница предпросмотра загрузилась, но воспроизведение, длительность, открытие на площадке и время запуска не проверены | [`docs/demo/video-link.md`](../../demo/video-link.md) | выполнено с ограничениями |
 | Мобильный интернет — запасной канал | Plan B содержит переход на заранее подготовленный hotspot, но hotspot фактически не проверялся | [`docs/demo/plan-b.md`](../../demo/plan-b.md) | выполнено с ограничениями |
 | Prompt-injection red-team сценария | Относится к Quality & Safety; Delivery его не выполнял, общий DoD не подтверждён | Результаты роли Quality | не применимо |
