@@ -15,12 +15,12 @@ AI-модель анализирует чистоту/порядок и выст
 ## Прод
 
 Публичный URL Render: **`https://uborochka-xd8j.onrender.com`**.
-Настройки деплоя описаны в [docs/deploy.md](docs/deploy.md). Этот URL ранее
-обслуживал только health-check; проверяйте `/health` после каждого деплоя.
-/health возвращает 200, если база доступна, иначе 503
-Продакшен: https://uborochka-xd8j.onrender.com (Render, первый запрос после
-простоя может занять до 50 секунд). Фактический статус сервиса проверяйте
-по `/health` (readiness БД); `/live` проверяет только работоспособность процесса.
+Настройки деплоя описаны в [docs/deploy.md](docs/deploy.md). При read-only
+проверке 2026-12-10 `/` ответил HTTP 200 с JSON placeholder (не веб-UI),
+`/health` — HTTP 200, `/live` — HTTP 404. Публичный OpenAPI не предоставил
+commit SHA; связь production с релизным тегом `lab5-delivery-release-v2` не
+подтверждена. Проверяйте `/health` после каждого деплоя; Render после простоя
+может отвечать медленнее.
 
 ## Как поднять проект локально (dev)
 
@@ -136,3 +136,13 @@ Grafana: <http://localhost:3000> (`admin` / `change-me` только для ло
 Сводный статус артефактов Delivery, результаты проверок и ограничения:
 [docs/lab5-delivery.md](docs/lab5-delivery.md). Документ отдельно отмечает
 незакрытые требования других ролей и не объявляет всю Lab 5 завершённой.
+
+## Lab 6: локальное демо
+
+Изолированный demo stack использует свои database, volume и host ports; он не
+подключается к Render. Для демонстрации интерфейса используйте его локальный UI
+на `http://localhost:18000`. Запуск, тестовые фото, demo IDs и безопасное
+заполнение или сброс описаны в
+[scripts/demo-seed/README.md](scripts/demo-seed/README.md). Команда `seed`/`reset`
+принимает только loopback URL к базе `uborochka_demo` пользователем
+`uborochka_demo` и удаляет только записи `demo-lab6:*`.
