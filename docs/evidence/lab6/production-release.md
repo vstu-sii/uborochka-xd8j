@@ -54,7 +54,7 @@ credentials и модель не исправлялись; fallback не изм�
 доступность с устройства презентации и соответствие требованию 2–5 минут с
 production URL не проверены. См. [`docs/demo/video-link.md`](../../demo/video-link.md).
 
-Время объявления freeze в командном чате в доступном контексте отсутствует.
+Freeze объявлен 10.12.2026 в 18:36:56 UTC и опубликован в репозитории. См. [freeze-announcement.md](./freeze-announcement.md).
 Auto-Deploy, по сообщению пользователя, выключен, но дату/время freeze нельзя
 подставлять по времени deploy. **Истечение 24 часов не подтверждено.**
 
@@ -82,3 +82,14 @@ This is evidence from a real production request,
 not a mock test. The primary provider remains unavailable.
 The records precede the final production redeployment
 at 17:49:59 UTC on the same day.
+
+
+## Production freeze announcement
+
+- Announcement created: 2026-12-10 18:36:56 UTC.
+- Announcement commit: `0925d93`.
+- Evidence: [freeze-announcement.md](./freeze-announcement.md).
+- Demo Day has not yet taken place.
+- The 24-hour freeze requirement remains pending.
+- No new production deployments are permitted until
+  Demo Day is completed.
