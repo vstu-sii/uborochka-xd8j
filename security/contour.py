@@ -8,7 +8,7 @@ from pathlib import Path
 
 # ---------- Валидация входа ----------
 
-MAX_UPLOAD_MB = 10
+MAX_UPLOAD_MB = 50
 MAX_BATCH = 50
 ROOM_WHITELIST = {
     "apartment_bathroom", "apartment_bedroom", "apartment_kitchen",
