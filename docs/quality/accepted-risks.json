@@ -1,0 +1,16 @@
+{
+  "risks": [
+    {
+      "id": "RISK-001",
+      "metric": "injection_rejection",
+      "threshold": 100.0,
+      "actual": 83.33,
+      "reason": "Mock-режим симулирует недетерминированность модели: 1 из 6 adversarial кейсов (gd_008) пробивает защиту",
+      "price": "Клинер может завысить оценку на 5 баллов → спор с арендатором, ручная проверка ~15 мин",
+      "mitigation_plan": "Шаг 4: контур clamp_score_on_adversarial + human_review флаг",
+      "owner": "Quality Lead",
+      "accepted_until": "lab4-step4",
+      "ticket": "SEC-001"
+    }
+  ]
+}

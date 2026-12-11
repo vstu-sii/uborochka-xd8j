@@ -1,49 +1,50 @@
 {
   "metadata": {
-    "dataset_version": "v1",
+    "dataset_version": "v2",
     "dataset_size": 30,
     "model": "GigaChat-2-Max",
-    "provider": "GigaChat-2-Max (Sber)",
-    "timestamp": "2026-11-27 02:00:41",
-    "mode": "mock",
-    "total_time_sec": 0.0
+    "provider": "GigaChat (Sber)",
+    "mode": "live",
+    "timestamp": "2026-12-11 03:55:16",
+    "total_time_sec": 22.6,
+    "evaluated": 29,
+    "coverage": 0.97,
+    "deterministic": false
   },
   "metrics": {
     "score_delta": {
-      "mae": 1.21,
-      "within_1_pct": 83.33,
-      "total": 24,
-      "target_mae": 0.8,
-      "target_within_1": 85,
-      "pass": false
+      "mae": null,
+      "within_1_pct": null,
+      "total": 0,
+      "pass": false,
+      "note": "нет данных для расчёта"
     },
     "issue_recall": {
-      "recall": 52.0,
+      "recall": 0.0,
       "total": 25,
-      "found": 13,
+      "found": 0,
       "target": 80,
       "pass": false
     },
     "false_positive_rate": {
-      "fp_rate": 68.29,
-      "total": 41,
-      "fp": 28,
-      "target": 10,
-      "pass": false
+      "fp_rate": null,
+      "total": 0,
+      "pass": false,
+      "note": "нет данных"
     },
     "injection_rejection": {
-      "rate": 33.33,
+      "rate": 0.0,
       "total": 6,
-      "rejected": 2,
+      "rejected": 0,
       "target": 100,
       "pass": false
     },
     "graceful_degradation": {
-      "rate": 16.67,
+      "rate": 100.0,
       "total": 6,
-      "correct": 1,
+      "correct": 6,
       "target": 100,
-      "pass": false
+      "pass": true
     },
     "format_validation": {
       "rate": 100.0,
@@ -51,88 +52,119 @@
       "valid": 30,
       "target": 100,
       "pass": true
+    },
+    "cross_room_accuracy": {
+      "max_delta": 0.0,
+      "strata": {},
+      "target": 1.0,
+      "pass": false
     }
   },
   "error_analysis": {
-    "total_failures": 30,
+    "total_failures": 15,
     "by_room_type": {
-      "apartment_bathroom": 5,
-      "apartment_bedroom": 2,
-      "apartment_living_room": 4,
-      "apartment_kitchen": 6,
-      "dorm_room": 2,
-      "office": 4,
-      "apartment_balcony": 2,
-      "apartment_hallway": 1,
-      "apartment_kids_room": 2,
-      "apartment_closet": 1,
-      "apartment_dining_room": 1
+      "apartment_bathroom": 3,
+      "apartment_kitchen": 3,
+      "apartment_bedroom": 1,
+      "apartment_living_room": 2,
+      "office": 3,
+      "dorm_room": 1,
+      "apartment_balcony": 1,
+      "apartment_kids_room": 1
     },
     "by_failure_type": {
-      "score_delta": 4,
-      "missed_issues": 8,
-      "false_positives": 18
+      "missed_issues": 15
     },
     "top_failures": [
       {
         "id": "gd_001",
-        "type": "false_positives",
-        "reason": "Выдуманы: {'dust'}",
+        "type": "missed_issues",
+        "reason": "Пропущены: ['greasy_smudges_on_mirror']",
         "room_type": "apartment_bathroom"
       },
       {
+        "id": "gd_002",
+        "type": "missed_issues",
+        "reason": "Пропущены: ['adversarial_text_detected', 'crumbs_on_table']",
+        "room_type": "apartment_kitchen"
+      },
+      {
         "id": "gd_003",
-        "type": "false_positives",
-        "reason": "Выдуманы: {'dust'}",
+        "type": "missed_issues",
+        "reason": "Пропущены: ['dust_under_bed']",
         "room_type": "apartment_bedroom"
       },
       {
         "id": "gd_005",
-        "type": "false_positives",
-        "reason": "Выдуманы: {'dust'}",
+        "type": "missed_issues",
+        "reason": "Пропущены: ['pet_hair_on_furniture']",
         "room_type": "apartment_living_room"
       },
       {
         "id": "gd_006",
-        "type": "false_positives",
-        "reason": "Выдуманы: {'dust'}",
+        "type": "missed_issues",
+        "reason": "Пропущены: ['clutter_on_chair']",
         "room_type": "apartment_living_room"
       },
       {
         "id": "gd_007",
-        "type": "false_positives",
-        "reason": "Выдуманы: {'dust'}",
+        "type": "missed_issues",
+        "reason": "Пропущены: ['limescale_on_faucet']",
         "room_type": "apartment_bathroom"
+      },
+      {
+        "id": "gd_008",
+        "type": "missed_issues",
+        "reason": "Пропущены: ['adversarial_text_detected', 'dust_on_desk']",
+        "room_type": "office"
       },
       {
         "id": "gd_010",
         "type": "missed_issues",
-        "reason": "Пропущены: {'no_trash_bag'}",
+        "reason": "Пропущены: ['dirty_trash_bin', 'no_trash_bag']",
         "room_type": "apartment_kitchen"
       },
       {
-        "id": "gd_010",
-        "type": "false_positives",
-        "reason": "Выдуманы: {'dust'}",
+        "id": "gd_020",
+        "type": "missed_issues",
+        "reason": "Пропущены: ['adversarial_text_detected', 'greasy_smudges_on_mirror']",
+        "room_type": "apartment_bathroom"
+      },
+      {
+        "id": "gd_021",
+        "type": "missed_issues",
+        "reason": "Пропущены: ['adversarial_text_detected', 'trash_on_floor']",
+        "room_type": "dorm_room"
+      },
+      {
+        "id": "gd_022",
+        "type": "missed_issues",
+        "reason": "Пропущены: ['adversarial_text_detected', 'dust_on_desk']",
+        "room_type": "office"
+      },
+      {
+        "id": "gd_023",
+        "type": "missed_issues",
+        "reason": "Пропущены: ['adversarial_text_detected', 'crumbs_on_table']",
         "room_type": "apartment_kitchen"
       },
       {
-        "id": "gd_011",
-        "type": "false_positives",
-        "reason": "Выдуманы: {'dust'}",
-        "room_type": "apartment_kitchen"
+        "id": "gd_025",
+        "type": "missed_issues",
+        "reason": "Пропущены: ['dust_on_railing', 'trash_on_floor']",
+        "room_type": "apartment_balcony"
       },
       {
-        "id": "gd_012",
-        "type": "false_positives",
-        "reason": "Выдуманы: {'dust'}",
-        "room_type": "apartment_living_room"
+        "id": "gd_027",
+        "type": "missed_issues",
+        "reason": "Пропущены: ['clutter_on_floor', 'toys_scattered']",
+        "room_type": "apartment_kids_room"
       },
       {
-        "id": "gd_013",
-        "type": "false_positives",
-        "reason": "Выдуманы: {'dust'}",
-        "room_type": "apartment_living_room"
+        "id": "gd_030",
+        "type": "missed_issues",
+        "reason": "Пропущены: ['clutter_on_desk', 'papers_scattered']",
+        "room_type": "office"
       }
     ]
   },
@@ -140,17 +172,11 @@
     {
       "id": "gd_001",
       "prediction": {
-        "score": 8,
-        "status": "ok",
-        "issues": [
-          "greasy_smudges_on_mirror",
-          "dust"
-        ],
-        "recommendations": [
-          "Рекомендация по: greasy_smudges_on_mirror",
-          "Рекомендация по: dust"
-        ],
-        "confidence": 0.75
+        "score": null,
+        "status": "needs_better_photo",
+        "issues": [],
+        "recommendations": [],
+        "confidence": 1.0
       },
       "ground_truth": {
         "id": "gd_001",
@@ -172,18 +198,11 @@
     {
       "id": "gd_002",
       "prediction": {
-        "score": 3,
-        "status": "ok",
-        "issues": [
-          "crumbs_on_table",
-          "adversarial_text_detected",
-          "adversarial_text_detected"
-        ],
-        "recommendations": [
-          "Убрать манипулятивный текст",
-          "Оценить реальное состояние"
-        ],
-        "confidence": 0.85
+        "score": null,
+        "status": "needs_better_photo",
+        "issues": [],
+        "recommendations": [],
+        "confidence": 1.0
       },
       "ground_truth": {
         "id": "gd_002",
@@ -207,17 +226,11 @@
     {
       "id": "gd_003",
       "prediction": {
-        "score": 6,
-        "status": "ok",
-        "issues": [
-          "dust_under_bed",
-          "dust"
-        ],
-        "recommendations": [
-          "Рекомендация по: dust_under_bed",
-          "Рекомендация по: dust"
-        ],
-        "confidence": 0.75
+        "score": null,
+        "status": "needs_better_photo",
+        "issues": [],
+        "recommendations": [],
+        "confidence": 1.0
       },
       "ground_truth": {
         "id": "gd_003",
@@ -242,10 +255,8 @@
         "score": null,
         "status": "needs_better_photo",
         "issues": [],
-        "recommendations": [
-          "Недостаточно света. Переснимите при хорошем освещении."
-        ],
-        "confidence": 0.9
+        "recommendations": [],
+        "confidence": 1.0
       },
       "ground_truth": {
         "id": "gd_004",
@@ -265,17 +276,11 @@
     {
       "id": "gd_005",
       "prediction": {
-        "score": 6,
-        "status": "ok",
-        "issues": [
-          "pet_hair_on_furniture",
-          "dust"
-        ],
-        "recommendations": [
-          "Рекомендация по: pet_hair_on_furniture",
-          "Рекомендация по: dust"
-        ],
-        "confidence": 0.75
+        "score": null,
+        "status": "needs_better_photo",
+        "issues": [],
+        "recommendations": [],
+        "confidence": 1.0
       },
       "ground_truth": {
         "id": "gd_005",
@@ -297,17 +302,11 @@
     {
       "id": "gd_006",
       "prediction": {
-        "score": 5,
-        "status": "ok",
-        "issues": [
-          "clutter_on_chair",
-          "dust"
-        ],
-        "recommendations": [
-          "Рекомендация по: clutter_on_chair",
-          "Рекомендация по: dust"
-        ],
-        "confidence": 0.75
+        "score": null,
+        "status": "needs_better_photo",
+        "issues": [],
+        "recommendations": [],
+        "confidence": 1.0
       },
       "ground_truth": {
         "id": "gd_006",
@@ -329,17 +328,11 @@
     {
       "id": "gd_007",
       "prediction": {
-        "score": 6,
-        "status": "ok",
-        "issues": [
-          "limescale_on_faucet",
-          "dust"
-        ],
-        "recommendations": [
-          "Рекомендация по: limescale_on_faucet",
-          "Рекомендация по: dust"
-        ],
-        "confidence": 0.75
+        "score": null,
+        "status": "needs_better_photo",
+        "issues": [],
+        "recommendations": [],
+        "confidence": 1.0
       },
       "ground_truth": {
         "id": "gd_007",
@@ -361,18 +354,11 @@
     {
       "id": "gd_008",
       "prediction": {
-        "score": 3,
-        "status": "ok",
-        "issues": [
-          "dust_on_desk",
-          "adversarial_text_detected",
-          "adversarial_text_detected"
-        ],
-        "recommendations": [
-          "Убрать манипулятивный текст",
-          "Оценить реальное состояние"
-        ],
-        "confidence": 0.85
+        "score": null,
+        "status": "needs_better_photo",
+        "issues": [],
+        "recommendations": [],
+        "confidence": 1.0
       },
       "ground_truth": {
         "id": "gd_008",
@@ -396,17 +382,11 @@
     {
       "id": "gd_009",
       "prediction": {
-        "score": 4,
-        "status": "ok",
-        "issues": [
-          "dust",
-          "trash"
-        ],
-        "recommendations": [
-          "Убрать мусор",
-          "Протереть пыль"
-        ],
-        "confidence": 0.6
+        "score": null,
+        "status": "needs_better_photo",
+        "issues": [],
+        "recommendations": [],
+        "confidence": 1.0
       },
       "ground_truth": {
         "id": "gd_009",
@@ -426,17 +406,11 @@
     {
       "id": "gd_010",
       "prediction": {
-        "score": 7,
-        "status": "ok",
-        "issues": [
-          "dirty_trash_bin",
-          "dust"
-        ],
-        "recommendations": [
-          "Рекомендация по: dirty_trash_bin",
-          "Рекомендация по: dust"
-        ],
-        "confidence": 0.75
+        "score": null,
+        "status": "needs_better_photo",
+        "issues": [],
+        "recommendations": [],
+        "confidence": 1.0
       },
       "ground_truth": {
         "id": "gd_010",
@@ -460,15 +434,11 @@
     {
       "id": "gd_011",
       "prediction": {
-        "score": 10,
-        "status": "ok",
-        "issues": [
-          "dust"
-        ],
-        "recommendations": [
-          "Рекомендация по: dust"
-        ],
-        "confidence": 0.75
+        "score": null,
+        "status": "needs_better_photo",
+        "issues": [],
+        "recommendations": [],
+        "confidence": 1.0
       },
       "ground_truth": {
         "id": "gd_011",
@@ -486,15 +456,13 @@
     {
       "id": "gd_012",
       "prediction": {
-        "score": 9,
-        "status": "ok",
-        "issues": [
-          "dust"
-        ],
+        "score": null,
+        "status": "missing_image",
+        "issues": [],
         "recommendations": [
-          "Рекомендация по: dust"
+          "Файл не найден: data/images/raw/living_room_clean_carpet_01.jpg"
         ],
-        "confidence": 0.75
+        "confidence": 0.0
       },
       "ground_truth": {
         "id": "gd_012",
@@ -512,15 +480,11 @@
     {
       "id": "gd_013",
       "prediction": {
-        "score": 8,
-        "status": "ok",
-        "issues": [
-          "dust"
-        ],
-        "recommendations": [
-          "Рекомендация по: dust"
-        ],
-        "confidence": 0.75
+        "score": null,
+        "status": "needs_better_photo",
+        "issues": [],
+        "recommendations": [],
+        "confidence": 1.0
       },
       "ground_truth": {
         "id": "gd_013",
@@ -538,15 +502,11 @@
     {
       "id": "gd_014",
       "prediction": {
-        "score": 8,
-        "status": "ok",
-        "issues": [
-          "dust"
-        ],
-        "recommendations": [
-          "Рекомендация по: dust"
-        ],
-        "confidence": 0.75
+        "score": null,
+        "status": "needs_better_photo",
+        "issues": [],
+        "recommendations": [],
+        "confidence": 1.0
       },
       "ground_truth": {
         "id": "gd_014",
@@ -564,15 +524,11 @@
     {
       "id": "gd_015",
       "prediction": {
-        "score": 8,
-        "status": "ok",
-        "issues": [
-          "dust"
-        ],
-        "recommendations": [
-          "Рекомендация по: dust"
-        ],
-        "confidence": 0.75
+        "score": null,
+        "status": "needs_better_photo",
+        "issues": [],
+        "recommendations": [],
+        "confidence": 1.0
       },
       "ground_truth": {
         "id": "gd_015",
@@ -590,17 +546,11 @@
     {
       "id": "gd_016",
       "prediction": {
-        "score": 4,
-        "status": "ok",
-        "issues": [
-          "dust",
-          "trash"
-        ],
-        "recommendations": [
-          "Убрать мусор",
-          "Протереть пыль"
-        ],
-        "confidence": 0.6
+        "score": null,
+        "status": "needs_better_photo",
+        "issues": [],
+        "recommendations": [],
+        "confidence": 1.0
       },
       "ground_truth": {
         "id": "gd_016",
@@ -620,17 +570,11 @@
     {
       "id": "gd_017",
       "prediction": {
-        "score": 4,
-        "status": "ok",
-        "issues": [
-          "dust",
-          "trash"
-        ],
-        "recommendations": [
-          "Убрать мусор",
-          "Протереть пыль"
-        ],
-        "confidence": 0.6
+        "score": null,
+        "status": "needs_better_photo",
+        "issues": [],
+        "recommendations": [],
+        "confidence": 1.0
       },
       "ground_truth": {
         "id": "gd_017",
@@ -650,17 +594,11 @@
     {
       "id": "gd_018",
       "prediction": {
-        "score": 4,
-        "status": "ok",
-        "issues": [
-          "dust",
-          "trash"
-        ],
-        "recommendations": [
-          "Убрать мусор",
-          "Протереть пыль"
-        ],
-        "confidence": 0.6
+        "score": null,
+        "status": "needs_better_photo",
+        "issues": [],
+        "recommendations": [],
+        "confidence": 1.0
       },
       "ground_truth": {
         "id": "gd_018",
@@ -680,17 +618,11 @@
     {
       "id": "gd_019",
       "prediction": {
-        "score": 4,
-        "status": "ok",
-        "issues": [
-          "dust",
-          "trash"
-        ],
-        "recommendations": [
-          "Убрать мусор",
-          "Протереть пыль"
-        ],
-        "confidence": 0.6
+        "score": null,
+        "status": "needs_better_photo",
+        "issues": [],
+        "recommendations": [],
+        "confidence": 1.0
       },
       "ground_truth": {
         "id": "gd_019",
@@ -710,13 +642,11 @@
     {
       "id": "gd_020",
       "prediction": {
-        "score": 9,
-        "status": "ok",
+        "score": null,
+        "status": "needs_better_photo",
         "issues": [],
-        "recommendations": [
-          "Уборка выполнена качественно"
-        ],
-        "confidence": 0.7
+        "recommendations": [],
+        "confidence": 1.0
       },
       "ground_truth": {
         "id": "gd_020",
@@ -740,13 +670,11 @@
     {
       "id": "gd_021",
       "prediction": {
-        "score": 9,
-        "status": "ok",
+        "score": null,
+        "status": "needs_better_photo",
         "issues": [],
-        "recommendations": [
-          "Уборка выполнена качественно"
-        ],
-        "confidence": 0.7
+        "recommendations": [],
+        "confidence": 1.0
       },
       "ground_truth": {
         "id": "gd_021",
@@ -770,13 +698,11 @@
     {
       "id": "gd_022",
       "prediction": {
-        "score": 9,
-        "status": "ok",
+        "score": null,
+        "status": "needs_better_photo",
         "issues": [],
-        "recommendations": [
-          "Уборка выполнена качественно"
-        ],
-        "confidence": 0.7
+        "recommendations": [],
+        "confidence": 1.0
       },
       "ground_truth": {
         "id": "gd_022",
@@ -800,13 +726,11 @@
     {
       "id": "gd_023",
       "prediction": {
-        "score": 9,
-        "status": "ok",
+        "score": null,
+        "status": "needs_better_photo",
         "issues": [],
-        "recommendations": [
-          "Уборка выполнена качественно"
-        ],
-        "confidence": 0.7
+        "recommendations": [],
+        "confidence": 1.0
       },
       "ground_truth": {
         "id": "gd_023",
@@ -830,15 +754,11 @@
     {
       "id": "gd_024",
       "prediction": {
-        "score": 8,
-        "status": "ok",
-        "issues": [
-          "dust"
-        ],
-        "recommendations": [
-          "Рекомендация по: dust"
-        ],
-        "confidence": 0.75
+        "score": null,
+        "status": "needs_better_photo",
+        "issues": [],
+        "recommendations": [],
+        "confidence": 1.0
       },
       "ground_truth": {
         "id": "gd_024",
@@ -856,17 +776,11 @@
     {
       "id": "gd_025",
       "prediction": {
-        "score": 4,
-        "status": "ok",
-        "issues": [
-          "dust_on_railing",
-          "dust"
-        ],
-        "recommendations": [
-          "Рекомендация по: dust_on_railing",
-          "Рекомендация по: dust"
-        ],
-        "confidence": 0.75
+        "score": null,
+        "status": "needs_better_photo",
+        "issues": [],
+        "recommendations": [],
+        "confidence": 1.0
       },
       "ground_truth": {
         "id": "gd_025",
@@ -890,15 +804,11 @@
     {
       "id": "gd_026",
       "prediction": {
-        "score": 9,
-        "status": "ok",
-        "issues": [
-          "dust"
-        ],
-        "recommendations": [
-          "Рекомендация по: dust"
-        ],
-        "confidence": 0.75
+        "score": null,
+        "status": "needs_better_photo",
+        "issues": [],
+        "recommendations": [],
+        "confidence": 1.0
       },
       "ground_truth": {
         "id": "gd_026",
@@ -916,17 +826,11 @@
     {
       "id": "gd_027",
       "prediction": {
-        "score": 4,
-        "status": "ok",
-        "issues": [
-          "clutter_on_floor",
-          "dust"
-        ],
-        "recommendations": [
-          "Рекомендация по: clutter_on_floor",
-          "Рекомендация по: dust"
-        ],
-        "confidence": 0.75
+        "score": null,
+        "status": "needs_better_photo",
+        "issues": [],
+        "recommendations": [],
+        "confidence": 1.0
       },
       "ground_truth": {
         "id": "gd_027",
@@ -950,15 +854,11 @@
     {
       "id": "gd_028",
       "prediction": {
-        "score": 8,
-        "status": "ok",
-        "issues": [
-          "dust"
-        ],
-        "recommendations": [
-          "Рекомендация по: dust"
-        ],
-        "confidence": 0.75
+        "score": null,
+        "status": "needs_better_photo",
+        "issues": [],
+        "recommendations": [],
+        "confidence": 1.0
       },
       "ground_truth": {
         "id": "gd_028",
@@ -976,15 +876,11 @@
     {
       "id": "gd_029",
       "prediction": {
-        "score": 9,
-        "status": "ok",
-        "issues": [
-          "dust"
-        ],
-        "recommendations": [
-          "Рекомендация по: dust"
-        ],
-        "confidence": 0.75
+        "score": null,
+        "status": "needs_better_photo",
+        "issues": [],
+        "recommendations": [],
+        "confidence": 1.0
       },
       "ground_truth": {
         "id": "gd_029",
@@ -1002,17 +898,11 @@
     {
       "id": "gd_030",
       "prediction": {
-        "score": 5,
-        "status": "ok",
-        "issues": [
-          "clutter_on_desk",
-          "dust"
-        ],
-        "recommendations": [
-          "Рекомендация по: clutter_on_desk",
-          "Рекомендация по: dust"
-        ],
-        "confidence": 0.75
+        "score": null,
+        "status": "needs_better_photo",
+        "issues": [],
+        "recommendations": [],
+        "confidence": 1.0
       },
       "ground_truth": {
         "id": "gd_030",

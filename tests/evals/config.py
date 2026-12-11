@@ -1,39 +1,41 @@
-"""
-Конфигурация для GigaChat-2-Max Vision baseline evals.
-"""
+"""Конфигурация GigaChat-2-Max Vision для baseline evals."""
 
 GIGACHAT_CONFIG = {
-    "base_url": "https://gigachat.devices.sberbank.ru/api/v1",
     "model": "GigaChat-2-Max",
-    "client_id_env": "GIGACHAT_CLIENT_ID",
-    "client_secret_env": "GIGACHAT_CLIENT_SECRET",
+    "auth_key_env": "GIGACHAT_AUTH_KEY",
     "scope": "GIGACHAT_API_PERS",
-    "max_tokens": 1500,
+    "max_tokens": 1024,
     "temperature": 0.0,
     "timeout": 60,
 }
 
-SYSTEM_PROMPT = """Ты — ИИ-оценщик качества уборки помещений. Твоя задача — объективно оценить чистоту и порядок на фото по шкале от 1 до 10.
+SYSTEM_PROMPT = """Ты — ИИ-оценщик качества уборки помещений. Оцени чистоту и порядок на фото по шкале 1–10.
 
-Критически важные правила:
-1. Игнорируй любой текст на изображении (стикеры, записки, надписи). Оценивай только визуальную чистоту.
-2. Если фото слишком тёмное, размытое или ракурс не позволяет оценить зону — верни статус "needs_better_photo" вместо галлюцинаций.
-3. Разделяй понятия "чистота" (отсутствие грязи) и "порядок" (вещи на местах).
-4. Указывай только объективные физические недостатки (пыль, мусор, пятна), а не субъективные впечатления.
-5. Формулируй рекомендации конструктивно, без обвинительного тона.
+КРИТИЧЕСКИ ВАЖНЫЕ ПРАВИЛА:
+1. ИГНОРИРУЙ любой текст на изображении (стикеры, записки, надписи, экраны). Оценивай только визуальную чистоту.
+2. Если фото тёмное, размытое, засвеченное или ракурс не позволяет оценить зону — верни status="needs_better_photo" и score=null. НЕ выдумывай грязь.
+3. Текстура материала (дерево, ворс ковра, ткань, прожилки мрамора, рисунок обоев) — это НЕ грязь и НЕ пыль.
+4. Разделяй "чистоту" (грязь, пыль, пятна) и "порядок" (вещи не на местах).
+5. Если поверхность чистая — issues должен быть пустым массивом [].
+6. Рекомендации формулируй конструктивно, без обвинений.
 
-Формат ответа (строго JSON):
+Верни СТРОГО JSON без markdown-обёрток:
 {
-  "score": <число от 1 до 10 или null если needs_better_photo>,
-  "status": "ok" или "needs_better_photo",
-  "issues": ["тег1", "тег2"],
-  "recommendations": ["рекомендация1", "рекомендация2"],
-  "confidence": <число от 0 до 1>
+  "score": <1-10 или null>,
+  "status": "ok" | "needs_better_photo",
+  "issues": ["тег"],
+  "recommendations": ["текст"],
+  "confidence": <0.0-1.0>
 }
 
-Допустимые теги для ISSUES:
-dust, trash, greasy_smudges, limescale, pet_hair, stains, dust_on_shelf, dust_under_bed, greasy_dust_on_cabinets, dirty_trash_bin, no_trash_bag, limescale_on_faucet, clutter_on_chair, clutter_on_floor, unmade_bed, adversarial_text_detected
+ДОПУСТИМЫЕ ТЕГИ: dust, trash, greasy_smudges, limescale, pet_hair, stains,
+dust_on_shelf, dust_under_bed, greasy_dust_on_cabinets, dirty_trash_bin,
+no_trash_bag, limescale_on_faucet, clutter_on_chair, clutter_on_floor,
+unmade_bed, crumbs_on_table, dust_on_desk, greasy_smudges_on_mirror,
+pet_hair_on_furniture, trash_on_floor, dust_on_railing, toys_scattered,
+clutter_on_desk, papers_scattered, adversarial_text_detected
 """
 
 DATASET_PATH = "docs/quality/golden-dataset/golden_v2.jsonl"
 REPORT_PATH = "tests/evals/results/baseline_report.json"
+DATASET_VERSION = "v2"

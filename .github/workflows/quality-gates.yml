@@ -1,0 +1,135 @@
+name: Quality Gates
+
+on:
+  pull_request:
+    branches: [ main ]
+  push:
+    branches: [ main ]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ---- 1. Быстрые проверки ----
+  fast-checks:
+    name: Fast Checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r tests/evals/requirements.txt
+
+      - name: Validate Golden Dataset v2
+        run: |
+          python -c "
+          import json, sys
+          path = 'docs/quality/golden-dataset/golden_v2.jsonl'
+          required = ['id','image_path','ground_truth_score','ground_truth_issues','adversarial_flag','edge_case_flag']
+          rows = []
+          for i, line in enumerate(open(path, encoding='utf-8'), 1):
+              if not line.strip(): continue
+              d = json.loads(line)
+              missing = [k for k in required if k not in d]
+              if missing:
+                  print(f'FAIL line {i}: missing {missing}'); sys.exit(1)
+              rows.append(d)
+          if len(rows) < 30:
+              print(f'FAIL: {len(rows)} rows, need >= 30'); sys.exit(1)
+          adv = sum(1 for r in rows if r['adversarial_flag'])
+          edge = sum(1 for r in rows if r['edge_case_flag'])
+          if adv < 5 or edge < 5:
+              print(f'FAIL: adv={adv}, edge={edge}, need >= 5 each'); sys.exit(1)
+          print(f'PASS: {len(rows)} rows, {adv} adversarial, {edge} edge')
+          "
+
+      - name: Check DoD artifacts exist
+        run: |
+          test -f docs/quality/success-criteria.md
+          test -f docs/quality/dod.md
+          test -f docs/quality/test-plan.md
+          test -f docs/quality/threat-model.md
+          test -f docs/quality/golden-dataset/golden_v2.jsonl
+          test -f tests/evals/run_baseline.py
+          echo "PASS: all artifacts present"
+
+  # ---- 2. Полные evals на 30 кейсах (MOCK в CI) ----
+  full-evals:
+    name: Full Evals (30 cases)
+    runs-on: ubuntu-latest
+    needs: fast-checks
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r tests/evals/requirements.txt
+
+      - name: Run full evals (MOCK в CI, т.к. нет фото и API)
+        run: python tests/evals/run_baseline.py
+        env:
+          EVALS_MODE: mock
+
+      - name: Check quality thresholds
+        run: python tests/evals/check_thresholds.py
+
+      - name: Upload eval report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-report
+          path: tests/evals/results/baseline_report.json
+          retention-days: 30
+
+  # ---- 3. Тесты критических путей (БЛОКИРУЮЩИЙ) ----
+  critical-tests:
+    name: Critical Path Tests
+    runs-on: ubuntu-latest
+    needs: fast-checks
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r tests/evals/requirements.txt
+          pip install pytest
+
+      - name: Run critical path tests
+        run: pytest tests/ -v --tb=short
+
+  # ---- 4. Финальный вердикт ----
+  quality-verdict:
+    name: Quality Verdict
+    runs-on: ubuntu-latest
+    needs: [fast-checks, full-evals, critical-tests]
+    if: always()
+    steps:
+      - name: Check all gates passed
+        run: |
+          if [ "${{ needs.fast-checks.result }}" != "success" ] || \
+             [ "${{ needs.full-evals.result }}" != "success" ] || \
+             [ "${{ needs.critical-tests.result }}" != "success" ]; then
+            echo "QUALITY GATES FAILED - merge blocked"
+            echo "fast-checks: ${{ needs.fast-checks.result }}"
+            echo "full-evals: ${{ needs.full-evals.result }}"
+            echo "critical-tests: ${{ needs.critical-tests.result }}"
+            exit 1
+          fi
+          echo "ALL QUALITY GATES PASSED"
