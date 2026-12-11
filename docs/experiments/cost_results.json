@@ -1,0 +1,67 @@
+{
+  "timestamp": "2026-12-10T20:41:57.895998",
+  "price_per_1k_rub": 0.65,
+  "cold_full": {
+    "score": 10,
+    "confidence": "high",
+    "violations": [],
+    "cache_hit": false,
+    "latency_ms": 2045,
+    "tokens_in": 110,
+    "tokens_out": 69,
+    "total_tokens": 179,
+    "cost_rub": 0.1163,
+    "contract_ok": true
+  },
+  "warm_full": {
+    "score": 10,
+    "confidence": "high",
+    "violations": [],
+    "cache_hit": true,
+    "latency_ms": 2,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "total_tokens": 0,
+    "cost_rub": 0.0,
+    "contract_ok": true
+  },
+  "cold_compact": {
+    "score": 0,
+    "confidence": "low",
+    "violations": [
+      "IMAGE_NOT_RECEIVED"
+    ],
+    "cache_hit": false,
+    "latency_ms": 782,
+    "tokens_in": 183,
+    "tokens_out": 26,
+    "total_tokens": 209,
+    "cost_rub": 0.1358,
+    "contract_ok": true
+  },
+  "warm_compact": {
+    "score": 0,
+    "confidence": "low",
+    "violations": [
+      "IMAGE_NOT_RECEIVED"
+    ],
+    "cache_hit": true,
+    "latency_ms": 10,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "total_tokens": 0,
+    "cost_rub": 0.0,
+    "contract_ok": true
+  },
+  "quality": {
+    "contract_ok": true,
+    "guard_ok": true
+  },
+  "projection": {
+    "daily_checks": 1000,
+    "repeat_share": 0.3,
+    "day_before_rub": 116.3,
+    "day_cache_rub": 81.41,
+    "day_compact_cache_rub": 95.06
+  }
+}

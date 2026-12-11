@@ -1,2 +1,14 @@
-openai>=1.0.0
+# Ядро: работа с GigaChat (ADR-002)
+gigachat>=0.3.0
 python-dotenv>=1.0.0
+requests>=2.31.0
+urllib3>=2.0.0
+
+# API (Задание 3)
+fastapi>=0.110.0
+uvicorn>=0.27.0
+python-multipart>=0.0.9
+
+# Эксперименты и ноутбук (Задание 4)
+pandas>=2.0.0
+nbformat>=5.9.0

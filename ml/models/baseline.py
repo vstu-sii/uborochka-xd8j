@@ -12,9 +12,10 @@ from gigachat import GigaChat
 from gigachat.models import Chat, Messages, MessagesRole
 from dotenv import load_dotenv
 
-# Подключаем трассировку (Задание 2)
 sys.path.append(os.path.join(os.path.dirname(__file__), "..", "tracing"))
+sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
 from tracer import TracedClient
+import cache as response_cache
 
 load_dotenv()
 
@@ -25,16 +26,17 @@ VISION_MODELS = ["GigaChat-2-Max", "GigaChat-2-Pro", "GigaChat-2"]
 
 
 class BaselineModel:
-    def __init__(self):
+    def __init__(self, use_cache: bool = False):
         auth_key = os.getenv("GIGACHAT_AUTH_KEY")
         if not auth_key:
             raise ValueError("Не найден GIGACHAT_AUTH_KEY в .env")
 
         raw_client = GigaChat(credentials=auth_key, verify_ssl_certs=False)
         self.model_name = os.getenv("GIGACHAT_MODEL", "GigaChat-2-Max")
+        self.use_cache = use_cache
 
         self.client = TracedClient(raw_client, model_name=self.model_name)
-        logger.info(f"Модель инициализирована: {self.model_name}")
+        logger.info(f"Модель инициализирована: {self.model_name}, кэш={use_cache}")
 
         self.prompt = """Ты — СТРОГИЙ инспектор качества уборки в гостинице.
 Проверь фото по чек-листу:
@@ -68,6 +70,27 @@ class BaselineModel:
             image_b64 = base64.b64encode(Path(photo_path).read_bytes()).decode("utf-8")
         except FileNotFoundError:
             return self._make_error(request_id, "Файл не найден")
+
+        # === КЭШ: повторный запрос не тратит токены ===
+        cache_key = None
+        if self.use_cache:
+            cache_key = response_cache.make_key(photo_path, room_type, self.prompt)
+            cached = response_cache.get(cache_key)
+            if cached is not None:
+                latency_ms = int((time.time() - start_time) * 1000)
+                logger.info(f"[{request_id[:8]}] CACHE HIT, latency={latency_ms}ms")
+                return {
+                    "request_id": request_id,
+                    "result": {
+                        **cached,
+                        "processing_time_ms": latency_ms,
+                        "cache_hit": True,
+                        "tokens_in": 0,
+                        "tokens_out": 0,
+                        "total_tokens": 0,
+                    },
+                    "retry_count": 0,
+                }
 
         models_to_try = [self.model_name] + [m for m in VISION_MODELS if m != self.model_name]
         last_error = None
@@ -119,7 +142,6 @@ class BaselineModel:
 
         latency_ms = int((time.time() - start_time) * 1000)
 
-        # Читаем токены из последнего трейса (они там уже сохранены TracedClient)
         tokens_in = None
         tokens_out = None
         total_tokens = None
@@ -133,14 +155,22 @@ class BaselineModel:
                     tokens_out = last_trace.get("tokens_out")
                     total_tokens = last_trace.get("total_tokens")
 
+        payload = {
+            "checklist": result_data.get("checklist", {}),
+            "violations": result_data.get("violations", []),
+            "score": result_data.get("score", 0),
+            "confidence": result_data.get("confidence", "low"),
+            "model_used": used_model,
+        }
+
+        # === сохраняем ответ в кэш ===
+        if self.use_cache and cache_key:
+            response_cache.put(cache_key, payload)
+
         return {
             "request_id": request_id,
             "result": {
-                "checklist": result_data.get("checklist", {}),
-                "violations": result_data.get("violations", []),
-                "score": result_data.get("score", 0),
-                "confidence": result_data.get("confidence", "low"),
-                "model_used": used_model,
+                **payload,
                 "processing_time_ms": latency_ms,
                 "cache_hit": False,
                 "tokens_in": tokens_in,

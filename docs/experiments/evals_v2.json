@@ -1,0 +1,116 @@
+{
+  "timestamp": "2026-12-11T00:43:31.380712",
+  "experiment": "A/B: Baseline vs Strict Inspector v2",
+  "scenarios": [
+    {
+      "id": "S1",
+      "photo": "test.jpg",
+      "room_type": "bedroom",
+      "description": "Спальня"
+    },
+    {
+      "id": "S2",
+      "photo": "test.jpg",
+      "room_type": "bathroom",
+      "description": "Ванная"
+    },
+    {
+      "id": "S3",
+      "photo": "test.jpg",
+      "room_type": "general",
+      "description": "Общий план"
+    }
+  ],
+  "variant_a": {
+    "name": "Baseline (v1)",
+    "results": [
+      {
+        "scenario_id": "S1",
+        "score": 10,
+        "confidence": "high",
+        "violations": [],
+        "latency_ms": 2045,
+        "tokens_out": 69,
+        "visual_description": "",
+        "reasoning": ""
+      },
+      {
+        "scenario_id": "S2",
+        "score": 10,
+        "confidence": "high",
+        "violations": [],
+        "latency_ms": 1156,
+        "tokens_out": 69,
+        "visual_description": "",
+        "reasoning": ""
+      },
+      {
+        "scenario_id": "S3",
+        "score": 9,
+        "confidence": "high",
+        "violations": [],
+        "latency_ms": 1140,
+        "tokens_out": 68,
+        "visual_description": "",
+        "reasoning": ""
+      }
+    ],
+    "stats": {
+      "avg_score": 9.666666666666666,
+      "min_score": 9,
+      "max_score": 10,
+      "avg_latency_ms": 1447.0,
+      "avg_tokens_out": 68.66666666666667,
+      "image_not_received_count": 0
+    }
+  },
+  "variant_b": {
+    "name": "Strict Inspector (v2)",
+    "results": [
+      {
+        "scenario_id": "S1",
+        "score": 0,
+        "confidence": "low",
+        "violations": [
+          "IMAGE_NOT_RECEIVED"
+        ],
+        "latency_ms": 717,
+        "tokens_out": 38,
+        "visual_description": "",
+        "reasoning": ""
+      },
+      {
+        "scenario_id": "S2",
+        "score": 0,
+        "confidence": "low",
+        "violations": [
+          "IMAGE_NOT_RECEIVED"
+        ],
+        "latency_ms": 725,
+        "tokens_out": 38,
+        "visual_description": "",
+        "reasoning": ""
+      },
+      {
+        "scenario_id": "S3",
+        "score": 0,
+        "confidence": "low",
+        "violations": [
+          "IMAGE_NOT_RECEIVED"
+        ],
+        "latency_ms": 695,
+        "tokens_out": 38,
+        "visual_description": "",
+        "reasoning": ""
+      }
+    ],
+    "stats": {
+      "avg_score": 0.0,
+      "min_score": 0,
+      "max_score": 0,
+      "avg_latency_ms": 712.3333333333334,
+      "avg_tokens_out": 38.0,
+      "image_not_received_count": 3
+    }
+  }
+}
