@@ -39,6 +39,7 @@ from backend.providers import (
     analyze_with_degradation,
     primary_provider_enabled,
 )
+from backend.telegram import handle_telegram_webhook
 from src.storage import DatabaseNotConfigured, check_database, create_assessment
 from src.vision.analyze import validate_image
 
@@ -331,7 +332,7 @@ def _log_database_failure(operation: str, error: Exception) -> None:
 
 
 @app.post("/webhook/telegram")
-async def telegram_webhook(request: Request) -> dict:
-    """Acknowledge Telegram updates until bot orchestration is integrated."""
-    _ = await request.json()
-    return {"status": "received"}
+async def telegram_webhook(request: Request) -> dict[str, str]:
+    return await handle_telegram_webhook(
+        request, inspect_photo, max_photo_size=MAX_IMAGE_SIZE
+    )

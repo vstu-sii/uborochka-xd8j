@@ -1,0 +1,19 @@
+services:
+  app:
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    ports: !override
+      - "18000:8000"
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://uborochka_demo:demo_only@host.docker.internal:55432/uborochka_demo
+
+  db:
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U uborochka_demo -d uborochka_demo"]
+
+  migrate:
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    environment:
+      DATABASE_URL: postgresql://uborochka_demo:demo_only@host.docker.internal:55432/uborochka_demo
