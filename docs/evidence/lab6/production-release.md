@@ -56,7 +56,7 @@ production URL не проверены. См. [`docs/demo/video-link.md`](../../
 
 Freeze объявлен 10.12.2026 в 18:36:56 UTC и опубликован в репозитории. См. [freeze-announcement.md](./freeze-announcement.md).
 Auto-Deploy, по сообщению пользователя, выключен, но дату/время freeze нельзя
-подставлять по времени deploy. **Истечение 24 часов не подтверждено.**
+подставлять по времени deploy. **Минимальный срок в 24 часа выдержан.**
 
 ## Production fallback evidence
 
@@ -90,6 +90,26 @@ at 17:49:59 UTC on the same day.
 - Announcement commit: `0925d93`.
 - Evidence: [freeze-announcement.md](./freeze-announcement.md).
 - Demo Day has not yet taken place.
-- The 24-hour freeze requirement remains pending.
+- The minimum 24-hour freeze period has elapsed.
 - No new production deployments are permitted until
   Demo Day is completed.
+
+
+## Подтверждение production freeze
+
+- Объявление freeze: 10.12.2026, 18:36:56 UTC.
+- Коммит объявления: `0925d93`.
+- Дата повторной проверки: 2026-12-12 18:00:29 UTC.
+- С момента создания объявления прошло 47.4 часов.
+- Минимальный срок в 24 часа выдержан.
+- По результатам проверки Delivery новых деплоев не было.
+- Production доступен.
+- Последний деплой: 10.12.2026, 17:49:59 UTC.
+- Production SHA: `9a18d638749d7bcd7a621bdf20ab373fa677738b`.
+- Релизный тег: `lab6-delivery-release`.
+- Auto-Deploy отключён.
+- Freeze сохраняется до завершения Demo Day.
+
+Дата Demo Day пока не указана.
+Отсутствие деплоев в день демонстрации подлежит
+окончательной проверке на приёмке.

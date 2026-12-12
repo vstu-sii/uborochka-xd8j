@@ -89,7 +89,7 @@ freeze/video собраны в [`production-release.md`](./production-release.md
 |---|---|---|---|
 | Демо идёт по публичному production URL | GET подтвердил UI, `/health`, `/live` и `/inspection`; пользователь сообщает об успешной обработке фото. Production POST повторно не отправлялся | [`production-release.md`](./production-release.md) | выполнено с ограничениями |
 | Релизный тег deployed | Annotated `lab6-delivery-release` в origin и production `/health` указывают на один SHA | [`production-release.md`](./production-release.md) | выполнено |
-| Релиз заморожен за сутки; нет деплоя в день демо | Auto-Deploy отключён по сообщению пользователя. Freeze объявлен 10.12.2026 в 18:36:56 UTC и опубликован в GitHub. Дата Demo Day пока не установлена; истечение 24 часов не подтверждено. См. [freeze-announcement.md](./freeze-announcement.md). В рамках этой задачи deploy не запускался | [`production-release.md`](./production-release.md) | выполнено с ограничениями |
+| Релиз заморожен за сутки; нет деплоя в день демо | Auto-Deploy отключён по сообщению пользователя. Freeze объявлен 10.12.2026 в 18:36:56 UTC и опубликован в GitHub. Дата Demo Day пока не установлена; минимальный срок в 24 часа выдержан. См. [freeze-announcement.md](./freeze-announcement.md). В рамках этой задачи deploy не запускался | [`production-release.md`](./production-release.md) | выполнено с ограничениями |
 | Демо-данные наполнены | Ранее выполнены seed и UI/API сценарий на отдельной demo PostgreSQL | [`scripts/demo-seed/README.md`](../../../scripts/demo-seed/README.md), предыдущие локальные записи этого evidence | выполнено |
 | Сброс demo-состояния — одной командой | Команда reset ограничена loopback demo DB и namespace `demo-lab6:` | [`scripts/demo-seed/README.md`](../../../scripts/demo-seed/README.md) | выполнено |
 | Тестовые аккаунты готовы | Synthetic demo IDs подготовлены; ранее проверены в изолированном demo flow | [`scripts/demo-seed/README.md`](../../../scripts/demo-seed/README.md) | выполнено |
@@ -103,7 +103,27 @@ freeze/video собраны в [`production-release.md`](./production-release.md
 Ссылка на video backup предоставлена; страница предпросмотра доступна при GET
 проверке, но длительность, воспроизведение, production URL и открытие за три
 секунды не подтверждены. См. [`docs/demo/video-link.md`](../../demo/video-link.md).
-Freeze объявлен и опубликован в GitHub 10.12.2026. До истечения 24 часов нельзя
+Freeze объявлен и опубликован в GitHub 10.12.2026. До завершения Demo Day нельзя
 заявлять, что прошло 24 часа. Основной GigaChat provider в production сейчас не
 работает (`connect_error` и `Invalid credentials format`); fallback работает,
 credentials не исправлялись.
+
+
+## Подтверждение production freeze
+
+- Объявление freeze: 10.12.2026, 18:36:56 UTC.
+- Коммит объявления: `0925d93`.
+- Дата повторной проверки: 2026-12-12 18:00:29 UTC.
+- С момента создания объявления прошло 47.4 часов.
+- Минимальный срок в 24 часа выдержан.
+- По результатам проверки Delivery новых деплоев не было.
+- Production доступен.
+- Последний деплой: 10.12.2026, 17:49:59 UTC.
+- Production SHA: `9a18d638749d7bcd7a621bdf20ab373fa677738b`.
+- Релизный тег: `lab6-delivery-release`.
+- Auto-Deploy отключён.
+- Freeze сохраняется до завершения Demo Day.
+
+Дата Demo Day пока не указана.
+Отсутствие деплоев в день демонстрации подлежит
+окончательной проверке на приёмке.
