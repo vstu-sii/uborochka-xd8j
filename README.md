@@ -14,13 +14,16 @@ AI-модель анализирует чистоту/порядок и выст
 
 ## Прод
 
-Публичный URL Render: **`https://uborochka-xd8j.onrender.com`**.
-Настройки деплоя описаны в [docs/deploy.md](docs/deploy.md). Этот URL ранее
-обслуживал только health-check; проверяйте `/health` после каждого деплоя.
-/health возвращает 200, если база доступна, иначе 503
-Продакшен: https://uborochka-xd8j.onrender.com (Render, первый запрос после
-простоя может занять до 50 секунд). Фактический статус сервиса проверяйте
-по `/health` (readiness БД); `/live` проверяет только работоспособность процесса.
+Публичный URL Render: **[uborochka-xd8j.onrender.com](https://uborochka-xd8j.onrender.com)**.
+Read-only проверки 2026-12-10 подтвердили UI, `/health` и `/live`; health
+сообщает SHA `9a18d638749d7bcd7a621bdf20ab373fa677738b`, совпадающий с
+аннотированным тегом [`lab6-delivery-release`](docs/evidence/lab6/production-release.md).
+По сообщению пользователя, Render deployment стал `Live` 10.12.2026 в 17:49:59
+UTC, а Auto-Deploy выключен. Production logs, переданные пользователем,
+показывают отказ GigaChat и успешный Pillow fallback с `degraded=true`;
+подробности, provenance и ограничения приведены в
+[production evidence](docs/evidence/lab6/production-release.md). GigaChat
+primary сейчас не работает; его credentials не исправлялись.
 
 ## Как поднять проект локально (dev)
 
@@ -68,7 +71,7 @@ primary-модель GigaChat-2-Max, задайте `GIGACHAT_AUTH_KEY`; при 
 .
 ├── src/                    # код приложения
 │   ├── main.py              # FastAPI-приложение и API оценки
-│   ├── bot/                  # логика Telegram-бота
+│   ├── bot/                  # совместимый package; webhook — в backend/telegram.py
 │   └── vision/                # обёртка над AI-моделью для анализа фото
 ├── compose.yml              # API, PostgreSQL и миграции
 ├── compose.staging.yml      # изолированный staging поверх локального Compose
@@ -136,3 +139,35 @@ Grafana: <http://localhost:3000> (`admin` / `change-me` только для ло
 Сводный статус артефактов Delivery, результаты проверок и ограничения:
 [docs/lab5-delivery.md](docs/lab5-delivery.md). Документ отдельно отмечает
 незакрытые требования других ролей и не объявляет всю Lab 5 завершённой.
+
+## Lab 6: Demo Day — Delivery
+
+Production URL и deployed release описаны выше; read-only evidence, DoD и
+ограничения собраны в [docs/evidence/lab6/delivery-check.md](docs/evidence/lab6/delivery-check.md).
+План Б и сценарий выступления: [docs/demo/plan-b.md](docs/demo/plan-b.md).
+Ссылка на видео-бэкап в Google Drive добавлена в
+[docs/demo/video-link.md](docs/demo/video-link.md); страница предпросмотра
+ответила, но воспроизведение и длительность не проверены. Время объявления
+freeze в доступном контексте отсутствует, поэтому истечение 24 часов не
+заявляется.
+
+Изолированный demo stack использует свои database, volume и host ports; он не
+подключается к Render. Для демонстрации интерфейса используйте его локальный UI
+на `http://localhost:18000`. Запуск, тестовые фото, demo IDs и безопасное
+заполнение или сброс описаны в
+[scripts/demo-seed/README.md](scripts/demo-seed/README.md). Команда `seed`/`reset`
+принимает только loopback URL к базе `uborochka_demo` пользователем
+`uborochka_demo` и удаляет только записи `demo-lab6:*`.
+
+План отказов, резервный сценарий на 2–3 минуты и инструкция записи видео:
+[план Б](docs/demo/plan-b.md),
+[резервный сценарий](docs/demo/fallback-demo.md),
+[инструкция видео](docs/demo/video-recording.md).
+Telegram webhook, `/start`, приём фото и безопасная регистрация:
+[инструкция Telegram](docs/demo/telegram.md). Webhook вызывает существующий
+inspection flow, поэтому сохраняет guards,
+лимиты, выбор модели и PostgreSQL. Реализация webhook включена в production
+версию, но Telegram bot не запускался, live secrets и регистрация webhook не
+проверялись.
+Результаты проверки и текущий статус production:
+[evidence Lab 6](docs/evidence/lab6/delivery-check.md).
