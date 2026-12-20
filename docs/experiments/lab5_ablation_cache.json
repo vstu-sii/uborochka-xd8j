@@ -1,0 +1,45 @@
+{
+  "timestamp": "2026-12-20T17:08:23.401849",
+  "experiment": "Lab5 ablation: кэш (два одинаковых запроса подряд)",
+  "model": "GigaChat-2-Max",
+  "prompt": "STRICT_INSPECTOR_V3",
+  "prompt_chars": 3743,
+  "photo": "test.jpg",
+  "room_type": "bedroom",
+  "price_per_1k_rub": 0.65,
+  "results": [
+    {
+      "call": 1,
+      "cache_hit": false,
+      "latency_ms": 5839,
+      "tokens_in": 3063,
+      "tokens_out": 105,
+      "total_tokens": 3168,
+      "cost_rub": 2.0592,
+      "score": 3,
+      "violations": [
+        "clutter_on_floor",
+        "trash_on_floor"
+      ]
+    },
+    {
+      "call": 2,
+      "cache_hit": true,
+      "latency_ms": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "total_tokens": 0,
+      "cost_rub": 0.0,
+      "score": 3,
+      "violations": [
+        "clutter_on_floor",
+        "trash_on_floor"
+      ]
+    }
+  ],
+  "delta": {
+    "latency_ms": -5835,
+    "total_tokens": -3168,
+    "cost_rub": -2.0592
+  }
+}

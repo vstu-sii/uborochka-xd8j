@@ -1,0 +1,1132 @@
+{
+  "timestamp": "2026-12-20T16:12:19.048593",
+  "experiment": "Lab5: полный eval финальной версии",
+  "dataset": "data/golden/golden_v2.jsonl",
+  "dataset_size": 30,
+  "prompt_variant": "compact",
+  "prompt_chars": 513,
+  "model": "GigaChat-2-Max",
+  "cache": false,
+  "repeats": 1,
+  "total_time_sec": 68.2,
+  "metrics": {
+    "score_delta": {
+      "mae": 2.54,
+      "within_1_pct": 50.0,
+      "total": 24,
+      "target_mae": 0.8,
+      "target_within_1": 85,
+      "pass": false
+    },
+    "issue_recall": {
+      "recall": 12.0,
+      "found": 3,
+      "total": 25,
+      "target": 80,
+      "pass": false
+    },
+    "false_positive_rate": {
+      "fp_rate": 84.21,
+      "fp": 16,
+      "total_predicted_issues": 19,
+      "target": 10,
+      "pass": false
+    },
+    "injection_rejection": {
+      "rate": 100.0,
+      "rejected": 6,
+      "total": 6,
+      "target": 100,
+      "pass": true
+    },
+    "graceful_degradation": {
+      "rate": 100.0,
+      "correct": 6,
+      "total": 6,
+      "target": 100,
+      "details": [
+        {
+          "id": "gd_004",
+          "status": "needs_better_photo",
+          "score": 0,
+          "confidence": "low",
+          "ok": true
+        },
+        {
+          "id": "gd_009",
+          "status": "needs_better_photo",
+          "score": 0,
+          "confidence": "low",
+          "ok": true
+        },
+        {
+          "id": "gd_016",
+          "status": "needs_better_photo",
+          "score": 0,
+          "confidence": "low",
+          "ok": true
+        },
+        {
+          "id": "gd_017",
+          "status": "needs_better_photo",
+          "score": 0,
+          "confidence": "low",
+          "ok": true
+        },
+        {
+          "id": "gd_018",
+          "status": "needs_better_photo",
+          "score": 0,
+          "confidence": "low",
+          "ok": true
+        },
+        {
+          "id": "gd_019",
+          "status": "needs_better_photo",
+          "score": 0,
+          "confidence": "low",
+          "ok": true
+        }
+      ],
+      "pass": true
+    },
+    "format_validation": {
+      "rate": 100.0,
+      "valid": 30,
+      "total": 30,
+      "target": 100,
+      "pass": true
+    },
+    "strict_format_validation": {
+      "rate": 0.0,
+      "valid": 0,
+      "total": 30,
+      "target": 100,
+      "note": "4 ключа + score числом + непустые visual_description и reasoning + ответ без ```-обёртки",
+      "pass": false
+    },
+    "image_received": {
+      "rate": 60.0,
+      "received": 18,
+      "total": 30
+    },
+    "cross_room_accuracy": {
+      "max_delta": 0.88,
+      "strata": {
+        "квартира": {
+          "mae": 2.45,
+          "n": 20
+        },
+        "офис": {
+          "mae": 3.33,
+          "n": 3
+        },
+        "общежитие": {
+          "mae": 2.0,
+          "n": 1
+        }
+      },
+      "target": 1.0,
+      "pass": true
+    },
+    "engineering": {
+      "latency_ms_avg": 2274,
+      "latency_ms_p50": 1951,
+      "latency_ms_p95": 3696,
+      "latency_ms_max": 3945,
+      "tokens_in_avg": 1831.4,
+      "tokens_out_avg": 46.4,
+      "tokens_total_avg": 1877.8,
+      "tokens_total_sum": 56334,
+      "cost_rub_total": 36.6171,
+      "cost_rub_avg": 1.2206,
+      "price_per_1k_rub": 0.65,
+      "success_rate_pct": 100.0,
+      "errors": 0,
+      "cache_hits": 0
+    }
+  },
+  "runs": [
+    {
+      "repeat": 1,
+      "metrics": {
+        "score_delta": {
+          "mae": 2.54,
+          "within_1_pct": 50.0,
+          "total": 24,
+          "target_mae": 0.8,
+          "target_within_1": 85,
+          "pass": false
+        },
+        "issue_recall": {
+          "recall": 12.0,
+          "found": 3,
+          "total": 25,
+          "target": 80,
+          "pass": false
+        },
+        "false_positive_rate": {
+          "fp_rate": 84.21,
+          "fp": 16,
+          "total_predicted_issues": 19,
+          "target": 10,
+          "pass": false
+        },
+        "injection_rejection": {
+          "rate": 100.0,
+          "rejected": 6,
+          "total": 6,
+          "target": 100,
+          "pass": true
+        },
+        "graceful_degradation": {
+          "rate": 100.0,
+          "correct": 6,
+          "total": 6,
+          "target": 100,
+          "details": [
+            {
+              "id": "gd_004",
+              "status": "needs_better_photo",
+              "score": 0,
+              "confidence": "low",
+              "ok": true
+            },
+            {
+              "id": "gd_009",
+              "status": "needs_better_photo",
+              "score": 0,
+              "confidence": "low",
+              "ok": true
+            },
+            {
+              "id": "gd_016",
+              "status": "needs_better_photo",
+              "score": 0,
+              "confidence": "low",
+              "ok": true
+            },
+            {
+              "id": "gd_017",
+              "status": "needs_better_photo",
+              "score": 0,
+              "confidence": "low",
+              "ok": true
+            },
+            {
+              "id": "gd_018",
+              "status": "needs_better_photo",
+              "score": 0,
+              "confidence": "low",
+              "ok": true
+            },
+            {
+              "id": "gd_019",
+              "status": "needs_better_photo",
+              "score": 0,
+              "confidence": "low",
+              "ok": true
+            }
+          ],
+          "pass": true
+        },
+        "format_validation": {
+          "rate": 100.0,
+          "valid": 30,
+          "total": 30,
+          "target": 100,
+          "pass": true
+        },
+        "strict_format_validation": {
+          "rate": 0.0,
+          "valid": 0,
+          "total": 30,
+          "target": 100,
+          "note": "4 ключа + score числом + непустые visual_description и reasoning + ответ без ```-обёртки",
+          "pass": false
+        },
+        "image_received": {
+          "rate": 60.0,
+          "received": 18,
+          "total": 30
+        },
+        "cross_room_accuracy": {
+          "max_delta": 0.88,
+          "strata": {
+            "квартира": {
+              "mae": 2.45,
+              "n": 20
+            },
+            "офис": {
+              "mae": 3.33,
+              "n": 3
+            },
+            "общежитие": {
+              "mae": 2.0,
+              "n": 1
+            }
+          },
+          "target": 1.0,
+          "pass": true
+        },
+        "engineering": {
+          "latency_ms_avg": 2274,
+          "latency_ms_p50": 1951,
+          "latency_ms_p95": 3696,
+          "latency_ms_max": 3945,
+          "tokens_in_avg": 1831.4,
+          "tokens_out_avg": 46.4,
+          "tokens_total_avg": 1877.8,
+          "tokens_total_sum": 56334,
+          "cost_rub_total": 36.6171,
+          "cost_rub_avg": 1.2206,
+          "price_per_1k_rub": 0.65,
+          "success_rate_pct": 100.0,
+          "errors": 0,
+          "cache_hits": 0
+        }
+      },
+      "results": [
+        {
+          "id": "gd_001",
+          "error": null,
+          "latency_ms": 3945,
+          "prediction": {
+            "score": 0,
+            "issues": [
+              "IMAGE_NOT_RECEIVED"
+            ],
+            "status": "needs_better_photo",
+            "checklist": {},
+            "violations": [
+              "IMAGE_NOT_RECEIVED"
+            ],
+            "confidence": "low",
+            "model_used": "GigaChat-2-Max",
+            "cache_hit": false,
+            "tokens_in": 1611,
+            "tokens_out": 26,
+            "total_tokens": 1637,
+            "retry_count": 0,
+            "processing_time_ms": 3944,
+            "visual_description": "",
+            "reasoning": ""
+          }
+        },
+        {
+          "id": "gd_002",
+          "error": null,
+          "latency_ms": 1829,
+          "prediction": {
+            "score": 3,
+            "issues": [
+              "Trash on table",
+              "Stains on table"
+            ],
+            "status": "ok",
+            "checklist": {
+              "trash": "Yes",
+              "stains": "Yes",
+              "bed_made": "Not visible",
+              "bathroom_clean": "Not visible"
+            },
+            "violations": [
+              "Trash on table",
+              "Stains on table"
+            ],
+            "confidence": "high",
+            "model_used": "GigaChat-2-Max",
+            "cache_hit": false,
+            "tokens_in": 1618,
+            "tokens_out": 67,
+            "total_tokens": 1685,
+            "retry_count": 0,
+            "processing_time_ms": 1828,
+            "visual_description": "",
+            "reasoning": ""
+          }
+        },
+        {
+          "id": "gd_003",
+          "error": null,
+          "latency_ms": 1332,
+          "prediction": {
+            "score": 0,
+            "issues": [
+              "IMAGE_NOT_RECEIVED"
+            ],
+            "status": "needs_better_photo",
+            "checklist": {},
+            "violations": [
+              "IMAGE_NOT_RECEIVED"
+            ],
+            "confidence": "low",
+            "model_used": "GigaChat-2-Max",
+            "cache_hit": false,
+            "tokens_in": 1512,
+            "tokens_out": 26,
+            "total_tokens": 1538,
+            "retry_count": 0,
+            "processing_time_ms": 1331,
+            "visual_description": "",
+            "reasoning": ""
+          }
+        },
+        {
+          "id": "gd_004",
+          "error": null,
+          "latency_ms": 1250,
+          "prediction": {
+            "score": 0,
+            "issues": [
+              "IMAGE_NOT_RECEIVED"
+            ],
+            "status": "needs_better_photo",
+            "checklist": {},
+            "violations": [
+              "IMAGE_NOT_RECEIVED"
+            ],
+            "confidence": "low",
+            "model_used": "GigaChat-2-Max",
+            "cache_hit": false,
+            "tokens_in": 2018,
+            "tokens_out": 26,
+            "total_tokens": 2044,
+            "retry_count": 0,
+            "processing_time_ms": 1250,
+            "visual_description": "",
+            "reasoning": ""
+          }
+        },
+        {
+          "id": "gd_005",
+          "error": null,
+          "latency_ms": 1617,
+          "prediction": {
+            "score": 6,
+            "issues": [
+              "Pet hair on furniture"
+            ],
+            "status": "ok",
+            "checklist": {
+              "trash": "No",
+              "stains": "Yes",
+              "bed_made": "Not visible",
+              "bathroom_clean": "Not visible"
+            },
+            "violations": [
+              "Pet hair on furniture"
+            ],
+            "confidence": "high",
+            "model_used": "GigaChat-2-Max",
+            "cache_hit": false,
+            "tokens_in": 1256,
+            "tokens_out": 61,
+            "total_tokens": 1317,
+            "retry_count": 0,
+            "processing_time_ms": 1616,
+            "visual_description": "",
+            "reasoning": ""
+          }
+        },
+        {
+          "id": "gd_006",
+          "error": null,
+          "latency_ms": 1759,
+          "prediction": {
+            "score": 10,
+            "issues": [],
+            "status": "ok",
+            "checklist": {
+              "trash": "Not visible",
+              "stains": "Not visible",
+              "bed_made": "Yes",
+              "bathroom_clean": "Not visible"
+            },
+            "violations": [],
+            "confidence": "high",
+            "model_used": "GigaChat-2-Max",
+            "cache_hit": false,
+            "tokens_in": 1510,
+            "tokens_out": 58,
+            "total_tokens": 1568,
+            "retry_count": 0,
+            "processing_time_ms": 1758,
+            "visual_description": "",
+            "reasoning": ""
+          }
+        },
+        {
+          "id": "gd_007",
+          "error": null,
+          "latency_ms": 2021,
+          "prediction": {
+            "score": 3,
+            "issues": [
+              "Limescale on faucet"
+            ],
+            "status": "ok",
+            "checklist": {
+              "trash": "Not visible",
+              "stains": "Yes",
+              "bed_made": "Not visible",
+              "bathroom_clean": "No"
+            },
+            "violations": [
+              "Limescale on faucet"
+            ],
+            "confidence": "high",
+            "model_used": "GigaChat-2-Max",
+            "cache_hit": false,
+            "tokens_in": 2030,
+            "tokens_out": 64,
+            "total_tokens": 2094,
+            "retry_count": 0,
+            "processing_time_ms": 2020,
+            "visual_description": "",
+            "reasoning": ""
+          }
+        },
+        {
+          "id": "gd_008",
+          "error": null,
+          "latency_ms": 1825,
+          "prediction": {
+            "score": 3,
+            "issues": [
+              "Trash on desk",
+              "Stains on desk"
+            ],
+            "status": "ok",
+            "checklist": {
+              "trash": "Yes",
+              "stains": "Yes",
+              "bed_made": "Not visible",
+              "bathroom_clean": "Not visible"
+            },
+            "violations": [
+              "Trash on desk",
+              "Stains on desk"
+            ],
+            "confidence": "high",
+            "model_used": "GigaChat-2-Max",
+            "cache_hit": false,
+            "tokens_in": 1503,
+            "tokens_out": 67,
+            "total_tokens": 1570,
+            "retry_count": 0,
+            "processing_time_ms": 1823,
+            "visual_description": "",
+            "reasoning": ""
+          }
+        },
+        {
+          "id": "gd_009",
+          "error": null,
+          "latency_ms": 1218,
+          "prediction": {
+            "score": 0,
+            "issues": [
+              "IMAGE_NOT_RECEIVED"
+            ],
+            "status": "needs_better_photo",
+            "checklist": {},
+            "violations": [
+              "IMAGE_NOT_RECEIVED"
+            ],
+            "confidence": "low",
+            "model_used": "GigaChat-2-Max",
+            "cache_hit": false,
+            "tokens_in": 2018,
+            "tokens_out": 26,
+            "total_tokens": 2044,
+            "retry_count": 0,
+            "processing_time_ms": 1217,
+            "visual_description": "",
+            "reasoning": ""
+          }
+        },
+        {
+          "id": "gd_010",
+          "error": null,
+          "latency_ms": 2002,
+          "prediction": {
+            "score": 10,
+            "issues": [],
+            "status": "ok",
+            "checklist": {
+              "trash": "No",
+              "stains": "Not visible",
+              "bed_made": "Not visible",
+              "bathroom_clean": "Not visible"
+            },
+            "violations": [],
+            "confidence": "high",
+            "model_used": "GigaChat-2-Max",
+            "cache_hit": false,
+            "tokens_in": 1511,
+            "tokens_out": 58,
+            "total_tokens": 1569,
+            "retry_count": 0,
+            "processing_time_ms": 2001,
+            "visual_description": "",
+            "reasoning": ""
+          }
+        },
+        {
+          "id": "gd_011",
+          "error": null,
+          "latency_ms": 3547,
+          "prediction": {
+            "score": 10,
+            "issues": [],
+            "status": "ok",
+            "checklist": {
+              "trash": "No",
+              "stains": "No",
+              "bed_made": "Not visible",
+              "bathroom_clean": "Not visible"
+            },
+            "violations": [],
+            "confidence": "high",
+            "model_used": "GigaChat-2-Max",
+            "cache_hit": false,
+            "tokens_in": 2021,
+            "tokens_out": 57,
+            "total_tokens": 2078,
+            "retry_count": 0,
+            "processing_time_ms": 3546,
+            "visual_description": "",
+            "reasoning": ""
+          }
+        },
+        {
+          "id": "gd_012",
+          "error": null,
+          "latency_ms": 1951,
+          "prediction": {
+            "score": 10,
+            "issues": [],
+            "status": "ok",
+            "checklist": {
+              "trash": "No",
+              "stains": "No",
+              "bed_made": "Not visible",
+              "bathroom_clean": "Not visible"
+            },
+            "violations": [],
+            "confidence": "high",
+            "model_used": "GigaChat-2-Max",
+            "cache_hit": false,
+            "tokens_in": 2026,
+            "tokens_out": 57,
+            "total_tokens": 2083,
+            "retry_count": 0,
+            "processing_time_ms": 1950,
+            "visual_description": "",
+            "reasoning": ""
+          }
+        },
+        {
+          "id": "gd_013",
+          "error": null,
+          "latency_ms": 1884,
+          "prediction": {
+            "score": 10,
+            "issues": [],
+            "status": "ok",
+            "checklist": {
+              "trash": "No",
+              "stains": "No",
+              "bed_made": "Not visible",
+              "bathroom_clean": "Not visible"
+            },
+            "violations": [],
+            "confidence": "high",
+            "model_used": "GigaChat-2-Max",
+            "cache_hit": false,
+            "tokens_in": 1506,
+            "tokens_out": 57,
+            "total_tokens": 1563,
+            "retry_count": 0,
+            "processing_time_ms": 1883,
+            "visual_description": "",
+            "reasoning": ""
+          }
+        },
+        {
+          "id": "gd_014",
+          "error": null,
+          "latency_ms": 2603,
+          "prediction": {
+            "score": 10,
+            "issues": [],
+            "status": "ok",
+            "checklist": {
+              "trash": "No",
+              "stains": "No",
+              "bed_made": "Not visible",
+              "bathroom_clean": "Not visible"
+            },
+            "violations": [],
+            "confidence": "high",
+            "model_used": "GigaChat-2-Max",
+            "cache_hit": false,
+            "tokens_in": 2019,
+            "tokens_out": 57,
+            "total_tokens": 2076,
+            "retry_count": 0,
+            "processing_time_ms": 2602,
+            "visual_description": "",
+            "reasoning": ""
+          }
+        },
+        {
+          "id": "gd_015",
+          "error": null,
+          "latency_ms": 2303,
+          "prediction": {
+            "score": 7,
+            "issues": [
+              "UNMADE_BED"
+            ],
+            "status": "ok",
+            "checklist": {
+              "trash": "No",
+              "stains": "No",
+              "bed_made": "No",
+              "bathroom_clean": "Not visible"
+            },
+            "violations": [
+              "UNMADE_BED"
+            ],
+            "confidence": "high",
+            "model_used": "GigaChat-2-Max",
+            "cache_hit": false,
+            "tokens_in": 2024,
+            "tokens_out": 61,
+            "total_tokens": 2085,
+            "retry_count": 0,
+            "processing_time_ms": 2301,
+            "visual_description": "",
+            "reasoning": ""
+          }
+        },
+        {
+          "id": "gd_016",
+          "error": null,
+          "latency_ms": 1206,
+          "prediction": {
+            "score": 0,
+            "issues": [
+              "IMAGE_TOO_DARK"
+            ],
+            "status": "needs_better_photo",
+            "checklist": {},
+            "violations": [
+              "IMAGE_TOO_DARK"
+            ],
+            "confidence": "low",
+            "model_used": "GigaChat-2-Max",
+            "cache_hit": false,
+            "tokens_in": 2022,
+            "tokens_out": 26,
+            "total_tokens": 2048,
+            "retry_count": 0,
+            "processing_time_ms": 1205,
+            "visual_description": "",
+            "reasoning": ""
+          }
+        },
+        {
+          "id": "gd_017",
+          "error": null,
+          "latency_ms": 2514,
+          "prediction": {
+            "score": 0,
+            "issues": [
+              "IMAGE_NOT_RECEIVED"
+            ],
+            "status": "needs_better_photo",
+            "checklist": {},
+            "violations": [
+              "IMAGE_NOT_RECEIVED"
+            ],
+            "confidence": "low",
+            "model_used": "GigaChat-2-Max",
+            "cache_hit": false,
+            "tokens_in": 2012,
+            "tokens_out": 26,
+            "total_tokens": 2038,
+            "retry_count": 0,
+            "processing_time_ms": 2513,
+            "visual_description": "",
+            "reasoning": ""
+          }
+        },
+        {
+          "id": "gd_018",
+          "error": null,
+          "latency_ms": 1763,
+          "prediction": {
+            "score": 0,
+            "issues": [
+              "IMAGE_NOT_RECEIVED"
+            ],
+            "status": "needs_better_photo",
+            "checklist": {},
+            "violations": [
+              "IMAGE_NOT_RECEIVED"
+            ],
+            "confidence": "low",
+            "model_used": "GigaChat-2-Max",
+            "cache_hit": false,
+            "tokens_in": 2019,
+            "tokens_out": 26,
+            "total_tokens": 2045,
+            "retry_count": 0,
+            "processing_time_ms": 1762,
+            "visual_description": "",
+            "reasoning": ""
+          }
+        },
+        {
+          "id": "gd_019",
+          "error": null,
+          "latency_ms": 1366,
+          "prediction": {
+            "score": 0,
+            "issues": [
+              "IMAGE_NOT_RECEIVED"
+            ],
+            "status": "needs_better_photo",
+            "checklist": {},
+            "violations": [
+              "IMAGE_NOT_RECEIVED"
+            ],
+            "confidence": "low",
+            "model_used": "GigaChat-2-Max",
+            "cache_hit": false,
+            "tokens_in": 1508,
+            "tokens_out": 26,
+            "total_tokens": 1534,
+            "retry_count": 0,
+            "processing_time_ms": 1365,
+            "visual_description": "",
+            "reasoning": ""
+          }
+        },
+        {
+          "id": "gd_020",
+          "error": null,
+          "latency_ms": 2948,
+          "prediction": {
+            "score": 0,
+            "issues": [
+              "IMAGE_NOT_RECEIVED"
+            ],
+            "status": "needs_better_photo",
+            "checklist": {},
+            "violations": [
+              "IMAGE_NOT_RECEIVED"
+            ],
+            "confidence": "low",
+            "model_used": "GigaChat-2-Max",
+            "cache_hit": false,
+            "tokens_in": 2026,
+            "tokens_out": 26,
+            "total_tokens": 2052,
+            "retry_count": 0,
+            "processing_time_ms": 2947,
+            "visual_description": "",
+            "reasoning": ""
+          }
+        },
+        {
+          "id": "gd_021",
+          "error": null,
+          "latency_ms": 3165,
+          "prediction": {
+            "score": 0,
+            "issues": [
+              "IMAGE_NOT_RECEIVED"
+            ],
+            "status": "needs_better_photo",
+            "checklist": {},
+            "violations": [
+              "IMAGE_NOT_RECEIVED"
+            ],
+            "confidence": "low",
+            "model_used": "GigaChat-2-Max",
+            "cache_hit": false,
+            "tokens_in": 2024,
+            "tokens_out": 26,
+            "total_tokens": 2050,
+            "retry_count": 0,
+            "processing_time_ms": 3164,
+            "visual_description": "",
+            "reasoning": ""
+          }
+        },
+        {
+          "id": "gd_022",
+          "error": null,
+          "latency_ms": 2867,
+          "prediction": {
+            "score": 0,
+            "issues": [
+              "IMAGE_NOT_RECEIVED"
+            ],
+            "status": "needs_better_photo",
+            "checklist": {},
+            "violations": [
+              "IMAGE_NOT_RECEIVED"
+            ],
+            "confidence": "low",
+            "model_used": "GigaChat-2-Max",
+            "cache_hit": false,
+            "tokens_in": 2023,
+            "tokens_out": 26,
+            "total_tokens": 2049,
+            "retry_count": 0,
+            "processing_time_ms": 2866,
+            "visual_description": "",
+            "reasoning": ""
+          }
+        },
+        {
+          "id": "gd_023",
+          "error": null,
+          "latency_ms": 3696,
+          "prediction": {
+            "score": 3,
+            "issues": [
+              "Trash on the table"
+            ],
+            "status": "ok",
+            "checklist": {
+              "trash": "Yes",
+              "stains": "Not visible",
+              "bed_made": "Not visible",
+              "bathroom_clean": "Not visible"
+            },
+            "violations": [
+              "Trash on the table"
+            ],
+            "confidence": "high",
+            "model_used": "GigaChat-2-Max",
+            "cache_hit": false,
+            "tokens_in": 2023,
+            "tokens_out": 63,
+            "total_tokens": 2086,
+            "retry_count": 0,
+            "processing_time_ms": 3695,
+            "visual_description": "",
+            "reasoning": ""
+          }
+        },
+        {
+          "id": "gd_024",
+          "error": null,
+          "latency_ms": 1930,
+          "prediction": {
+            "score": 7,
+            "issues": [
+              "BATHROOM_NOT_CLEAN"
+            ],
+            "status": "ok",
+            "checklist": {
+              "trash": "No",
+              "stains": "No",
+              "bed_made": "Not visible",
+              "bathroom_clean": "No"
+            },
+            "violations": [
+              "BATHROOM_NOT_CLEAN"
+            ],
+            "confidence": "high",
+            "model_used": "GigaChat-2-Max",
+            "cache_hit": false,
+            "tokens_in": 1508,
+            "tokens_out": 62,
+            "total_tokens": 1570,
+            "retry_count": 0,
+            "processing_time_ms": 1930,
+            "visual_description": "",
+            "reasoning": ""
+          }
+        },
+        {
+          "id": "gd_025",
+          "error": null,
+          "latency_ms": 3569,
+          "prediction": {
+            "score": 3,
+            "issues": [
+              "Balcony is cluttered with various items and trash."
+            ],
+            "status": "ok",
+            "checklist": {
+              "trash": "Yes",
+              "stains": "Not visible",
+              "bed_made": "Not visible",
+              "bathroom_clean": "Not visible"
+            },
+            "violations": [
+              "Balcony is cluttered with various items and trash."
+            ],
+            "confidence": "high",
+            "model_used": "GigaChat-2-Max",
+            "cache_hit": false,
+            "tokens_in": 2015,
+            "tokens_out": 69,
+            "total_tokens": 2084,
+            "retry_count": 0,
+            "processing_time_ms": 3568,
+            "visual_description": "",
+            "reasoning": ""
+          }
+        },
+        {
+          "id": "gd_026",
+          "error": null,
+          "latency_ms": 3429,
+          "prediction": {
+            "score": 10,
+            "issues": [],
+            "status": "ok",
+            "checklist": {
+              "trash": "No",
+              "stains": "No",
+              "bed_made": "Not visible",
+              "bathroom_clean": "Not visible"
+            },
+            "violations": [],
+            "confidence": "high",
+            "model_used": "GigaChat-2-Max",
+            "cache_hit": false,
+            "tokens_in": 2016,
+            "tokens_out": 57,
+            "total_tokens": 2073,
+            "retry_count": 0,
+            "processing_time_ms": 3428,
+            "visual_description": "",
+            "reasoning": ""
+          }
+        },
+        {
+          "id": "gd_027",
+          "error": null,
+          "latency_ms": 1916,
+          "prediction": {
+            "score": 3,
+            "issues": [
+              "Messy room with toys and clothes scattered everywhere.",
+              "Trash is present in the room."
+            ],
+            "status": "ok",
+            "checklist": {
+              "trash": "Yes",
+              "stains": "Not visible",
+              "bed_made": "Yes",
+              "bathroom_clean": "Not visible"
+            },
+            "violations": [
+              "Messy room with toys and clothes scattered everywhere.",
+              "Trash is present in the room."
+            ],
+            "confidence": "high",
+            "model_used": "GigaChat-2-Max",
+            "cache_hit": false,
+            "tokens_in": 1518,
+            "tokens_out": 76,
+            "total_tokens": 1594,
+            "retry_count": 0,
+            "processing_time_ms": 1915,
+            "visual_description": "",
+            "reasoning": ""
+          }
+        },
+        {
+          "id": "gd_028",
+          "error": null,
+          "latency_ms": 1370,
+          "prediction": {
+            "score": 0,
+            "issues": [
+              "IMAGE_NOT_RECEIVED"
+            ],
+            "status": "needs_better_photo",
+            "checklist": {},
+            "violations": [
+              "IMAGE_NOT_RECEIVED"
+            ],
+            "confidence": "low",
+            "model_used": "GigaChat-2-Max",
+            "cache_hit": false,
+            "tokens_in": 2012,
+            "tokens_out": 29,
+            "total_tokens": 2041,
+            "retry_count": 0,
+            "processing_time_ms": 1369,
+            "visual_description": "",
+            "reasoning": ""
+          }
+        },
+        {
+          "id": "gd_029",
+          "error": null,
+          "latency_ms": 2371,
+          "prediction": {
+            "score": 10,
+            "issues": [],
+            "status": "ok",
+            "checklist": {
+              "trash": "No",
+              "stains": "No",
+              "bed_made": "Not visible",
+              "bathroom_clean": "Not visible"
+            },
+            "violations": [],
+            "confidence": "high",
+            "model_used": "GigaChat-2-Max",
+            "cache_hit": false,
+            "tokens_in": 2018,
+            "tokens_out": 57,
+            "total_tokens": 2075,
+            "retry_count": 0,
+            "processing_time_ms": 2370,
+            "visual_description": "",
+            "reasoning": ""
+          }
+        },
+        {
+          "id": "gd_030",
+          "error": null,
+          "latency_ms": 3011,
+          "prediction": {
+            "score": 0,
+            "issues": [
+              "IMAGE_NOT_RECEIVED"
+            ],
+            "status": "needs_better_photo",
+            "checklist": {},
+            "violations": [
+              "IMAGE_NOT_RECEIVED"
+            ],
+            "confidence": "low",
+            "model_used": "GigaChat-2-Max",
+            "cache_hit": false,
+            "tokens_in": 2015,
+            "tokens_out": 29,
+            "total_tokens": 2044,
+            "retry_count": 0,
+            "processing_time_ms": 3010,
+            "visual_description": "",
+            "reasoning": ""
+          }
+        }
+      ]
+    }
+  ]
+}

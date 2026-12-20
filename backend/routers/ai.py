@@ -1,5 +1,6 @@
 import asyncio
 import logging
+import os
 import tempfile
 from enum import Enum
 from pathlib import Path
@@ -7,10 +8,11 @@ from typing import Any, Dict
 
 from fastapi import APIRouter, File, Form, HTTPException, UploadFile
 
-# Импортируем baseline-модель
+# Импортируем модели-провайдеры
 import sys
 sys.path.append(str(Path(__file__).resolve().parents[2]))
 from ml.models.baseline import BaselineModel
+from ml.models.openrouter import OpenRouterModel
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
@@ -30,15 +32,23 @@ class RoomType(str, Enum):
 
 # SINGLETON МОДЕЛИ
 # Создаём модель один раз при старте сервера, а не на каждый запрос.
-# Это снижает latency (не переинициализируем GigaChat-клиент).
-_model: BaselineModel | None = None
+# Провайдер выбирается переменной окружения AI_PROVIDER:
+#   gigachat (по умолчанию) | openrouter
+_model: Any | None = None
 
 
-def get_model() -> BaselineModel:
+def get_model() -> Any:
     global _model
     if _model is None:
-        _model = BaselineModel()
-        logger.info("BaselineModel инициализирована (singleton)")
+        provider = (os.getenv("AI_PROVIDER") or "gigachat").strip().lower()
+        if provider == "openrouter":
+            _model = OpenRouterModel()
+            logger.info("OpenRouterModel инициализирована (singleton)")
+        elif provider == "gigachat":
+            _model = BaselineModel()
+            logger.info("BaselineModel инициализирована (singleton)")
+        else:
+            raise ValueError(f"Неизвестный AI_PROVIDER: {provider!r} (ожидается gigachat или openrouter)")
     return _model
 
 

@@ -1,0 +1,61 @@
+{
+  "timestamp": "2026-12-20T16:04:40.198894",
+  "experiment": "Lab5: те же 3 сценария лаб 3-4 после фикса attachments",
+  "model": "GigaChat-2-Max",
+  "prompt": "STRICT_INSPECTOR_V2",
+  "results": [
+    {
+      "scenario_id": "S1",
+      "photo": "test.jpg",
+      "room_type": "bedroom",
+      "score": 0,
+      "confidence": "high",
+      "violations": [
+        "TRASH_ON_FLOOR"
+      ],
+      "latency_ms": 5718,
+      "tokens_in": 2001,
+      "tokens_out": 138,
+      "total_tokens": 2139,
+      "cost_rub": 1.3904
+    },
+    {
+      "scenario_id": "S2",
+      "photo": "test.jpg",
+      "room_type": "bathroom",
+      "score": 0,
+      "confidence": "high",
+      "violations": [
+        "Trash on floor",
+        "Bathroom is dirty"
+      ],
+      "latency_ms": 3515,
+      "tokens_in": 2001,
+      "tokens_out": 117,
+      "total_tokens": 2118,
+      "cost_rub": 1.3767
+    },
+    {
+      "scenario_id": "S3",
+      "photo": "test.jpg",
+      "room_type": "general",
+      "score": 0,
+      "confidence": "high",
+      "violations": [
+        "TRASH_ON_FLOOR"
+      ],
+      "latency_ms": 3796,
+      "tokens_in": 2009,
+      "tokens_out": 135,
+      "total_tokens": 2144,
+      "cost_rub": 1.3936
+    }
+  ],
+  "stats": {
+    "avg_score": 0.0,
+    "avg_latency_ms": 4343,
+    "avg_tokens_total": 2133.7,
+    "avg_cost_rub": 1.3869,
+    "image_not_received_count": 0
+  }
+}

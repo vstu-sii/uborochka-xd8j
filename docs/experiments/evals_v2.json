@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-11T00:43:31.380712",
+  "timestamp": "2026-12-18T09:38:29.186341",
   "experiment": "A/B: Baseline vs Strict Inspector v2",
   "scenarios": [
     {
@@ -29,7 +29,7 @@
         "score": 10,
         "confidence": "high",
         "violations": [],
-        "latency_ms": 2045,
+        "latency_ms": 4528,
         "tokens_out": 69,
         "visual_description": "",
         "reasoning": ""
@@ -39,7 +39,7 @@
         "score": 10,
         "confidence": "high",
         "violations": [],
-        "latency_ms": 1156,
+        "latency_ms": 1734,
         "tokens_out": 69,
         "visual_description": "",
         "reasoning": ""
@@ -49,7 +49,7 @@
         "score": 9,
         "confidence": "high",
         "violations": [],
-        "latency_ms": 1140,
+        "latency_ms": 1423,
         "tokens_out": 68,
         "visual_description": "",
         "reasoning": ""
@@ -59,7 +59,7 @@
       "avg_score": 9.666666666666666,
       "min_score": 9,
       "max_score": 10,
-      "avg_latency_ms": 1447.0,
+      "avg_latency_ms": 2561.6666666666665,
       "avg_tokens_out": 68.66666666666667,
       "image_not_received_count": 0
     }
@@ -74,7 +74,7 @@
         "violations": [
           "IMAGE_NOT_RECEIVED"
         ],
-        "latency_ms": 717,
+        "latency_ms": 1352,
         "tokens_out": 38,
         "visual_description": "",
         "reasoning": ""
@@ -86,7 +86,7 @@
         "violations": [
           "IMAGE_NOT_RECEIVED"
         ],
-        "latency_ms": 725,
+        "latency_ms": 947,
         "tokens_out": 38,
         "visual_description": "",
         "reasoning": ""
@@ -98,7 +98,7 @@
         "violations": [
           "IMAGE_NOT_RECEIVED"
         ],
-        "latency_ms": 695,
+        "latency_ms": 1234,
         "tokens_out": 38,
         "visual_description": "",
         "reasoning": ""
@@ -108,7 +108,7 @@
       "avg_score": 0.0,
       "min_score": 0,
       "max_score": 0,
-      "avg_latency_ms": 712.3333333333334,
+      "avg_latency_ms": 1177.6666666666667,
       "avg_tokens_out": 38.0,
       "image_not_received_count": 3
     }

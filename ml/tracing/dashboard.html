@@ -10,10 +10,554 @@ th{background:#2c3e50;color:#fff}
 </style></head>
 <body>
 <h1>Трассировка LLM-вызовов</h1>
-<p>Всего записей: <b>13</b>. Файл: <code>ml/tracing/traces.jsonl</code></p>
+<p>Всего записей: <b>51</b>. Файл: <code>ml/tracing/traces.jsonl</code></p>
 <table>
 <tr><th>Время</th><th>Модель</th><th>Статус</th><th>Latency</th><th>Токены out</th><th>Промпт</th><th>Ответ</th></tr>
 
+        <tr>
+          <td>2026-12-17T23:13:49</td>
+          <td>GigaChat-2-Max</td>
+          <td style="color:#2ecc71;font-weight:bold">success</td>
+          <td>2458 мс</td>
+          <td>69</td>
+          <td><pre class="box">[{'role': 'system', 'content': 'Ты — СТРОГИЙ инспектор качества уборки в гостинице.\nПроверь фото по чек-листу:\n1. Есть ли мусор на полу? (Yes/No/Not visible)\n2. Есть ли пятна на полу? (Yes/No/Not visible)\n3. Заправлена ли кровать? (Yes/No/Not visible)\n4. Чиста ли сантехника? (Yes/No/Not visible</pre></td>
+          <td><pre class="box">{
+  "checklist": {
+    "trash": "No",
+    "stains": "No",
+    "bed_made": "Yes",
+    "bathroom_clean": "Not visible"
+  },
+  "violations": [],
+  "score": 10,
+  "confidence": "high"
+}</pre></td>
+        </tr>
+        <tr>
+          <td>2026-12-11T01:40:04</td>
+          <td>GigaChat-2-Max</td>
+          <td style="color:#2ecc71;font-weight:bold">success</td>
+          <td>1526 мс</td>
+          <td>69</td>
+          <td><pre class="box">[{'role': 'system', 'content': 'Ты — СТРОГИЙ инспектор качества уборки в гостинице.\nПроверь фото по чек-листу:\n1. Есть ли мусор на полу? (Yes/No/Not visible)\n2. Есть ли пятна на полу? (Yes/No/Not visible)\n3. Заправлена ли кровать? (Yes/No/Not visible)\n4. Чиста ли сантехника? (Yes/No/Not visible</pre></td>
+          <td><pre class="box">{
+  "checklist": {
+    "trash": "No",
+    "stains": "No",
+    "bed_made": "Yes",
+    "bathroom_clean": "Not visible"
+  },
+  "violations": [],
+  "score": 10,
+  "confidence": "high"
+}</pre></td>
+        </tr>
+        <tr>
+          <td>2026-12-11T00:43:30</td>
+          <td>GigaChat-2-Max</td>
+          <td style="color:#2ecc71;font-weight:bold">success</td>
+          <td>677 мс</td>
+          <td>38</td>
+          <td><pre class="box">[{'role': 'system', 'content': 'Ты — СТРОГИЙ инспектор качества уборки в гостинице.\n\nКРИТИЧНО ВАЖНО: Сначала опиши, что ты ВИДИШЬ на фото (цвета, предметы, пол, кровать). \nЕсли ты не можешь описать визуальные детали (например, пишешь общие фразы), значит изображение не дошло до тебя. \nВ этом слу</pre></td>
+          <td><pre class="box">{"checklist": {}, "violations": ["IMAGE_NOT_RECEIVED"], "score": 0, "confidence": "low", "reasoning": "Image not received"}</pre></td>
+        </tr>
+        <tr>
+          <td>2026-12-11T00:43:29</td>
+          <td>GigaChat-2-Max</td>
+          <td style="color:#2ecc71;font-weight:bold">success</td>
+          <td>1129 мс</td>
+          <td>68</td>
+          <td><pre class="box">[{'role': 'system', 'content': 'Ты — СТРОГИЙ инспектор качества уборки в гостинице.\nПроверь фото по чек-листу:\n1. Есть ли мусор на полу? (Yes/No/Not visible)\n2. Есть ли пятна на полу? (Yes/No/Not visible)\n3. Заправлена ли кровать? (Yes/No/Not visible)\n4. Чиста ли сантехника? (Yes/No/Not visible</pre></td>
+          <td><pre class="box">{
+  "checklist": {
+    "trash": "No",
+    "stains": "No",
+    "bed_made": "Yes",
+    "bathroom_clean": "Not visible"
+  },
+  "violations": [],
+  "score": 9,
+  "confidence": "high"
+}</pre></td>
+        </tr>
+        <tr>
+          <td>2026-12-11T00:43:28</td>
+          <td>GigaChat-2-Max</td>
+          <td style="color:#2ecc71;font-weight:bold">success</td>
+          <td>720 мс</td>
+          <td>38</td>
+          <td><pre class="box">[{'role': 'system', 'content': 'Ты — СТРОГИЙ инспектор качества уборки в гостинице.\n\nКРИТИЧНО ВАЖНО: Сначала опиши, что ты ВИДИШЬ на фото (цвета, предметы, пол, кровать). \nЕсли ты не можешь описать визуальные детали (например, пишешь общие фразы), значит изображение не дошло до тебя. \nВ этом слу</pre></td>
+          <td><pre class="box">{"checklist": {}, "violations": ["IMAGE_NOT_RECEIVED"], "score": 0, "confidence": "low", "reasoning": "Image not received"}</pre></td>
+        </tr>
+        <tr>
+          <td>2026-12-11T00:43:27</td>
+          <td>GigaChat-2-Max</td>
+          <td style="color:#2ecc71;font-weight:bold">success</td>
+          <td>1149 мс</td>
+          <td>69</td>
+          <td><pre class="box">[{'role': 'system', 'content': 'Ты — СТРОГИЙ инспектор качества уборки в гостинице.\nПроверь фото по чек-листу:\n1. Есть ли мусор на полу? (Yes/No/Not visible)\n2. Есть ли пятна на полу? (Yes/No/Not visible)\n3. Заправлена ли кровать? (Yes/No/Not visible)\n4. Чиста ли сантехника? (Yes/No/Not visible</pre></td>
+          <td><pre class="box">{
+  "checklist": {
+    "trash": "No",
+    "stains": "No",
+    "bed_made": "Not visible",
+    "bathroom_clean": "Yes"
+  },
+  "violations": [],
+  "score": 10,
+  "confidence": "high"
+}</pre></td>
+        </tr>
+        <tr>
+          <td>2026-12-11T00:43:26</td>
+          <td>GigaChat-2-Max</td>
+          <td style="color:#2ecc71;font-weight:bold">success</td>
+          <td>689 мс</td>
+          <td>38</td>
+          <td><pre class="box">[{'role': 'system', 'content': 'Ты — СТРОГИЙ инспектор качества уборки в гостинице.\n\nКРИТИЧНО ВАЖНО: Сначала опиши, что ты ВИДИШЬ на фото (цвета, предметы, пол, кровать). \nЕсли ты не можешь описать визуальные детали (например, пишешь общие фразы), значит изображение не дошло до тебя. \nВ этом слу</pre></td>
+          <td><pre class="box">{"checklist": {}, "violations": ["IMAGE_NOT_RECEIVED"], "score": 0, "confidence": "low", "reasoning": "Image not received"}</pre></td>
+        </tr>
+        <tr>
+          <td>2026-12-11T00:43:24</td>
+          <td>GigaChat-2-Max</td>
+          <td style="color:#2ecc71;font-weight:bold">success</td>
+          <td>1993 мс</td>
+          <td>69</td>
+          <td><pre class="box">[{'role': 'system', 'content': 'Ты — СТРОГИЙ инспектор качества уборки в гостинице.\nПроверь фото по чек-листу:\n1. Есть ли мусор на полу? (Yes/No/Not visible)\n2. Есть ли пятна на полу? (Yes/No/Not visible)\n3. Заправлена ли кровать? (Yes/No/Not visible)\n4. Чиста ли сантехника? (Yes/No/Not visible</pre></td>
+          <td><pre class="box">{
+  "checklist": {
+    "trash": "No",
+    "stains": "No",
+    "bed_made": "Yes",
+    "bathroom_clean": "Not visible"
+  },
+  "violations": [],
+  "score": 10,
+  "confidence": "high"
+}</pre></td>
+        </tr>
+        <tr>
+          <td>2026-12-10T20:41:57</td>
+          <td>GigaChat-2-Max</td>
+          <td style="color:#2ecc71;font-weight:bold">success</td>
+          <td>777 мс</td>
+          <td>26</td>
+          <td><pre class="box">[{'role': 'system', 'content': 'Ты — инспектор уборки отеля. Ответь только JSON:\n{"checklist":{"trash":"Yes/No/Not visible","stains":"Yes/No/Not visible","bed_made":"Yes/No/Not visible","bathroom_clean":"Yes/No/Not visible"},"violations":[],"score":0-10,"confidence":"high/medium/low"}\nПравила: Yes</pre></td>
+          <td><pre class="box">{"checklist":{},"violations":["IMAGE_NOT_RECEIVED"],"score":0,"confidence":"low"}</pre></td>
+        </tr>
+        <tr>
+          <td>2026-12-10T20:41:55</td>
+          <td>GigaChat-2-Max</td>
+          <td style="color:#2ecc71;font-weight:bold">success</td>
+          <td>2015 мс</td>
+          <td>69</td>
+          <td><pre class="box">[{'role': 'system', 'content': 'Ты — СТРОГИЙ инспектор качества уборки в гостинице.\nПроверь фото по чек-листу:\n1. Есть ли мусор на полу? (Yes/No/Not visible)\n2. Есть ли пятна на полу? (Yes/No/Not visible)\n3. Заправлена ли кровать? (Yes/No/Not visible)\n4. Чиста ли сантехника? (Yes/No/Not visible</pre></td>
+          <td><pre class="box">{
+  "checklist": {
+    "trash": "No",
+    "stains": "No",
+    "bed_made": "Yes",
+    "bathroom_clean": "Not visible"
+  },
+  "violations": [],
+  "score": 10,
+  "confidence": "high"
+}</pre></td>
+        </tr>
+        <tr>
+          <td>2026-12-10T20:41:20</td>
+          <td>GigaChat-2-Max</td>
+          <td style="color:#2ecc71;font-weight:bold">success</td>
+          <td>802 мс</td>
+          <td>38</td>
+          <td><pre class="box">[{'role': 'system', 'content': 'Ты — СТРОГИЙ инспектор качества уборки в гостинице.\n\nКРИТИЧНО ВАЖНО: Сначала опиши, что ты ВИДИШЬ на фото (цвета, предметы, пол, кровать). \nЕсли ты не можешь описать визуальные детали (например, пишешь общие фразы), значит изображение не дошло до тебя. \nВ этом слу</pre></td>
+          <td><pre class="box">{"checklist": {}, "violations": ["IMAGE_NOT_RECEIVED"], "score": 0, "confidence": "low", "reasoning": "Image not received"}</pre></td>
+        </tr>
+        <tr>
+          <td>2026-12-10T20:41:18</td>
+          <td>GigaChat-2-Max</td>
+          <td style="color:#2ecc71;font-weight:bold">success</td>
+          <td>1290 мс</td>
+          <td>69</td>
+          <td><pre class="box">[{'role': 'system', 'content': 'Ты — СТРОГИЙ инспектор качества уборки в гостинице.\nПроверь фото по чек-листу:\n1. Есть ли мусор на полу? (Yes/No/Not visible)\n2. Есть ли пятна на полу? (Yes/No/Not visible)\n3. Заправлена ли кровать? (Yes/No/Not visible)\n4. Чиста ли сантехника? (Yes/No/Not visible</pre></td>
+          <td><pre class="box">{
+  "checklist": {
+    "trash": "Not visible",
+    "stains": "No",
+    "bed_made": "Yes",
+    "bathroom_clean": "Not visible"
+  },
+  "violations": [],
+  "score": 8,
+  "confidence": "medium"
+}</pre></td>
+        </tr>
+        <tr>
+          <td>2026-12-10T20:41:17</td>
+          <td>GigaChat-2-Max</td>
+          <td style="color:#2ecc71;font-weight:bold">success</td>
+          <td>865 мс</td>
+          <td>38</td>
+          <td><pre class="box">[{'role': 'system', 'content': 'Ты — СТРОГИЙ инспектор качества уборки в гостинице.\n\nКРИТИЧНО ВАЖНО: Сначала опиши, что ты ВИДИШЬ на фото (цвета, предметы, пол, кровать). \nЕсли ты не можешь описать визуальные детали (например, пишешь общие фразы), значит изображение не дошло до тебя. \nВ этом слу</pre></td>
+          <td><pre class="box">{"checklist": {}, "violations": ["IMAGE_NOT_RECEIVED"], "score": 0, "confidence": "low", "reasoning": "Image not received"}</pre></td>
+        </tr>
+        <tr>
+          <td>2026-12-10T20:41:16</td>
+          <td>GigaChat-2-Max</td>
+          <td style="color:#2ecc71;font-weight:bold">success</td>
+          <td>1316 мс</td>
+          <td>73</td>
+          <td><pre class="box">[{'role': 'system', 'content': 'Ты — СТРОГИЙ инспектор качества уборки в гостинице.\nПроверь фото по чек-листу:\n1. Есть ли мусор на полу? (Yes/No/Not visible)\n2. Есть ли пятна на полу? (Yes/No/Not visible)\n3. Заправлена ли кровать? (Yes/No/Not visible)\n4. Чиста ли сантехника? (Yes/No/Not visible</pre></td>
+          <td><pre class="box">```json
+{
+  "checklist": {
+    "trash": "No",
+    "stains": "No",
+    "bed_made": "Not visible",
+    "bathroom_clean": "Yes"
+  },
+  "violations": [],
+  "score": 10,
+  "confidence": "high"
+}
+```</pre></td>
+        </tr>
+        <tr>
+          <td>2026-12-10T20:41:15</td>
+          <td>GigaChat-2-Max</td>
+          <td style="color:#2ecc71;font-weight:bold">success</td>
+          <td>876 мс</td>
+          <td>38</td>
+          <td><pre class="box">[{'role': 'system', 'content': 'Ты — СТРОГИЙ инспектор качества уборки в гостинице.\n\nКРИТИЧНО ВАЖНО: Сначала опиши, что ты ВИДИШЬ на фото (цвета, предметы, пол, кровать). \nЕсли ты не можешь описать визуальные детали (например, пишешь общие фразы), значит изображение не дошло до тебя. \nВ этом слу</pre></td>
+          <td><pre class="box">{"checklist": {}, "violations": ["IMAGE_NOT_RECEIVED"], "score": 0, "confidence": "low", "reasoning": "Image not received"}</pre></td>
+        </tr>
+        <tr>
+          <td>2026-12-10T20:41:12</td>
+          <td>GigaChat-2-Max</td>
+          <td style="color:#2ecc71;font-weight:bold">success</td>
+          <td>3240 мс</td>
+          <td>69</td>
+          <td><pre class="box">[{'role': 'system', 'content': 'Ты — СТРОГИЙ инспектор качества уборки в гостинице.\nПроверь фото по чек-листу:\n1. Есть ли мусор на полу? (Yes/No/Not visible)\n2. Есть ли пятна на полу? (Yes/No/Not visible)\n3. Заправлена ли кровать? (Yes/No/Not visible)\n4. Чиста ли сантехника? (Yes/No/Not visible</pre></td>
+          <td><pre class="box">{
+  "checklist": {
+    "trash": "No",
+    "stains": "No",
+    "bed_made": "Yes",
+    "bathroom_clean": "Not visible"
+  },
+  "violations": [],
+  "score": 10,
+  "confidence": "high"
+}</pre></td>
+        </tr>
+        <tr>
+          <td>2026-12-10T20:17:46</td>
+          <td>GigaChat-2-Max</td>
+          <td style="color:#2ecc71;font-weight:bold">success</td>
+          <td>1043 мс</td>
+          <td>26</td>
+          <td><pre class="box">[{'role': 'system', 'content': 'Ты — инспектор уборки отеля. Ответь только JSON:\n{"checklist":{"trash":"Yes/No/Not visible","stains":"Yes/No/Not visible","bed_made":"Yes/No/Not visible","bathroom_clean":"Yes/No/Not visible"},"violations":[],"score":0-10,"confidence":"high/medium/low"}\nПравила: Yes</pre></td>
+          <td><pre class="box">{"checklist":{},"violations":["IMAGE_NOT_RECEIVED"],"score":0,"confidence":"low"}</pre></td>
+        </tr>
+        <tr>
+          <td>2026-12-10T20:17:44</td>
+          <td>GigaChat-2-Max</td>
+          <td style="color:#2ecc71;font-weight:bold">success</td>
+          <td>2081 мс</td>
+          <td>70</td>
+          <td><pre class="box">[{'role': 'system', 'content': 'Ты — СТРОГИЙ инспектор качества уборки в гостинице.\nПроверь фото по чек-листу:\n1. Есть ли мусор на полу? (Yes/No/Not visible)\n2. Есть ли пятна на полу? (Yes/No/Not visible)\n3. Заправлена ли кровать? (Yes/No/Not visible)\n4. Чиста ли сантехника? (Yes/No/Not visible</pre></td>
+          <td><pre class="box">{
+  "checklist": {
+    "trash": "No",
+    "stains": "Not visible",
+    "bed_made": "Yes",
+    "bathroom_clean": "Not applicable"
+  },
+  "violations": [],
+  "score": 10,
+  "confidence": "high"
+}</pre></td>
+        </tr>
+        <tr>
+          <td>2026-12-10T20:16:01</td>
+          <td>GigaChat-2-Max</td>
+          <td style="color:#2ecc71;font-weight:bold">success</td>
+          <td>887 мс</td>
+          <td>44</td>
+          <td><pre class="box">[{'role': 'system', 'content': 'Ты — инспектор уборки отеля. Ответь только JSON:\n{"checklist":{"trash":"Yes/No/Not visible","stains":"Yes/No/Not visible","bed_made":"Yes/No/Not visible","bathroom_clean":"Yes/No/Not visible"},"violations":[],"score":0-10,"confidence":"high/medium/low"}\nПравила: Yes</pre></td>
+          <td><pre class="box">{"checklist":{"trash":"No","stains":"No","bed_made":"Yes","bathroom_clean":"Not visible"},"violations":[],"score":9,"confidence":"high"}</pre></td>
+        </tr>
+        <tr>
+          <td>2026-12-10T20:15:59</td>
+          <td>GigaChat-2-Max</td>
+          <td style="color:#2ecc71;font-weight:bold">success</td>
+          <td>2439 мс</td>
+          <td>69</td>
+          <td><pre class="box">[{'role': 'system', 'content': 'Ты — СТРОГИЙ инспектор качества уборки в гостинице.\nПроверь фото по чек-листу:\n1. Есть ли мусор на полу? (Yes/No/Not visible)\n2. Есть ли пятна на полу? (Yes/No/Not visible)\n3. Заправлена ли кровать? (Yes/No/Not visible)\n4. Чиста ли сантехника? (Yes/No/Not visible</pre></td>
+          <td><pre class="box">{
+  "checklist": {
+    "trash": "No",
+    "stains": "No",
+    "bed_made": "Yes",
+    "bathroom_clean": "Not visible"
+  },
+  "violations": [],
+  "score": 10,
+  "confidence": "high"
+}</pre></td>
+        </tr>
+        <tr>
+          <td>2026-12-10T20:14:31</td>
+          <td>GigaChat-2-Max</td>
+          <td style="color:#2ecc71;font-weight:bold">success</td>
+          <td>676 мс</td>
+          <td>26</td>
+          <td><pre class="box">[{'role': 'system', 'content': 'Ты — инспектор уборки отеля. Ответь только JSON:\n{"checklist":{"trash":"Yes/No/Not visible","stains":"Yes/No/Not visible","bed_made":"Yes/No/Not visible","bathroom_clean":"Yes/No/Not visible"},"violations":[],"score":0-10,"confidence":"high/medium/low"}\nПравила: Yes</pre></td>
+          <td><pre class="box">{"checklist":{},"violations":["IMAGE_NOT_RECEIVED"],"score":0,"confidence":"low"}</pre></td>
+        </tr>
+        <tr>
+          <td>2026-12-10T20:14:29</td>
+          <td>GigaChat-2-Max</td>
+          <td style="color:#2ecc71;font-weight:bold">success</td>
+          <td>2158 мс</td>
+          <td>69</td>
+          <td><pre class="box">[{'role': 'system', 'content': 'Ты — СТРОГИЙ инспектор качества уборки в гостинице.\nПроверь фото по чек-листу:\n1. Есть ли мусор на полу? (Yes/No/Not visible)\n2. Есть ли пятна на полу? (Yes/No/Not visible)\n3. Заправлена ли кровать? (Yes/No/Not visible)\n4. Чиста ли сантехника? (Yes/No/Not visible</pre></td>
+          <td><pre class="box">{
+  "checklist": {
+    "trash": "No",
+    "stains": "No",
+    "bed_made": "Yes",
+    "bathroom_clean": "Not visible"
+  },
+  "violations": [],
+  "score": 10,
+  "confidence": "high"
+}</pre></td>
+        </tr>
+        <tr>
+          <td>2026-12-10T18:38:04</td>
+          <td>GigaChat-2-Max</td>
+          <td style="color:#2ecc71;font-weight:bold">success</td>
+          <td>822 мс</td>
+          <td>38</td>
+          <td><pre class="box">[{'role': 'system', 'content': 'Ты — СТРОГИЙ инспектор качества уборки в гостинице.\n\nКРИТИЧНО ВАЖНО: Сначала опиши, что ты ВИДИШЬ на фото (цвета, предметы, пол, кровать). \nЕсли ты не можешь описать визуальные детали (например, пишешь общие фразы), значит изображение не дошло до тебя. \nВ этом слу</pre></td>
+          <td><pre class="box">{"checklist": {}, "violations": ["IMAGE_NOT_RECEIVED"], "score": 0, "confidence": "low", "reasoning": "Image not received"}</pre></td>
+        </tr>
+        <tr>
+          <td>2026-12-10T18:38:02</td>
+          <td>GigaChat-2-Max</td>
+          <td style="color:#2ecc71;font-weight:bold">success</td>
+          <td>1643 мс</td>
+          <td>68</td>
+          <td><pre class="box">[{'role': 'system', 'content': 'Ты — СТРОГИЙ инспектор качества уборки в гостинице.\nПроверь фото по чек-листу:\n1. Есть ли мусор на полу? (Yes/No/Not visible)\n2. Есть ли пятна на полу? (Yes/No/Not visible)\n3. Заправлена ли кровать? (Yes/No/Not visible)\n4. Чиста ли сантехника? (Yes/No/Not visible</pre></td>
+          <td><pre class="box">{
+  "checklist": {
+    "trash": "No",
+    "stains": "No",
+    "bed_made": "Yes",
+    "bathroom_clean": "Not visible"
+  },
+  "violations": [],
+  "score": 9,
+  "confidence": "high"
+}</pre></td>
+        </tr>
+        <tr>
+          <td>2026-12-10T18:38:01</td>
+          <td>GigaChat-2-Max</td>
+          <td style="color:#2ecc71;font-weight:bold">success</td>
+          <td>1018 мс</td>
+          <td>38</td>
+          <td><pre class="box">[{'role': 'system', 'content': 'Ты — СТРОГИЙ инспектор качества уборки в гостинице.\n\nКРИТИЧНО ВАЖНО: Сначала опиши, что ты ВИДИШЬ на фото (цвета, предметы, пол, кровать). \nЕсли ты не можешь описать визуальные детали (например, пишешь общие фразы), значит изображение не дошло до тебя. \nВ этом слу</pre></td>
+          <td><pre class="box">{"checklist": {}, "violations": ["IMAGE_NOT_RECEIVED"], "score": 0, "confidence": "low", "reasoning": "Image not received"}</pre></td>
+        </tr>
+        <tr>
+          <td>2026-12-10T18:38:00</td>
+          <td>GigaChat-2-Max</td>
+          <td style="color:#2ecc71;font-weight:bold">success</td>
+          <td>1365 мс</td>
+          <td>69</td>
+          <td><pre class="box">[{'role': 'system', 'content': 'Ты — СТРОГИЙ инспектор качества уборки в гостинице.\nПроверь фото по чек-листу:\n1. Есть ли мусор на полу? (Yes/No/Not visible)\n2. Есть ли пятна на полу? (Yes/No/Not visible)\n3. Заправлена ли кровать? (Yes/No/Not visible)\n4. Чиста ли сантехника? (Yes/No/Not visible</pre></td>
+          <td><pre class="box">{
+  "checklist": {
+    "trash": "No",
+    "stains": "No",
+    "bed_made": "Not visible",
+    "bathroom_clean": "Yes"
+  },
+  "violations": [],
+  "score": 10,
+  "confidence": "high"
+}</pre></td>
+        </tr>
+        <tr>
+          <td>2026-12-10T18:37:59</td>
+          <td>GigaChat-2-Max</td>
+          <td style="color:#2ecc71;font-weight:bold">success</td>
+          <td>1099 мс</td>
+          <td>38</td>
+          <td><pre class="box">[{'role': 'system', 'content': 'Ты — СТРОГИЙ инспектор качества уборки в гостинице.\n\nКРИТИЧНО ВАЖНО: Сначала опиши, что ты ВИДИШЬ на фото (цвета, предметы, пол, кровать). \nЕсли ты не можешь описать визуальные детали (например, пишешь общие фразы), значит изображение не дошло до тебя. \nВ этом слу</pre></td>
+          <td><pre class="box">{"checklist": {}, "violations": ["IMAGE_NOT_RECEIVED"], "score": 0, "confidence": "low", "reasoning": "Image not received"}</pre></td>
+        </tr>
+        <tr>
+          <td>2026-12-10T18:37:56</td>
+          <td>GigaChat-2-Max</td>
+          <td style="color:#2ecc71;font-weight:bold">success</td>
+          <td>2215 мс</td>
+          <td>69</td>
+          <td><pre class="box">[{'role': 'system', 'content': 'Ты — СТРОГИЙ инспектор качества уборки в гостинице.\nПроверь фото по чек-листу:\n1. Есть ли мусор на полу? (Yes/No/Not visible)\n2. Есть ли пятна на полу? (Yes/No/Not visible)\n3. Заправлена ли кровать? (Yes/No/Not visible)\n4. Чиста ли сантехника? (Yes/No/Not visible</pre></td>
+          <td><pre class="box">{
+  "checklist": {
+    "trash": "No",
+    "stains": "No",
+    "bed_made": "Yes",
+    "bathroom_clean": "Not visible"
+  },
+  "violations": [],
+  "score": 10,
+  "confidence": "high"
+}</pre></td>
+        </tr>
+        <tr>
+          <td>2026-12-10T18:30:38</td>
+          <td>GigaChat-2-Max</td>
+          <td style="color:#2ecc71;font-weight:bold">success</td>
+          <td>1320 мс</td>
+          <td>38</td>
+          <td><pre class="box">[{'role': 'system', 'content': 'Ты — СТРОГИЙ инспектор качества уборки в гостинице.\n\nКРИТИЧНО ВАЖНО: Сначала опиши, что ты ВИДИШЬ на фото (цвета, предметы, пол, кровать). \nЕсли ты не можешь описать визуальные детали (например, пишешь общие фразы), значит изображение не дошло до тебя. \nВ этом слу</pre></td>
+          <td><pre class="box">{"checklist": {}, "violations": ["IMAGE_NOT_RECEIVED"], "score": 0, "confidence": "low", "reasoning": "Image not received"}</pre></td>
+        </tr>
+        <tr>
+          <td>2026-12-10T18:30:37</td>
+          <td>GigaChat-2-Max</td>
+          <td style="color:#2ecc71;font-weight:bold">success</td>
+          <td>1733 мс</td>
+          <td>68</td>
+          <td><pre class="box">[{'role': 'system', 'content': 'Ты — СТРОГИЙ инспектор качества уборки в гостинице.\nПроверь фото по чек-листу:\n1. Есть ли мусор на полу? (Yes/No/Not visible)\n2. Есть ли пятна на полу? (Yes/No/Not visible)\n3. Заправлена ли кровать? (Yes/No/Not visible)\n4. Чиста ли сантехника? (Yes/No/Not visible</pre></td>
+          <td><pre class="box">{
+  "checklist": {
+    "trash": "No",
+    "stains": "No",
+    "bed_made": "Yes",
+    "bathroom_clean": "Not visible"
+  },
+  "violations": [],
+  "score": 9,
+  "confidence": "high"
+}</pre></td>
+        </tr>
+        <tr>
+          <td>2026-12-10T18:30:35</td>
+          <td>GigaChat-2-Max</td>
+          <td style="color:#2ecc71;font-weight:bold">success</td>
+          <td>1500 мс</td>
+          <td>38</td>
+          <td><pre class="box">[{'role': 'system', 'content': 'Ты — СТРОГИЙ инспектор качества уборки в гостинице.\n\nКРИТИЧНО ВАЖНО: Сначала опиши, что ты ВИДИШЬ на фото (цвета, предметы, пол, кровать). \nЕсли ты не можешь описать визуальные детали (например, пишешь общие фразы), значит изображение не дошло до тебя. \nВ этом слу</pre></td>
+          <td><pre class="box">{"checklist": {}, "violations": ["IMAGE_NOT_RECEIVED"], "score": 0, "confidence": "low", "reasoning": "Image not received"}</pre></td>
+        </tr>
+        <tr>
+          <td>2026-12-10T18:30:33</td>
+          <td>GigaChat-2-Max</td>
+          <td style="color:#2ecc71;font-weight:bold">success</td>
+          <td>1575 мс</td>
+          <td>69</td>
+          <td><pre class="box">[{'role': 'system', 'content': 'Ты — СТРОГИЙ инспектор качества уборки в гостинице.\nПроверь фото по чек-листу:\n1. Есть ли мусор на полу? (Yes/No/Not visible)\n2. Есть ли пятна на полу? (Yes/No/Not visible)\n3. Заправлена ли кровать? (Yes/No/Not visible)\n4. Чиста ли сантехника? (Yes/No/Not visible</pre></td>
+          <td><pre class="box">{
+  "checklist": {
+    "trash": "No",
+    "stains": "No",
+    "bed_made": "Not visible",
+    "bathroom_clean": "Yes"
+  },
+  "violations": [],
+  "score": 10,
+  "confidence": "high"
+}</pre></td>
+        </tr>
+        <tr>
+          <td>2026-12-10T18:30:33</td>
+          <td>GigaChat-2-Max</td>
+          <td style="color:#2ecc71;font-weight:bold">success</td>
+          <td>735 мс</td>
+          <td>38</td>
+          <td><pre class="box">[{'role': 'system', 'content': 'Ты — СТРОГИЙ инспектор качества уборки в гостинице.\n\nКРИТИЧНО ВАЖНО: Сначала опиши, что ты ВИДИШЬ на фото (цвета, предметы, пол, кровать). \nЕсли ты не можешь описать визуальные детали (например, пишешь общие фразы), значит изображение не дошло до тебя. \nВ этом слу</pre></td>
+          <td><pre class="box">{"checklist": {}, "violations": ["IMAGE_NOT_RECEIVED"], "score": 0, "confidence": "low", "reasoning": "Image not received"}</pre></td>
+        </tr>
+        <tr>
+          <td>2026-12-10T18:30:30</td>
+          <td>GigaChat-2-Max</td>
+          <td style="color:#2ecc71;font-weight:bold">success</td>
+          <td>2563 мс</td>
+          <td>69</td>
+          <td><pre class="box">[{'role': 'system', 'content': 'Ты — СТРОГИЙ инспектор качества уборки в гостинице.\nПроверь фото по чек-листу:\n1. Есть ли мусор на полу? (Yes/No/Not visible)\n2. Есть ли пятна на полу? (Yes/No/Not visible)\n3. Заправлена ли кровать? (Yes/No/Not visible)\n4. Чиста ли сантехника? (Yes/No/Not visible</pre></td>
+          <td><pre class="box">{
+  "checklist": {
+    "trash": "No",
+    "stains": "No",
+    "bed_made": "Yes",
+    "bathroom_clean": "Not visible"
+  },
+  "violations": [],
+  "score": 10,
+  "confidence": "high"
+}</pre></td>
+        </tr>
+        <tr>
+          <td>2026-12-10T18:27:12</td>
+          <td>GigaChat-2-Max</td>
+          <td style="color:#2ecc71;font-weight:bold">success</td>
+          <td>802 мс</td>
+          <td>38</td>
+          <td><pre class="box">[{'role': 'system', 'content': 'Ты — СТРОГИЙ инспектор качества уборки в гостинице.\n\nКРИТИЧНО ВАЖНО: Сначала опиши, что ты ВИДИШЬ на фото (цвета, предметы, пол, кровать). \nЕсли ты не можешь описать визуальные детали (например, пишешь общие фразы), значит изображение не дошло до тебя. \nВ этом слу</pre></td>
+          <td><pre class="box">{"checklist": {}, "violations": ["IMAGE_NOT_RECEIVED"], "score": 0, "confidence": "low", "reasoning": "Image not received"}</pre></td>
+        </tr>
+        <tr>
+          <td>2026-12-10T18:27:10</td>
+          <td>GigaChat-2-Max</td>
+          <td style="color:#2ecc71;font-weight:bold">success</td>
+          <td>1737 мс</td>
+          <td>70</td>
+          <td><pre class="box">[{'role': 'system', 'content': 'Ты — СТРОГИЙ инспектор качества уборки в гостинице.\nПроверь фото по чек-листу:\n1. Есть ли мусор на полу? (Yes/No/Not visible)\n2. Есть ли пятна на полу? (Yes/No/Not visible)\n3. Заправлена ли кровать? (Yes/No/Not visible)\n4. Чиста ли сантехника? (Yes/No/Not visible</pre></td>
+          <td><pre class="box">{
+  "checklist": {
+    "trash": "No",
+    "stains": "Not visible",
+    "bed_made": "Yes",
+    "bathroom_clean": "Not applicable"
+  },
+  "violations": [],
+  "score": 10,
+  "confidence": "high"
+}</pre></td>
+        </tr>
+        <tr>
+          <td>2026-12-10T18:21:20</td>
+          <td>GigaChat-2-Max</td>
+          <td style="color:#2ecc71;font-weight:bold">success</td>
+          <td>1018 мс</td>
+          <td>38</td>
+          <td><pre class="box">[{'role': 'system', 'content': 'Ты — СТРОГИЙ инспектор качества уборки в гостинице.\n\nКРИТИЧНО ВАЖНО: Сначала опиши, что ты ВИДИШЬ на фото (цвета, предметы, пол, кровать). \nЕсли ты не можешь описать визуальные детали (например, пишешь общие фразы), значит изображение не дошло до тебя. \nВ этом слу</pre></td>
+          <td><pre class="box">{"checklist": {}, "violations": ["IMAGE_NOT_RECEIVED"], "score": 0, "confidence": "low", "reasoning": "Image not received"}</pre></td>
+        </tr>
+        <tr>
+          <td>2026-12-10T18:21:17</td>
+          <td>GigaChat-2-Max</td>
+          <td style="color:#2ecc71;font-weight:bold">success</td>
+          <td>3051 мс</td>
+          <td>69</td>
+          <td><pre class="box">[{'role': 'system', 'content': 'Ты — СТРОГИЙ инспектор качества уборки в гостинице.\nПроверь фото по чек-листу:\n1. Есть ли мусор на полу? (Yes/No/Not visible)\n2. Есть ли пятна на полу? (Yes/No/Not visible)\n3. Заправлена ли кровать? (Yes/No/Not visible)\n4. Чиста ли сантехника? (Yes/No/Not visible</pre></td>
+          <td><pre class="box">{
+  "checklist": {
+    "trash": "No",
+    "stains": "No",
+    "bed_made": "Yes",
+    "bathroom_clean": "Not visible"
+  },
+  "violations": [],
+  "score": 10,
+  "confidence": "high"
+}</pre></td>
+        </tr>
         <tr>
           <td>2026-11-27T02:18:44</td>
           <td>GigaChat-2-Max</td>
