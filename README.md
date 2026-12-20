@@ -84,7 +84,7 @@ docker compose -f docker-compose.dev.yml up --build
   `docs/quality/assets/quality_gates_run.json`, результаты —
   `tests/evals/results/baseline_report.json`, `tests/results/`,
   `tests/security/results/attack_report_v2_release.json`.
-- **Ветка сдачи:** `Quality55555` (указывает на `7cd06ed`, совпадает с `main` после merge PR #17).
+- **Ветка сдачи:** `Quality55555` (указывает на `0aa66ff`, совпадает с `main` после merge PR #17 и docs-only PR #19); новая PR-ветка — `Quality5555555555` (от `0aa66ff`).
 - **Quality gates в CI:** `.github/workflows/quality-gates.yml` (5 job'ов:
   `fast-checks`, `full-evals`, `critical-tests`, `security-replay`,
   `quality-verdict`). Workflow запускается на `pull_request`/`push` в `main`,

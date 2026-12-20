@@ -16,7 +16,7 @@
 ещё один зелёный прогон на финальном PR-коммите `053e210` — run
 [`50639152183`](https://github.com/vstu-sii/uborochka-xd8j/actions/runs/50639152183);
 доказательство — `docs/quality/assets/quality_gates_run.json`  
-**Ветка:** `Quality55555` (и `main`) на коммите `7cd06ed`; PR #17 (`Quality5 → main`) смержен 20.12.2026 17:52:47 МСК  
+**Ветка:** `main` и `Quality55555` на коммите `0aa66ff` (docs-only PR #19); релизный merge PR #17 — `7cd06ed` (тег `v1.0.1`); PR-ветка `Quality5555555555` — от `0aa66ff`  
 **Состояние:** на момент локального прогона `HEAD` указывал точно на `v1.0.0`; после него добавлены сохранённые артефакты результатов, отчётность, материалы для демо и merge `origin/main` (`8610d2c`, файлы скелета репозитория из `main`). Код и тесты Лабы 5 не менялись.
 
 ---
@@ -44,6 +44,16 @@
 `Quality Gates` run [`50640079554`](https://github.com/vstu-sii/uborochka-xd8j/actions/runs/50640079554),
 `Evals CI` run [`50640079548`](https://github.com/vstu-sii/uborochka-xd8j/actions/runs/50640079548),
 `CI` run [`50640079557`](https://github.com/vstu-sii/uborochka-xd8j/actions/runs/50640079557) — все `success`.
+
+После docs-only PR #19 (merge-коммит `0aa66ffd7c172d304de5f520a242e08efee176a6`,
+зафиксированы доказательства прогона на теге и merge PR #17) в `main` и
+`Quality55555` зелёные push-прогоны: `Quality Gates` run
+[`50640649157`](https://github.com/vstu-sii/uborochka-xd8j/actions/runs/50640649157)
+(**5/5 job'ов success**), `Evals CI` run
+[`50640649199`](https://github.com/vstu-sii/uborochka-xd8j/actions/runs/50640649199),
+`CI` run
+[`50640649202`](https://github.com/vstu-sii/uborochka-xd8j/actions/runs/50640649202).
+Код и тесты не менялись — только документация.
 
 ### 1.1 Реальный прогон GitHub Actions на PR #17
 
