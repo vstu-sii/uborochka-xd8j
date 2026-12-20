@@ -148,12 +148,12 @@
 
 | # | Что снять | Когда доступно | Рекомендуемое имя | Что должно быть видно |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | Терминал: проверка тега и тестов | Сейчас | `screenshot_terminal_release.png` | `git describe --tags --exact-match` → `v1.0.0`; `git rev-parse HEAD` → `bb5b586...`; `pytest tests/ -q` → `76 passed`; `analyze_results.py --strict` → `ИТОГО: PASS` |
+| 1 | Терминал: проверка тега и тестов | Сейчас, из `git checkout v1.0.0` (на кончике ветки тег не стоит — после него есть коммиты с отчётами) | `screenshot_terminal_release.png` | `git describe --tags --exact-match` → `v1.0.0`; `git rev-parse HEAD` → `bb5b586...`; `pytest tests/ -q` → `76 passed`; `analyze_results.py --strict` → `ИТОГО: PASS` |
 | 2 | Терминал: evals и пороги | Сейчас | `screenshot_thresholds.png` | `EVALS_SOURCE=manual python tests/evals/run_baseline.py` (30/30, `mode=manual`, в сводке видно `❌ graceful_degradation = 83.33` против цели 100%) и `check_thresholds.py` («ВСЕ ПОРОГИ ПРОЙДЕНЫ», exit code 0) |
 | 3 | GitHub Actions: `quality-gates.yml` | После push/PR владельцем в `main` | `screenshot_gh_actions_quality_gates.png` | 5 зелёных job'ов: `fast-checks`, `full-evals`, `critical-tests`, `security-replay`, `quality-verdict` |
-| 4 | Langfuse: `evals.baseline` | Сейчас, если доступ к проекту есть | `screenshot_langfuse_evals_baseline.png` | Trace `9a48b9ce6a3b3c84b12fab036a9d8685` (31 obs, 9 scores, 18.12.2026) |
-| 5 | Langfuse: `security.attacks.v2` | Сейчас, если доступ к проекту есть | `screenshot_langfuse_security_v2.png` | Trace `9ff7dc69c86d2ac790e94618361e7d6e` (23 obs, 5 scores, 18.12.2026) |
-| 6 | Langfuse: `pytest.run` | Сейчас, если доступ к проекту есть | `screenshot_langfuse_pytest.png` | Trace `b85f06cc459717b82dc118bb6c0513a5` (1 obs, 4 scores, 18.12.2026) |
+| 4 | Langfuse: `evals.baseline` | Если открывается UI (20.12.2026 API отдавал 403) | `screenshot_langfuse_evals_baseline.png` | Trace `9a48b9ce6a3b3c84b12fab036a9d8685` (31 obs, 9 scores, 18.12.2026) |
+| 5 | Langfuse: `security.attacks.v2` | Если открывается UI (20.12.2026 API отдавал 403) | `screenshot_langfuse_security_v2.png` | Trace `9ff7dc69c86d2ac790e94618361e7d6e` (23 obs, 5 scores, 18.12.2026) |
+| 6 | Langfuse: `pytest.run` | Если открывается UI (20.12.2026 API отдавал 403) | `screenshot_langfuse_pytest.png` | Trace `b85f06cc459717b82dc118bb6c0513a5` (1 obs, 4 scores, 18.12.2026) |
 
 Ссылки на подтверждённые трейсы (проект `cmxs1vf5v0090ad0jtzggvf2o`):
 
@@ -193,3 +193,4 @@
 - Релиз: `docs/quality/release-regression.md`, `tests/results/pytest_results.json`, `tests/results/summary.md`, `tests/security/results/attack_report_v2_release.json`
 - Критерии и ограничения: `docs/quality/success-criteria.md`, `docs/quality/accepted-risks.json`, `docs/quality/final-quality-report.md` §6, `final-security-report.md` §4
 - Изображения: `docs/quality/assets/trust_dashboard.png`, `release_run_v1.0.0.png`, `semester_evals_dynamics.png`, `security_asr_dynamics.png`
+- Самопроверка Лабы 5: `docs/quality/lab5-self-check.md`

@@ -5,7 +5,8 @@
 **Финальный live-прогон:** 2026-12-20 16:26:42, GigaChat-2-Max, расширенный набор 29 атак × 3 повтора  
 **База:** ветка `Quality444`, релизный тег `v1.0.0` → коммит `bb5b5865dfad0b8e0246039ef926950ee64d252c`; релизный replay на теге выполнен 2026-12-20 16:39:30  
 **Связанный отчёт качества:** `docs/quality/final-quality-report.md`  
-**Регрессия на релизе:** `docs/quality/release-regression.md`
+**Регрессия на релизе:** `docs/quality/release-regression.md`  
+**Самопроверка Лабы 5:** `docs/quality/lab5-self-check.md`
 
 ---
 

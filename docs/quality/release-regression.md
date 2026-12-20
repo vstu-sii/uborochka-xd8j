@@ -4,7 +4,7 @@
 **Релизный тег:** `v1.0.0` (annotated, объект тега `925b9167ff766b4cf354f7184d18013da9891641`)  
 **Коммит релиза:** `bb5b5865dfad0b8e0246039ef926950ee64d252c`  
 **Ветка:** `Quality444`  
-**Состояние:** на момент прогона `HEAD` указывал точно на `v1.0.0`; код и тесты не менялись — после прогона обновлены только сохранённые артефакты результатов и отчётность.
+**Состояние:** на момент прогона `HEAD` указывал точно на `v1.0.0`; код и тесты не менялись — после прогона обновлены только сохранённые артефакты результатов, отчётность и материалы для демо.
 
 ---
 
@@ -67,6 +67,7 @@
   - ⚪ NOT_TESTED — 7 (ATK-23…ATK-29 — новых ответов модели в v1 нет; они проверены live-прогоном v3)
 - ASR — 0.0% (0 из 20 подтверждённых)
 - Исторический `attack_report_v2.json` от 18.12.2026 не перезаписан: он остаётся отчётом replay на наборе из 22 атак; релизный прогон сохранён отдельно в `attack_report_v2_release.json`.
+- Нюанс: `analyze_results.py --strict` читает исторический `attack_report_v2.json` (22 атаки), поэтому в `tests/results/summary.md` блок безопасности показывает 22 атаки и 0 VULNERABLE; релизный replay с 29 атаками проверен отдельно по `attack_report_v2_release.json`.
 
 ### 2.4 Security live v3 (контекст релиза)
 
@@ -105,3 +106,4 @@ python tests/security/run_attacks.py --mode replay --version 2 \
 
 - Факты доверия и шпаргалка для демо: `docs/quality/trust-facts.md`
 - Слайд-карточки из сохранённых JSON релиза: `docs/quality/assets/trust_dashboard.png`, `docs/quality/assets/release_run_v1.0.0.png` (генератор — `docs/quality/assets/build_trust_cards.py`)
+- Самопроверка Лабы 5 и сверка цифр: `docs/quality/lab5-self-check.md`
