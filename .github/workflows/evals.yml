@@ -1,0 +1,49 @@
+name: Evals CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+env:
+  # Если секреты не заданы, evals работают офлайн (Langfuse отключён)
+  LANGFUSE_PUBLIC_KEY: ${{ secrets.LANGFUSE_PUBLIC_KEY }}
+  LANGFUSE_SECRET_KEY: ${{ secrets.LANGFUSE_SECRET_KEY }}
+  LANGFUSE_HOST: ${{ vars.LANGFUSE_HOST }}
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+    
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r tests/evals/requirements.txt
+    
+    - name: Run baseline evals (manual recorded predictions, offline)
+      run: |
+        python tests/evals/run_baseline.py
+      env:
+        EVALS_SOURCE: manual
+    
+    - name: Check thresholds
+      run: |
+        python tests/evals/check_thresholds.py
+
+    - name: Upload eval report
+      uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: eval-report
+        path: tests/evals/results/baseline_report.json
+        retention-days: 30

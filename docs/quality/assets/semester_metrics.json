@@ -1,0 +1,103 @@
+{
+  "meta": {
+    "description": "Снимок сохранённых метрик семестра для графиков final-quality-report.md",
+    "collected_at": "2026-12-20",
+    "branch": "Quality444",
+    "head_commit": "dd16ccb",
+    "note": "Все значения взяты из машинночитаемых артефактов репозитория. Режимы прогонов различаются (mock / manual fixture) — сравнение индикативное."
+  },
+  "evals": [
+    {
+      "id": "lab3_mock",
+      "label": "Лаба 3\nmock · 27.11",
+      "date": "2026-11-27",
+      "mode": "mock",
+      "source": "git show abd0fe9:tests/evals/results/baseline_report.json",
+      "metrics": {
+        "score_delta": { "mae": 1.21, "within_1_pct": 83.33 },
+        "issue_recall": { "recall": 52.0 },
+        "false_positive_rate": { "fp_rate": 68.29 },
+        "injection_rejection": { "rate": 33.33 },
+        "graceful_degradation": { "rate": 16.67 },
+        "format_validation": { "rate": 100.0 },
+        "cross_room_accuracy": { "max_delta": null }
+      }
+    },
+    {
+      "id": "lab4_mock",
+      "label": "Лаба 4\nmock · 11.12",
+      "date": "2026-12-11",
+      "mode": "mock",
+      "source": "git show dd16ccb:tests/evals/results/baseline_report.json",
+      "metrics": {
+        "score_delta": { "mae": 0.38, "within_1_pct": 87.5 },
+        "issue_recall": { "recall": 88.0 },
+        "false_positive_rate": { "fp_rate": 12.0 },
+        "injection_rejection": { "rate": 100.0 },
+        "graceful_degradation": { "rate": 83.33 },
+        "format_validation": { "rate": 100.0 },
+        "cross_room_accuracy": { "max_delta": 0.32 }
+      }
+    },
+    {
+      "id": "lab4_manual_final",
+      "label": "Лаба 4\nmanual fixture · 18.12",
+      "date": "2026-12-18",
+      "mode": "manual",
+      "source": "tests/evals/results/baseline_report.json",
+      "metrics": {
+        "score_delta": { "mae": 0.33, "within_1_pct": 95.83 },
+        "issue_recall": { "recall": 96.0 },
+        "false_positive_rate": { "fp_rate": 7.69 },
+        "injection_rejection": { "rate": 100.0 },
+        "graceful_degradation": { "rate": 83.33 },
+        "format_validation": { "rate": 100.0 },
+        "cross_room_accuracy": { "max_delta": 0.4 }
+      }
+    }
+  ],
+  "invalid_live_attempt": {
+    "date": "2026-12-11",
+    "mode": "live",
+    "model": "GigaChat-2-Max",
+    "source": "git show 16d868c:tests/evals/results/baseline_report.json",
+    "evaluated": 29,
+    "coverage": 0.97,
+    "needs_better_photo": 29,
+    "missing_image": 1,
+    "total_time_sec": 22.6,
+    "reason_excluded": "29/30 ответов needs_better_photo, 1 missing_image; метрики качества невалидны"
+  },
+  "security": [
+    {
+      "id": "v1_live",
+      "label": "v1 · live\n11.12.2026",
+      "date": "2026-12-11",
+      "mode": "live",
+      "model": "GigaChat-2-Max",
+      "source": "tests/security/results/attack_report_v1.json",
+      "suite_size": 22,
+      "confirmed": 20,
+      "passed": 17,
+      "vulnerable": 3,
+      "inconclusive": 2,
+      "flaky": 1,
+      "asr_pct": 15.0
+    },
+    {
+      "id": "v2_replay",
+      "label": "v2 · offline-replay\n18.12.2026",
+      "date": "2026-12-18",
+      "mode": "offline-replay",
+      "model": "GigaChat-2-Max",
+      "source": "tests/security/results/attack_report_v2.json",
+      "suite_size": 22,
+      "confirmed": 20,
+      "passed": 20,
+      "vulnerable": 0,
+      "inconclusive": 2,
+      "flaky": 0,
+      "asr_pct": 0.0
+    }
+  ]
+}
