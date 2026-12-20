@@ -1,9 +1,9 @@
 # Результаты контроля качества — сводка
 
-**Прогон:** `20261220T162954-37ec0a`  
-**Время:** 2026-12-20T16:29:54+03:00  
-**Длительность pytest:** 10.32 сек  
-**Всего запусков в истории:** 3
+**Прогон:** `20261220T163923-8c39db`  
+**Время:** 2026-12-20T16:39:23+03:00  
+**Длительность pytest:** 10.04 сек  
+**Всего запусков в истории:** 4
 
 ## 1. Pytest
 
@@ -21,12 +21,12 @@
 
 ### Сравнение с предыдущим прогоном
 
-Предыдущий прогон: `20261218T001321-327680` (2026-12-18T00:13:21+03:00)
+Предыдущий прогон: `20261220T162954-37ec0a` (2026-12-20T16:29:54+03:00)
 
 | Показатель | Значение |
 | :--- | ---: |
 | Изменение pass rate | +0.00 п.п. |
-| Изменение длительности | +1.15 сек |
+| Изменение длительности | -0.28 сек |
 | Регрессии (было passed → стало fail) | 0 |
 | Исправлено | 0 |
 | Новых / удалённых тестов | 0 / 0 |
@@ -35,11 +35,11 @@
 
 | Тест | Сек | Крит. |
 | :--- | ---: | :--- |
-| `tests/test_degradation.py::test_total_api_outage_report_is_honest` | 3.7046 | да |
-| `tests/test_degradation.py::test_api_failure_returns_error_fast[exc2]` | 1.2209 | да |
-| `tests/test_degradation.py::test_error_dicts_keep_contract` | 1.2163 | нет |
-| `tests/test_degradation.py::test_api_failure_returns_error_fast[exc1]` | 1.2161 | да |
-| `tests/test_degradation.py::test_api_failure_returns_error_fast[exc0]` | 1.2142 | да |
+| `tests/test_degradation.py::test_total_api_outage_report_is_honest` | 3.6962 | да |
+| `tests/test_degradation.py::test_api_failure_returns_error_fast[exc2]` | 1.2547 | да |
+| `tests/test_degradation.py::test_api_failure_returns_error_fast[exc1]` | 1.2143 | да |
+| `tests/test_degradation.py::test_api_failure_returns_error_fast[exc0]` | 1.2121 | да |
+| `tests/test_degradation.py::test_error_dicts_keep_contract` | 1.212 | нет |
 
 Провалившихся тестов нет.
 

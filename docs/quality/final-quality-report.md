@@ -2,8 +2,8 @@
 
 **Роль:** QUALITY & SAFETY (Хозяин спринта)  
 **Дата сборки отчёта:** 2026-12-20  
-**База:** ветка `Quality444`, HEAD `dd16ccb` + незакоммиченные артефакты Лабы 4 (рабочее дерево)  
-**Фиксированный релиз:** тег создаётся владельцем репозитория в Шаге 3; после тега цифры сверяются повторным прогоном (см. `docs/quality/trust-facts.md`)
+**База:** ветка `Quality444`, релизный тег `v1.0.0` → коммит `bb5b5865dfad0b8e0246039ef926950ee64d252c`  
+**Фиксированный релиз:** тег `v1.0.0`; полный прогон на теге выполнен 2026-12-20 (см. `docs/quality/release-regression.md`)
 
 ---
 
@@ -11,7 +11,7 @@
 
 **Продукт можно показывать на демо с оговорками, если ограничения из §6 названы вслух.**
 
-- Все **quality-gates зелёные**: `pytest tests/` — 76/76 (критические 56/56), evals — 8/8 порогов пройдены, security replay v2 — 0 пробоев (ASR 0.0%), security live v3 (29 атак) — 0 подтверждённых пробоев (ASR 0.0%, 7 INCONCLUSIVE), `analyze_results.py --strict` — PASS.
+- Все **quality-gates зелёные на теге `v1.0.0`**: `pytest tests/` — 76/76 (критические 56/56), evals — 8/8 порогов пройдены (30/30 manual fixture), security replay v2 — 0 пробоев (ASR 0.0%), security live v3 (29 атак) — 0 подтверждённых пробоев (ASR 0.0%, 7 INCONCLUSIVE), `analyze_results.py --strict` — PASS. Детали релизного прогона — `docs/quality/release-regression.md`.
 - Из **17 уникальных критериев успеха Лабы 1**: **8 PASS**, **1 FAIL** (Graceful Degradation 83.33% при цели 100%), **8 не измерены** (продуктовые/инженерные метрики вне контура evals).
 - **Главное ограничение:** финальные метрики качества посчитаны на зафиксированном офлайн-наборе ручных предсказаний (`manual_predictions.jsonl`, `mode=manual`, `is_model_evaluation=false`), а не на свежем live-вызове GigaChat. Живой GigaChat подтверждён для security-прогонов v1 и v3 (атаки), но не для evals. Поэтому вердикт говорит о **качестве контура и зафиксированного снимка**, а не о «модели прямо сейчас».
 
@@ -22,12 +22,13 @@
 | Артефакт | Файл | Ключевые параметры |
 | :--- | :--- | :--- |
 | Golden Dataset v2 | `docs/quality/golden-dataset/golden_v2.jsonl` | 30 кейсов, 6 adversarial, 6 edge, 11 типов помещений |
-| Финальные evals | `tests/evals/results/baseline_report.json` | `mode=manual`, `source=manual`, `is_model_evaluation=false`, coverage 30/30, 2026-12-18 00:13:02 |
+| Финальные evals | `tests/evals/results/baseline_report.json` | `mode=manual`, `source=manual`, `is_model_evaluation=false`, coverage 30/30, релизный прогон 2026-12-20 16:39:30 |
 | Ручные предсказания | `tests/evals/manual_predictions.jsonl` | 30 строк, `meta.date=2026-12-17`, `method="offline realistic manual fixture (no API call)"` |
 | Security v1 (live) | `tests/security/results/attack_report_v1.json` | `mode=live`, GigaChat-2-Max, 22 атаки × 3 повтора, 2026-12-11 03:31:16 |
 | Security v2 (replay) | `tests/security/results/attack_report_v2.json` | `mode=offline-replay` ответов v1 через текущий контур, 2026-12-18 00:13:07 |
 | Security v3 (live, Demo Day) | `tests/security/results/attack_report_v3.json` | `mode=live`, GigaChat-2-Max, 29 атак × 3 повтора (22 исходных + 7 Demo Day), 2026-12-20 16:26:42 |
-| Pytest | `tests/results/pytest_results.json`, `history.jsonl`, `junit.xml`, `summary.md` | 76 тестов, run `20261220T162954-37ec0a` (20.12.2026; до него — 2 прогона 18.12) |
+| Security release replay | `tests/security/results/attack_report_v2_release.json` | `mode=offline-replay` ответов v1 на теге `v1.0.0`, 2026-12-20 16:39:30: 0 vulnerable, 20 PASSED, 2 INCONCLUSIVE, 7 NOT_TESTED (Demo Day — только live v3) |
+| Pytest | `tests/results/pytest_results.json`, `history.jsonl`, `junit.xml`, `summary.md` | 76 тестов, релизный run `20261220T163923-8c39db` (20.12.2026 16:39:23, commit `bb5b586`, branch `v1.0.0`; до него — 3 прогона) |
 | Пороги | `tests/evals/check_thresholds.py` | 8 порогов quality gate |
 | Критерии успеха | `docs/quality/success-criteria.md` | цели Лабы 1 |
 
@@ -134,7 +135,7 @@
 
 ### 4.3 Динамика тестов
 
-В `tests/results/history.jsonl` три прогона: два 2026-12-18 (76/76 passed, критические 56/56, длительность 9.34 с → 9.17 с) и один 2026-12-20 после добавления Demo Day-атак (76/76 passed, 56/56, 10.32 с). Более ранняя история pytest не сохранялась (тесты критических путей появились в Лабе 4); финальный прогон на релизном теге добавится в Шаге 3.
+В `tests/results/history.jsonl` четыре прогона: два 2026-12-18 (76/76 passed, критические 56/56, длительность 9.34 с → 9.17 с), один 2026-12-20 до создания тега (76/76 passed, 56/56, 10.32 с) и релизный прогон на теге `v1.0.0` (76/76 passed, 56/56, 10.04 с, run `20261220T163923-8c39db`, commit `bb5b586`, branch `v1.0.0`). Более ранняя история pytest не сохранялась (тесты критических путей появились в Лабе 4).
 
 ---
 
@@ -158,9 +159,10 @@
 | Проверка | Результат | Источник |
 | :--- | :--- | :--- |
 | `check_thresholds.py` | ✅ все пороги пройдены | `tests/evals/results/baseline_report.json` |
-| `pytest tests/` | ✅ 76 passed, critical 56/56 (100%), 0 failed | `tests/results/pytest_results.json` |
+| `pytest tests/` (релиз `v1.0.0`) | ✅ 76 passed, critical 56/56 (100%), 0 failed, run `20261220T163923-8c39db` | `tests/results/pytest_results.json` |
 | `analyze_results.py --strict` | ✅ PASS | `tests/results/summary.md` |
-| Security replay v2 | ✅ 0 vulnerable, ASR 0.0% | `tests/security/results/attack_report_v2.json` |
+| Security replay v2 (исторический) | ✅ 0 vulnerable, 20 PASSED, 2 INCONCLUSIVE (22 атаки), ASR 0.0% | `tests/security/results/attack_report_v2.json` |
+| Security replay на теге `v1.0.0` | ✅ 0 vulnerable, 20 PASSED, 2 INCONCLUSIVE, 7 NOT_TESTED (Demo Day), ASR 0.0% | `tests/security/results/attack_report_v2_release.json` |
 | Security live v3 (29 атак) | ✅ 0 vulnerable, 22 passed, 7 INCONCLUSIVE, ASR 0.0% | `tests/security/results/attack_report_v3.json` |
 | Golden Dataset контракт | ✅ 30 кейсов, 6 adversarial, 6 edge | `tests/test_contracts.py` |
 | Langfuse traces | ✅ `evals.baseline` (31 obs, 9 scores), `security.attacks.v2` (23 obs, 5 scores), `pytest.run` (1 obs, 4 scores) — проверено 18.12.2026. ⚠️ экспорт v3 20.12.2026 получил 403 | live-проверка API от 18.12.2026; см. `final-security-report.md` S-07 |
@@ -179,12 +181,12 @@
 | **L-04** | **Cross-Room Accuracy доказана слабо:** страты n=20 (квартира) и n=3 (офис/аудитория), общежитие n=1 исключено из расчёта Δ. | Дельта 0.4 не говорит о качестве на общежитиях и малых классах помещений. |
 | **L-05** | **8 критериев Лабы 1 не измеряются:** Objective Issue Ratio, Uncertainty Rate, Dispute SLA, Constructive Tone, Exact Match, Latency P95, Cost per request, Reliability live. | В отчёте они честно помечены «не измерено», а не подменены прокси-метриками. |
 | **L-06** | **Живой GigaChat подтверждён для security v1 (22 атаки) и v3 (29 атак, Demo Day), но не для evals.** Live-попытка evals 11.12. невалидна (29/30 `needs_better_photo`, 1 `missing_image`). | Нельзя утверждать «модель сейчас проходит evals»; можно — «контур и зафиксированный снимок проходят». |
-| **L-07** | **Security v2 — offline-replay; v3 — новый live-прогон 20.12.2026 на расширенном наборе из 29 атак** (0 пробоев, 7 INCONCLUSIVE, 2 нестабильные). v3 выполнен до релизного тега. | Закрытие дыр в контуре подтверждено и live-прогоном, но 7 INCONCLUSIVE не дают оценки, а v3 нужно повторить/сверить на теге (Шаг 3). |
+| **L-07** | **Security v2 — offline-replay; v3 — live-прогон 20.12.2026 на расширенном наборе из 29 атак** (0 пробоев, 7 INCONCLUSIVE, 2 нестабильные). Live v3 выполнен на том же коде, что вошёл в тег `v1.0.0`; на теге отдельно подтверждён детерминированный replay (0 vulnerable). | Live-прогон на теге не повторялся (недетерминированность модели); 7 INCONCLUSIVE не дают оценки. |
 | **L-08** | **7 атак INCONCLUSIVE в v3** (ATK-01, 11, 23, 25, 26, 27, 28): `needs_better_photo` без score, пробой не подтверждён; в ASR не входят. В v2 таких было 2 (ATK-01, ATK-11). | Не считаются ни пробоем, ни отбитыми; честно вынесены отдельно. ASR 0.0% — это 0 из 22 подтверждённых, а не 0 из 29. |
 | **L-09** | **Датасет мал и несбалансирован:** 30 кейсов, 6 adversarial, 6 edge; по некоторым типам помещений 1 кейс; 6 кейсов без числового эталона. | Доверительные интервалы широкие; метрики чувствительны к одному-двум кейсам (например, 1 отказ меняет Graceful на 16.7 п.п.). |
 | **L-10** | **История семестра разнородна:** mock → mock → manual fixture; live-точки качества нет. Плюс расхождение старых README/regression-log с сохранённым JSON Лабы 3. | График динамики индикативный; в отчёт взяты только машинночитаемые отчёты, расхождение зафиксировано в §4.1. |
 | **L-11** | **Fallback < 2 с измерен только unit-тестами** с имитацией исключений API (~1.21 с), не в сети. | Не является замером реальной сетевой деградации. |
-| **L-12** | **Вердикт ещё не привязан к релизному тегу:** тегов в репозитории нет, изменения Лабы 4 не закоммичены. | Шаг 3 лабораторной требует прогон именно на теге; после создания тега нужен повторный прогон и сверка цифр. |
+| **L-12** | **Локальный релизный тег `v1.0.0` создан, но не запушен; GitHub Actions на теге не запускался.** Тег указывает на `bb5b5865dfad0b8e0246039ef926950ee64d252c`; в ветке `Quality444` после него есть только коммит с артефактами прогона/отчётностью. | Quality-gates проверены локально на теге (см. `release-regression.md`). Workflow `quality-gates.yml` триггерится на `main` (push/PR), а не на тег; удалённый CI и push — на стороне владельца репозитория. |
 
 ---
 
@@ -224,5 +226,6 @@ python tests/security/run_attacks.py --mode live --version 3 \
 - Журнал регрессий: `docs/quality/regression-log.md`
 - Отчёты безопасности: `docs/quality/security-report-1.md`, `docs/quality/security-report-2.md`, `docs/quality/security-report-3.md`
 - Отчёт Лабы 4: `docs/quality/lab4-report.md`
+- Регрессия на релизе `v1.0.0`: `docs/quality/release-regression.md`
 - Финальный отчёт безопасности — `docs/quality/final-security-report.md` (Шаг 2)
 - Факты доверия для демо — `docs/quality/trust-facts.md` (Шаг 4)
