@@ -1,23 +1,51 @@
 # Регрессия на релизе — Шаг 3
 
 **Дата локального прогона:** 2026-12-20 16:39:23–16:39:30 (локально)  
-**Релизный тег:** `v1.0.0` (annotated, объект тега `925b9167ff766b4cf354f7184d18013da9891641`)  
-**Коммит релиза:** `bb5b5865dfad0b8e0246039ef926950ee64d252c`  
-**Реальный CI-прогон:** GitHub Actions, workflow `Quality Gates`, run
+**Исходный релизный тег:** `v1.0.0` (annotated, объект тега `925b9167ff766b4cf354f7184d18013da9891641`)  
+**Коммит исходного релиза:** `bb5b5865dfad0b8e0246039ef926950ee64d252c`  
+**Финальный релизный тег:** `v1.0.1` (annotated, объект тега `1177bc72e5af649ee4a188d4c10098843bf16a32`) → merge-коммит `7cd06ed288cbc19b82ddfe0dde5b90661468bc54` (PR #17 влит в `main`)  
+**Реальный CI-прогон на теге `v1.0.1`:** GitHub Actions, workflow `Quality Gates`, run
+[`50640112285`](https://github.com/vstu-sii/uborochka-xd8j/actions/runs/50640112285)
+(`push`, ветка `v1.0.1`, `head_sha=7cd06ed288cbc19b82ddfe0dde5b90661468bc54`),
+**completed / success — 5/5 job'ов**, 2026-12-20 17:53:09–17:54:12 МСК;
+доказательство — `docs/quality/assets/release_v1.0.1_run.json`  
+**Реальный CI-прогон на PR #17:** workflow `Quality Gates`, run
 [`50638754681`](https://github.com/vstu-sii/uborochka-xd8j/actions/runs/50638754681)
-(`pull_request`, PR #17, `head_sha=8610d2cd69334bcbe3b40440dc45cf67cd273d10`),
+(`pull_request`, `head_sha=8610d2cd69334bcbe3b40440dc45cf67cd273d10`),
 **completed / success — 5/5 job'ов**, 2026-12-20 17:40:13–17:41:06 МСК;
-машинночитаемое доказательство — `docs/quality/assets/quality_gates_run.json`  
-**Ветка:** `Quality5` (PR #17 → `main`); локальный прогон на теге выполнялся в `Quality444`  
+ещё один зелёный прогон на финальном PR-коммите `053e210` — run
+[`50639152183`](https://github.com/vstu-sii/uborochka-xd8j/actions/runs/50639152183);
+доказательство — `docs/quality/assets/quality_gates_run.json`  
+**Ветка:** `Quality55555` (и `main`) на коммите `7cd06ed`; PR #17 (`Quality5 → main`) смержен 20.12.2026 17:52:47 МСК  
 **Состояние:** на момент локального прогона `HEAD` указывал точно на `v1.0.0`; после него добавлены сохранённые артефакты результатов, отчётность, материалы для демо и merge `origin/main` (`8610d2c`, файлы скелета репозитория из `main`). Код и тесты Лабы 5 не менялись.
 
 ---
 
 ## 1. Вердикт
 
-**Quality-gates зелёные: локально на теге `v1.0.0` и реально в GitHub Actions на PR-коммите `8610d2c`.**
+**Quality-gates зелёные: локально на теге `v1.0.0`, реально в GitHub Actions на PR #17 (`8610d2c`, `053e210`) и на финальном релизном теге `v1.0.1` (`7cd06ed`).**
 
-### 1.1 Реальный прогон GitHub Actions
+### 1.0 Финальный прогон на теге `v1.0.1`
+
+| Параметр | Значение |
+| :--- | :--- |
+| Workflow | `Quality Gates` (`.github/workflows/quality-gates.yml`) |
+| Run ID | `50640112285` (run number 4) |
+| URL | https://github.com/vstu-sii/uborochka-xd8j/actions/runs/50640112285 |
+| Событие | `push` по тегу `v1.0.1` |
+| Коммит | `7cd06ed288cbc19b82ddfe0dde5b90661468bc54` (`Merge pull request #17 from vstu-sii/Quality5`) |
+| Время (МСК) | 2026-12-20 17:53:09 – 17:54:12 |
+| Итог | ✅ `completed` / `success` |
+| Job'ы | `Fast Checks`, `Full Evals (30 cases)`, `Critical Path Tests`, `Security Replay (offline)`, `Quality Verdict` — все `success` |
+| Артефакты | `test-results`, `security-reports`, `eval-report` |
+| Доказательство | `docs/quality/assets/release_v1.0.1_run.json` |
+
+На том же коммите `7cd06ed` зелёные также push-прогоны в `main`:
+`Quality Gates` run [`50640079554`](https://github.com/vstu-sii/uborochka-xd8j/actions/runs/50640079554),
+`Evals CI` run [`50640079548`](https://github.com/vstu-sii/uborochka-xd8j/actions/runs/50640079548),
+`CI` run [`50640079557`](https://github.com/vstu-sii/uborochka-xd8j/actions/runs/50640079557) — все `success`.
+
+### 1.1 Реальный прогон GitHub Actions на PR #17
 
 | Параметр | Значение |
 | :--- | :--- |
@@ -44,11 +72,12 @@ success) и `CI` (run
 [`50638754622`](https://github.com/vstu-sii/uborochka-xd8j/actions/runs/50638754622),
 success).
 
-> **Нюанс:** сам тег `v1.0.0` указывает на `bb5b586` и был запушен до добавления
-> триггера на теги; реальный прогон `Quality Gates` выполнен на PR-коммите
-> `8610d2c`, который содержит все артефакты и код Лабы 5 и устраняет конфликт с
-> `main`. Workflow теперь запускается и на тегах `v*` (`push.tags`), поэтому
-> финальный тег на смерженном коммите получит собственный прогон `Quality Gates`.
+> **Нюанс:** исходный тег `v1.0.0` указывает на `bb5b586` и был запушен до
+> добавления триггера на теги, поэтому на нём выполнялся только локальный
+> эквивалент. Реальный `Quality Gates` прошёл на PR-коммите `8610d2c`, затем на
+> финальном PR-коммите `053e210` (run `50639152183`) и — после merge PR #17 — на
+> коммите `7cd06ed` в `main` (run `50640079554`) и на теге `v1.0.1` (run
+> `50640112285`). Все прогоны — `success`, 5/5 job'ов.
 
 ### 1.2 Локальный прогон на теге `v1.0.0`
 
