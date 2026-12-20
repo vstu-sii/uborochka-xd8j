@@ -98,3 +98,10 @@ python tests/security/run_attacks.py --mode replay --version 2 \
 ```
 
 После прогона на теге рабочее дерево содержит обновлённые сохранённые результаты (`baseline_report.json`, `tests/results/*`) и отчётные файлы; сам тег остаётся на коммите `bb5b586`.
+
+---
+
+## 4. Материалы для Demo Day
+
+- Факты доверия и шпаргалка для демо: `docs/quality/trust-facts.md`
+- Слайд-карточки из сохранённых JSON релиза: `docs/quality/assets/trust_dashboard.png`, `docs/quality/assets/release_run_v1.0.0.png` (генератор — `docs/quality/assets/build_trust_cards.py`)

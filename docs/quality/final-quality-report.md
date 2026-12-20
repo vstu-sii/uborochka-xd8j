@@ -229,3 +229,4 @@ python tests/security/run_attacks.py --mode live --version 3 \
 - Регрессия на релизе `v1.0.0`: `docs/quality/release-regression.md`
 - Финальный отчёт безопасности — `docs/quality/final-security-report.md` (Шаг 2)
 - Факты доверия для демо — `docs/quality/trust-facts.md` (Шаг 4)
+- Материалы для слайдов — `docs/quality/assets/trust_dashboard.png`, `release_run_v1.0.0.png`
