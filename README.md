@@ -74,10 +74,17 @@ docker compose -f docker-compose.dev.yml up --build
 
 - **Финальный вердикт:** `docs/quality/final-quality-report.md` (качество) и
   `docs/quality/final-security-report.md` (безопасность).
-- **Релиз:** тег `v1.0.0` → коммит `bb5b5865dfad0b8e0246039ef926950ee64d252c`;
-  регрессия на теге — `docs/quality/release-regression.md`, результаты —
+- **Релиз:** финальный тег `v1.0.1` (annotated, объект `1177bc72e5af649ee4a188d4c10098843bf16a32`)
+  → merge-коммит `7cd06ed288cbc19b82ddfe0dde5b90661468bc54` (PR #17 влит в `main`);
+  `Quality Gates` на теге — run
+  [`50640112285`](https://github.com/vstu-sii/uborochka-xd8j/actions/runs/50640112285),
+  **5/5 job'ов success**. Исходный тег `v1.0.0` → `bb5b5865…` (локальный прогон на теге).
+  Регрессия — `docs/quality/release-regression.md`, доказательства —
+  `docs/quality/assets/release_v1.0.1_run.json`,
+  `docs/quality/assets/quality_gates_run.json`, результаты —
   `tests/evals/results/baseline_report.json`, `tests/results/`,
   `tests/security/results/attack_report_v2_release.json`.
+- **Ветка сдачи:** `Quality55555` (указывает на `7cd06ed`, совпадает с `main` после merge PR #17).
 - **Quality gates в CI:** `.github/workflows/quality-gates.yml` (5 job'ов:
   `fast-checks`, `full-evals`, `critical-tests`, `security-replay`,
   `quality-verdict`). Workflow запускается на `pull_request`/`push` в `main`,

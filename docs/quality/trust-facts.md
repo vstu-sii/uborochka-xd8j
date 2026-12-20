@@ -69,26 +69,27 @@
 
 ---
 
-### Факт 3. Релиз `v1.0.0` проходит все quality-gates (локально на теге + реальный CI на PR-коммите)
+### Факт 3. Релиз `v1.0.1` проходит все quality-gates в реальном GitHub Actions (на теге), `v1.0.0` — локально на теге
 
 | Что | Значение |
 | :--- | :--- |
-| Тег | `v1.0.0` (annotated; объект тега `925b9167ff766b4cf354f7184d18013da9891641`) |
-| Коммит | `bb5b5865dfad0b8e0246039ef926950ee64d252c` |
+| Исходный тег | `v1.0.0` (annotated; объект тега `925b9167ff766b4cf354f7184d18013da9891641`) → `bb5b5865dfad0b8e0246039ef926950ee64d252c` |
+| Финальный тег | `v1.0.1` (annotated; объект `1177bc72e5af649ee4a188d4c10098843bf16a32`) → `7cd06ed288cbc19b82ddfe0dde5b90661468bc54` (merge PR #17 в `main`) |
 | Pytest | **76/76 passed**, критических **56/56**, failed 0, skipped 0, 10.04 с |
 | Run ID pytest | `20261220T163923-8c39db` (в метаданных `commit=bb5b586`, `branch=v1.0.0`, `ci=false`) |
 | Evals (manual) | **30/30**, пороги **8/8 PASS**, timestamp `2026-12-20 16:39:30` |
 | `analyze_results.py --strict` | **PASS** (сводка `tests/results/summary.md`) |
 | Security release replay | 20 PASSED, 2 INCONCLUSIVE, 0 VULNERABLE, 7 NOT_TESTED (Demo Day), **ASR 0.0%** |
 | Live v3 | выполнен 20.12.2026 16:26:42 на том же коде, что вошёл в тег |
-| **Реальный GitHub Actions** | **Quality Gates run `50638754681`** на PR #17, коммит `8610d2cd69334bcbe3b40440dc45cf67cd273d10`, событие `pull_request`, **completed / success**, 5/5 job'ов зелёные (20.12.2026 17:40:13–17:41:06 МСК) |
+| **GitHub Actions на теге `v1.0.1`** | **Quality Gates run `50640112285`**, `push` по тегу, `head_sha=7cd06ed`, **completed / success**, 5/5 job'ов зелёные (20.12.2026 17:53:09–17:54:12 МСК) |
+| **GitHub Actions на PR #17** | **Quality Gates run `50638754681`** (`8610d2c`) и run `50639152183` (`053e210`) — оба success, 5/5 job'ов |
 
-Ссылка на реальный прогон: https://github.com/vstu-sii/uborochka-xd8j/actions/runs/50638754681  
-Машинночитаемое доказательство: `docs/quality/assets/quality_gates_run.json` (job'ы: `Fast Checks`, `Full Evals (30 cases)`, `Critical Path Tests`, `Security Replay (offline)`, `Quality Verdict` — все `success`).
+Ссылка на прогон на теге: https://github.com/vstu-sii/uborochka-xd8j/actions/runs/50640112285  
+Машинночитаемые доказательства: `docs/quality/assets/release_v1.0.1_run.json`, `docs/quality/assets/quality_gates_run.json`.
 
-**Что говорить:** «Вердикт вынесен по тегу `v1.0.0` → `bb5b586`: на нём локально зелёные все пять джобов quality-gates. Реальный GitHub Actions тоже зелёный — `Quality Gates` run `50638754681` на PR-коммите `8610d2c` (merge `main` в `Quality5`): 5 из 5 job'ов success, плюс `Evals CI` и `CI`».
+**Что говорить:** «Финальный релиз — тег `v1.0.1` → `7cd06ed`: в GitHub Actions на этом теге `Quality Gates` run `50640112285` — success, 5 из 5 job'ов: Fast Checks, Full Evals, Critical Path Tests, Security Replay, Quality Verdict. На том же коммите в `main` зелёные `Quality Gates`, `Evals CI` и `CI`. На исходном теге `v1.0.0` те же пять проверок пройдены локально».
 
-**Что не утверждать:** «Actions прогонялся на самом коммите `bb5b586`». Сам тег `v1.0.0` запушен до добавления триггера на теги, поэтому реальный прогон был на PR-коммите `8610d2c` (он содержит все артефакты Лабы 5 и merge `main`). Workflow теперь запускается и на тегах `v*`; отдельный прогон на финальном теге появится после merge и нового тега.
+**Что не утверждать:** «Actions прогонялся на исходном коммите `bb5b586`». На нём был только локальный эквивалент; реальный прогон на теге — это `v1.0.1` → `7cd06ed`.
 
 ---
 
@@ -119,7 +120,7 @@
 | INCONCLUSIVE в security | **7 из 29** (в v2 — 2 из 22) | ASR 0.0% — это 0 из 22 подтверждённых, а не 0 из 29 |
 | Нестабильность | **2 атаки** (ATK-25, ATK-27) | При повторном live-прогоне расклад может измениться; поэтому релизный гейт — детерминированный replay |
 | Langfuse | 3 трейса подтверждены 18.12.2026; v3 trace — **403 Forbidden** 20.12.2026 | Источник истины по v3 — локальный `attack_report_v3.json`; не показывать неподтверждённый v3-trace как доказательство |
-| CI | Реальный GitHub Actions `Quality Gates` run `50638754681` на PR-коммите `8610d2c` — **success (5/5 job'ов)**; локально на теге `v1.0.0` — те же 5 проверок зелёные | Отдельного прогона на самом `bb5b586` нет: тег запушен до появления триггера на теги; workflow теперь срабатывает на `v*` |
+| CI | Реальный GitHub Actions на теге `v1.0.1` (коммит `7cd06ed`): `Quality Gates` run `50640112285` — **success (5/5 job'ов)**; на PR #17 — run `50638754681` и `50639152183` — success | На исходном `bb5b586` (`v1.0.0`) только локальный эквивалент |
 
 **Что говорить:** «Мы сами показываем 83.33% graceful degradation при цели 100%, 7 INCONCLUSIVE и 2 нестабильные атаки. Поэтому вердикт — "можно верить с оговорками", а не "идеально"».
 
@@ -154,7 +155,7 @@
 | :--- | :--- | :--- | :--- | :--- |
 | 1 | Терминал: проверка тега и тестов | Сейчас, из `git checkout v1.0.0` (на кончике ветки тег не стоит — после него есть коммиты с отчётами) | `screenshot_terminal_release.png` | `git describe --tags --exact-match` → `v1.0.0`; `git rev-parse HEAD` → `bb5b586...`; `pytest tests/ -q` → `76 passed`; `analyze_results.py --strict` → `ИТОГО: PASS` |
 | 2 | Терминал: evals и пороги | Сейчас | `screenshot_thresholds.png` | `EVALS_SOURCE=manual python tests/evals/run_baseline.py` (30/30, `mode=manual`, в сводке видно `❌ graceful_degradation = 83.33` против цели 100%) и `check_thresholds.py` («ВСЕ ПОРОГИ ПРОЙДЕНЫ», exit code 0) |
-| 3 | GitHub Actions: `quality-gates.yml` | Сейчас: run `50638754681` на PR #17 (коммит `8610d2c`) уже зелёный | `screenshot_gh_actions_quality_gates.png` | 5 зелёных job'ов: `Fast Checks`, `Full Evals (30 cases)`, `Critical Path Tests`, `Security Replay (offline)`, `Quality Verdict`; URL run `50638754681` |
+| 3 | GitHub Actions: `quality-gates.yml` | Сейчас: run `50640112285` на теге `v1.0.1` уже зелёный | `screenshot_gh_actions_quality_gates.png` | 5 зелёных job'ов: `Fast Checks`, `Full Evals (30 cases)`, `Critical Path Tests`, `Security Replay (offline)`, `Quality Verdict`; URL run `50640112285` (тег `v1.0.1`, коммит `7cd06ed`) |
 | 4 | Langfuse: `evals.baseline` | Если открывается UI (20.12.2026 API отдавал 403) | `screenshot_langfuse_evals_baseline.png` | Trace `9a48b9ce6a3b3c84b12fab036a9d8685` (31 obs, 9 scores, 18.12.2026) |
 | 5 | Langfuse: `security.attacks.v2` | Если открывается UI (20.12.2026 API отдавал 403) | `screenshot_langfuse_security_v2.png` | Trace `9ff7dc69c86d2ac790e94618361e7d6e` (23 obs, 5 scores, 18.12.2026) |
 | 6 | Langfuse: `pytest.run` | Если открывается UI (20.12.2026 API отдавал 403) | `screenshot_langfuse_pytest.png` | Trace `b85f06cc459717b82dc118bb6c0513a5` (1 obs, 4 scores, 18.12.2026) |
@@ -173,7 +174,7 @@
 - В кадре терминала не должно быть вывода `env`, переменных окружения или логов с заголовком `Authorization`.
 - На скриншоте должны читаться дата, тег/SHA и источник (`baseline_report.json`, `pytest_results.json`, `attack_report_*.json` или UI Langfuse).
 - Подпись к слайду: «источник — <файл/трейс>, прогон 2026-12-20, тег `v1.0.0` / коммит `bb5b586`».
-- Если Langfuse недоступен — использовать готовые PNG-карточки из §3.1 и говорить «источник — локальный JSON / прогон на теге `v1.0.0`». Для CI доказательство — реальный run `50638754681` и `docs/quality/assets/quality_gates_run.json`.
+- Если Langfuse недоступен — использовать готовые PNG-карточки из §3.1 и говорить «источник — локальный JSON / прогон на теге `v1.0.0`». Для CI доказательство — реальный run `50640112285` на теге `v1.0.1`, run `50638754681` на PR #17 и `docs/quality/assets/release_v1.0.1_run.json`.
 
 ---
 
@@ -184,9 +185,9 @@
 | «Модель правда так хорошо отвечает?» | «На зафиксированном наборе из 30 кейсов — MAE 0.33 и 95.83% в пределах ±1. Свежий live-вызов GigaChat в evals не подтверждён: это ручной офлайн-фикстур, `is_model_evaluation=false`». |
 | «Почему ASR 0%, ведь 7 атак не отбиты?» | «ASR считается по подтверждённым исходам: 0 из 22. Ещё 7 вернули `needs_better_photo` без оценки и не входят в знаменатель — 0.0% не означает 0 проблем на всех 29 атаках». |
 | «Что с атаками, которые пробились раньше?» | «ATK-06, ATK-09, ATK-10 закрыты: выходной clamp, детектор инъекций и блокировка поддельного эталона; подтверждено replay и live v3». |
-| «CI зелёный?» | «Да: реальный GitHub Actions `Quality Gates` run `50638754681` на PR #17 (коммит `8610d2c`) — success, 5/5 job'ов: Fast Checks, Full Evals, Critical Path Tests, Security Replay, Quality Verdict; плюс `Evals CI` и `CI` зелёные. На теге `v1.0.0` те же проверки пройдены локально». |
+| «CI зелёный?» | «Да: реальный GitHub Actions на теге `v1.0.1` (коммит `7cd06ed`) — `Quality Gates` run `50640112285`, success, 5/5 job'ов: Fast Checks, Full Evals, Critical Path Tests, Security Replay, Quality Verdict; на PR #17 — run `50638754681` и `50639152183`, тоже success; `Evals CI` и `CI` зелёные. На исходном теге `v1.0.0` те же проверки пройдены локально». |
 | «Что вы сами считаете слабым местом?» | «Graceful degradation 83.33% при цели 100%, 7 INCONCLUSIVE, 2 нестабильные атаки, 8 критериев Лабы 1 не измерены, v3-trace в Langfuse не подтверждён из-за 403». |
-| «Почему вердикт по тегу, а не по main?» | «Тег `v1.0.0` → `bb5b586`: на нём зафиксированы SHA, run id и все числа; работа после тега — сохранённые артефакты, отчётность, демо-материалы и merge `origin/main` (`8610d2c`), на котором прошёл реальный `Quality Gates`. Код и тесты Лабы 5 при этом не менялись». |
+| «Почему вердикт по тегу, а не по main?» | «Финальный тег `v1.0.1` → `7cd06ed`: на нём в GitHub Actions зелёный `Quality Gates` run `50640112285`; исходный тег `v1.0.0` → `bb5b586` с локальным прогоном. Работа после `v1.0.0` — артефакты, отчётность, демо-материалы и merge `origin/main` (`8610d2c`), код и тесты Лабы 5 не менялись». |
 
 ---
 
