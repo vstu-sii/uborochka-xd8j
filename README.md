@@ -81,7 +81,11 @@ docker compose -f docker-compose.dev.yml up --build
 - **Quality gates в CI:** `.github/workflows/quality-gates.yml` (5 job'ов:
   `fast-checks`, `full-evals`, `critical-tests`, `security-replay`,
   `quality-verdict`). Workflow запускается на `pull_request`/`push` в `main`,
-  на теги `v*` и вручную (`workflow_dispatch`). Дополнительно —
+  на теги `v*` и вручную (`workflow_dispatch`). Реальный прогон на PR #17
+  (коммит `8610d2c`): run
+  [`50638754681`](https://github.com/vstu-sii/uborochka-xd8j/actions/runs/50638754681)
+  — **5/5 job'ов success**; доказательство —
+  `docs/quality/assets/quality_gates_run.json`. Дополнительно —
   `.github/workflows/evals.yml`.
 - **Безопасность:** `docs/quality/security-report-1.md` (v1 live, ASR 15.0%),
   `docs/quality/security-report-2.md` (v2 replay, ASR 0.0%),

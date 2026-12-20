@@ -3,8 +3,8 @@
 **Роль:** QUALITY & SAFETY (Хозяин спринта)  
 **Дата проверки:** 2026-12-20  
 **Проверяемая версия:** релизный тег `v1.0.0` → `bb5b5865dfad0b8e0246039ef926950ee64d252c`  
-**HEAD ветки `Quality444`:** коммиты после тега — только артефакты прогона, отчётность и материалы для демо; код и тесты не менялись  
-**Статус:** самопроверка пройдена, расхождений в цифрах не найдено
+**HEAD ветки `Quality5`:** `8610d2c` (merge `origin/main` в `Quality5`); после тега — артефакты прогона, отчётность, материалы для демо и файлы скелета из `main`; код и тесты Лабы 5 не менялись  
+**Статус:** самопроверка пройдена, расхождений в цифрах не найдено; реальный CI `Quality Gates` на PR-коммите `8610d2c` — success (5/5 job'ов)
 
 ---
 
@@ -13,9 +13,10 @@
 - Все обязательные артефакты Лабы 5 на месте и согласованы между собой.
 - Ключевые цифры в четырёх итоговых документах совпадают с машинночитаемыми JSON-отчётами.
 - Ссылки на файлы и изображения внутри документов валидны; секретов в отслеживаемых файлах нет; `.env` и `lf.env` игнорируются Git.
-- Тег `v1.0.0` указывает на релизный коммит `bb5b586`; после тега изменялись только `docs/**` и сохранённые результаты в `tests/**/results/**`.
+- Тег `v1.0.0` указывает на релизный коммит `bb5b586` и запушен; ветка `Quality5` запушена, PR #17 (`Quality5 → main`) открыт и mergeable. После тега менялись `docs/**`, сохранённые результаты в `tests/**/results/**` и добавлен merge `origin/main` (`8610d2c`) с файлами скелета; код и тесты Лабы 5 не менялись.
+- **Реальный GitHub Actions `Quality Gates` на PR-коммите `8610d2c` — success**: run `50638754681`, 5/5 job'ов зелёные (`Fast Checks`, `Full Evals (30 cases)`, `Critical Path Tests`, `Security Replay (offline)`, `Quality Verdict`); `Evals CI` и `CI` также success. Доказательство — `docs/quality/assets/quality_gates_run.json`.
 - Найденные при самопроверке мелкие неточности формулировок исправлены (см. §4).
-- Внешние действия остаются за владельцем: push ветки/тега, запуск GitHub Actions в `main`, ручные скриншоты.
+- Внешние действия остаются за владельцем: merge PR #17, финальный тег на смерженном коммите, ручные скриншоты.
 
 ---
 
@@ -25,7 +26,7 @@
 | :--- | :--- | :--- |
 | Шаг 1. Финальный отчёт качества | `docs/quality/final-quality-report.md` | ✅ есть: вердикт, критерии Лабы 1, динамика, ограничения L-01…L-12, воспроизведение |
 | Шаг 2. Финальный отчёт безопасности | `docs/quality/final-security-report.md` | ✅ есть: вердикт, v1→v2→v3, Demo Day, закрытые дыры, S-01…S-09, воспроизведение |
-| Шаг 3. Прогон на релизном теге | `docs/quality/release-regression.md` + результаты в `tests/evals/results/baseline_report.json`, `tests/results/`, `tests/security/results/attack_report_v2_release.json` | ✅ есть: тег `v1.0.0`, SHA `bb5b586`, все 5 гейтов зелёные локально |
+| Шаг 3. Прогон на релизном теге | `docs/quality/release-regression.md` + результаты в `tests/evals/results/baseline_report.json`, `tests/results/`, `tests/security/results/attack_report_v2_release.json`; реальный CI — `docs/quality/assets/quality_gates_run.json` | ✅ есть: тег `v1.0.0`, SHA `bb5b586`, локальные гейты зелёные; реальный GitHub Actions `Quality Gates` run `50638754681` на PR-коммите `8610d2c` — 5/5 job'ов success |
 | Шаг 4. Факты доверия для демо | `docs/quality/trust-facts.md` + `docs/quality/assets/trust_dashboard.png`, `release_run_v1.0.0.png` | ✅ есть: 5 фактов с цифрами, шпаргалка, чек-лист скриншотов |
 | Самопроверка (Шаг 5) | `docs/quality/lab5-self-check.md` | ✅ этот документ |
 
@@ -86,12 +87,15 @@
 
 | Проверка | Результат | Статус |
 | :--- | :--- | :--- |
+| Реальный GitHub Actions `Quality Gates` на PR-коммите `8610d2c`: 5/5 job'ов success (run `50638754681`) | `quality_gates_run.json`, GitHub API runs/jobs | `pull_request`, `head_sha=8610d2cd69334bcbe3b40440dc45cf67cd273d10`, conclusion `success`; job'ы `Fast Checks`, `Full Evals (30 cases)`, `Critical Path Tests`, `Security Replay (offline)`, `Quality Verdict` — все success | ✅ |
+| На том же коммите `Evals CI` (run `50638754674`) и `CI` (run `50638754622`) — success | GitHub API | оба `completed` / `success` | ✅ |
 | Тег `v1.0.0` — annotated, указывает на `bb5b5865dfad0b8e0246039ef926950ee64d252c` | объект тега `925b9167ff766b4cf354f7184d18013da9891641`; `git rev-list -n 1 v1.0.0` = `bb5b586…` | ✅ |
-| Код и тесты не менялись после тега | `git diff --name-only v1.0.0..HEAD` — только `docs/**`, `tests/results/**`, `tests/evals/results/**`, `tests/security/results/**` | ✅ |
+| Код и тесты Лабы 5 не менялись после тега | `git diff --name-only v1.0.0..HEAD` — `docs/**`, `tests/**/results/**` и файлы скелета из `origin/main` (merge `8610d2c`: `.github/`, `src/`, `frontend/`, `Dockerfile` и т.п.) | ✅ |
 | Рабочее дерево чистое до начала самопроверки | `git status --porcelain` пуст | ✅ |
 | Локальные ссылки и изображения в итоговых документах | битых ссылок нет; все упомянутые пути существуют | ✅ |
 | Секреты в отслеживаемых текстовых файлах | шаблоны ключей GigaChat/Langfuse/Authorization/Bearer — 0 совпадений | ✅ |
-| `.env` и `lf.env` игнорируются | `.gitignore:31` и `.gitignore:34`; файлы не в индексе | ✅ |
+| `.env` и `lf.env` игнорируются | `.gitignore:2` и `.gitignore:7`; файлы не в индексе | ✅ |
+| GitHub Actions `Quality Gates` запускается на PR/push `main`, тегах `v*` и `workflow_dispatch` | `.github/workflows/quality-gates.yml` | ✅ |
 | PNG-материалы для слайдов существуют | `trust_dashboard.png`, `release_run_v1.0.0.png`, `semester_evals_dynamics.png`, `security_asr_dynamics.png` | ✅ |
 
 ---
@@ -103,6 +107,8 @@
 3. **`trust-facts.md` §3.2, скриншоты Langfuse №4–6** — добавлено условие «если открывается UI (20.12.2026 API отдавал 403)», чтобы не обещать доступность API.
 4. **`final-quality-report.md`, ограничение L-12** — «только коммит» заменено на «только коммиты с артефактами прогона, отчётностью и материалами для демо» (после тега их несколько).
 5. **`release-regression.md`** — добавлен нюанс: `analyze_results.py` читает исторический `attack_report_v2.json` (22 атаки), а релизный replay на 29 атак проверяется по отдельному `attack_report_v2_release.json`; уточнено, что после прогона обновлялись также материалы для демо.
+6. **Конфликт с `main` и запуск CI на тегах** — `origin/main` влит в `Quality5` (merge `8610d2c`), конфликты `.gitignore` и `README.md` разрешены; в `quality-gates.yml` добавлены `push.tags: ['v*']` и `workflow_dispatch`. Реальный прогон `Quality Gates` run `50638754681` на коммите `8610d2c` — success (5/5 job'ов); добавлен `docs/quality/assets/quality_gates_run.json`.
+7. **Документы синхронизированы с реальным CI** — `release-regression.md` §1.1, `trust-facts.md` (факт 3, факт 5, скриншоты, шпаргалка), `final-quality-report.md` L-12, `final-security-report.md`, `README.md`. Убраны устаревшие утверждения «GitHub Actions не запускался / push не делался».
 
 ---
 
@@ -115,7 +121,7 @@
 | 7 INCONCLUSIVE и 2 flaky в v3; ASR 0.0% — это 0 из 22 подтверждённых, не 0 из 29 | названо |
 | Live v3 выполнен на том же коде до создания тега; на теге — детерминированный replay, не повторный live | названо (S-06) |
 | Langfuse: v3-trace `2d56eccd…` не подтверждён из-за `403 Forbidden` 20.12.2026 | названо (S-07); источник истины — локальный JSON |
-| GitHub Actions не запускался: push не делался, workflow триггерится на `main`, а не на тег | названо (L-12); проверен локальный эквивалент |
+| Реальный CI выполнен на PR-коммите `8610d2c`, а не на самом `bb5b586` (`v1.0.0` запушен до триггера на теги) | названо (L-12); workflow теперь запускается на тегах `v*`, нужно создать финальный тег после merge PR #17 |
 | Ручные скриншоты терминала/GitHub Actions/Langfuse ещё не сняты | есть чек-лист и готовые PNG-карточки из JSON |
 | Повторный `pytest` и `analyze_results.py --strict` в ходе самопроверки не запускались, чтобы не перезаписать зафиксированные артефакты релизного прогона | использованы сохранённые результаты прогона на теге; `check_thresholds.py` перепроверен (read-only, exit 0) |
 
@@ -123,9 +129,11 @@
 
 ## 6. Что осталось сделать владельцу до Demo Day
 
-- [ ] `git push origin Quality444` и `git push origin v1.0.0` (агент push не делает).
-- [ ] Открыть PR/влиться в `main`, чтобы GitHub Actions прогнал `quality-gates.yml` (5 job'ов).
-- [ ] Снять реальные скриншоты по чек-листу `trust-facts.md` §3.2 (терминал, пороги, по возможности Langfuse UI и CI).
+- [x] `git push origin Quality5` и `git push origin v1.0.0` — выполнено владельцем.
+- [x] Открыт PR #17 `Quality5 → main`; реальный `Quality Gates` run `50638754681` на `8610d2c` — 5/5 job'ов success.
+- [ ] Смержить PR #17 в `main` (после push коммита с этим обновлением документов).
+- [ ] Создать и запушить финальный annotated-тег (например, `v1.0.1`) на смерженном коммите — workflow `Quality Gates` запустится на теге.
+- [ ] Снять реальные скриншоты по чек-листу `trust-facts.md` §3.2 (терминал, пороги, CI, по возможности Langfuse UI).
 - [ ] При желании — повторить live v3 перед демо и/или переотправить v3-trace в Langfuse, когда доступ восстановится.
 
 ---

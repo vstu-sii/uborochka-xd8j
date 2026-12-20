@@ -1,16 +1,56 @@
 # Регрессия на релизе — Шаг 3
 
-**Дата прогона:** 2026-12-20 16:39:23–16:39:30 (локально)  
+**Дата локального прогона:** 2026-12-20 16:39:23–16:39:30 (локально)  
 **Релизный тег:** `v1.0.0` (annotated, объект тега `925b9167ff766b4cf354f7184d18013da9891641`)  
 **Коммит релиза:** `bb5b5865dfad0b8e0246039ef926950ee64d252c`  
-**Ветка:** `Quality444`  
-**Состояние:** на момент прогона `HEAD` указывал точно на `v1.0.0`; код и тесты не менялись — после прогона обновлены только сохранённые артефакты результатов, отчётность и материалы для демо.
+**Реальный CI-прогон:** GitHub Actions, workflow `Quality Gates`, run
+[`50638754681`](https://github.com/vstu-sii/uborochka-xd8j/actions/runs/50638754681)
+(`pull_request`, PR #17, `head_sha=8610d2cd69334bcbe3b40440dc45cf67cd273d10`),
+**completed / success — 5/5 job'ов**, 2026-12-20 17:40:13–17:41:06 МСК;
+машинночитаемое доказательство — `docs/quality/assets/quality_gates_run.json`  
+**Ветка:** `Quality5` (PR #17 → `main`); локальный прогон на теге выполнялся в `Quality444`  
+**Состояние:** на момент локального прогона `HEAD` указывал точно на `v1.0.0`; после него добавлены сохранённые артефакты результатов, отчётность, материалы для демо и merge `origin/main` (`8610d2c`, файлы скелета репозитория из `main`). Код и тесты Лабы 5 не менялись.
 
 ---
 
 ## 1. Вердикт
 
-**Quality-gates на теге `v1.0.0` зелёные.**
+**Quality-gates зелёные: локально на теге `v1.0.0` и реально в GitHub Actions на PR-коммите `8610d2c`.**
+
+### 1.1 Реальный прогон GitHub Actions
+
+| Параметр | Значение |
+| :--- | :--- |
+| Workflow | `Quality Gates` (`.github/workflows/quality-gates.yml`) |
+| Run ID | `50638754681` (run number 1) |
+| URL | https://github.com/vstu-sii/uborochka-xd8j/actions/runs/50638754681 |
+| Событие | `pull_request` (PR #17 `Quality5 → main`) |
+| Коммит | `8610d2cd69334bcbe3b40440dc45cf67cd273d10` (`Merge main into Quality5 and run Quality Gates on release tags`) |
+| Время (МСК) | 2026-12-20 17:40:13 – 17:41:06 |
+| Итог | ✅ `completed` / `success` |
+
+| Job | Результат | Время (UTC) | Job URL |
+| :--- | :--- | :--- | :--- |
+| `Fast Checks` | ✅ success | 14:40:19–14:40:30 | https://github.com/vstu-sii/uborochka-xd8j/actions/runs/50638754681/job/156253873570 |
+| `Full Evals (30 cases)` | ✅ success | 14:40:37–14:40:51 | https://github.com/vstu-sii/uborochka-xd8j/actions/runs/50638754681/job/156253972561 |
+| `Critical Path Tests` | ✅ success | 14:40:36–14:40:57 | https://github.com/vstu-sii/uborochka-xd8j/actions/runs/50638754681/job/156253972457 |
+| `Security Replay (offline)` | ✅ success | 14:40:36–14:40:47 | https://github.com/vstu-sii/uborochka-xd8j/actions/runs/50638754681/job/156253972452 |
+| `Quality Verdict` | ✅ success | 14:41:03–14:41:06 | https://github.com/vstu-sii/uborochka-xd8j/actions/runs/50638754681/job/156254125418 |
+
+Артефакты прогона: `test-results`, `security-reports`, `eval-report`.
+На том же коммите зелёные также `Evals CI` (run
+[`50638754674`](https://github.com/vstu-sii/uborochka-xd8j/actions/runs/50638754674),
+success) и `CI` (run
+[`50638754622`](https://github.com/vstu-sii/uborochka-xd8j/actions/runs/50638754622),
+success).
+
+> **Нюанс:** сам тег `v1.0.0` указывает на `bb5b586` и был запушен до добавления
+> триггера на теги; реальный прогон `Quality Gates` выполнен на PR-коммите
+> `8610d2c`, который содержит все артефакты и код Лабы 5 и устраняет конфликт с
+> `main`. Workflow теперь запускается и на тегах `v*` (`push.tags`), поэтому
+> финальный тег на смерженном коммите получит собственный прогон `Quality Gates`.
+
+### 1.2 Локальный прогон на теге `v1.0.0`
 
 | Gate (job из `quality-gates.yml`) | Результат на релизе | Источник |
 | :--- | :--- | :--- |
@@ -19,8 +59,6 @@
 | `critical-tests` | ✅ `pytest tests/` — 76 passed, критических 56/56, 0 failed | `tests/results/pytest_results.json` |
 | `critical-tests` (анализ) | ✅ `analyze_results.py --strict` — PASS | `tests/results/summary.md` |
 | `security-replay` | ✅ offline-replay v1 через текущий контур: 0 VULNERABLE, 20 PASSED, 2 INCONCLUSIVE, ASR 0.0% | `tests/security/results/attack_report_v2_release.json` |
-
-> **Важно:** это локальный прогон, эквивалентный всем job’ам workflow. Реальный GitHub Actions не запускался, потому что push в GitHub — зона пользователя; workflow `quality-gates.yml` к тому же триггерится на `push`/`pull_request` в `main`, а не на тег. После push ветки/PR владелец увидит CI-прогон.
 
 ---
 
