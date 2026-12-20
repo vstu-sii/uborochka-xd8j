@@ -1,0 +1,91 @@
+{
+  "workflow": "Quality Gates",
+  "workflow_path": ".github/workflows/quality-gates.yml",
+  "run_id": 50638754681,
+  "run_number": 1,
+  "run_url": "https://github.com/vstu-sii/uborochka-xd8j/actions/runs/50638754681",
+  "event": "pull_request",
+  "head_branch": "Quality5",
+  "head_sha": "8610d2cd69334bcbe3b40440dc45cf67cd273d10",
+  "status": "completed",
+  "conclusion": "success",
+  "created_at": "2026-12-20T14:40:13Z",
+  "updated_at": "2026-12-20T14:41:06Z",
+  "created_at_msk": "2026-12-20 17:40:13 +03:00",
+  "updated_at_msk": "2026-12-20 17:41:06 +03:00",
+  "pull_request": {
+    "number": 17,
+    "url": "https://github.com/vstu-sii/uborochka-xd8j/pull/17",
+    "base": "main",
+    "merge_commit": "8610d2cd69334bcbe3b40440dc45cf67cd273d10",
+    "summary": "Merge main into Quality5 and run Quality Gates on release tags"
+  },
+  "jobs": [
+    {
+      "id": 156253873570,
+      "name": "Fast Checks",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-20T14:40:19Z",
+      "completed_at": "2026-12-20T14:40:30Z",
+      "url": "https://github.com/vstu-sii/uborochka-xd8j/actions/runs/50638754681/job/156253873570"
+    },
+    {
+      "id": 156253972561,
+      "name": "Full Evals (30 cases)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-20T14:40:37Z",
+      "completed_at": "2026-12-20T14:40:51Z",
+      "url": "https://github.com/vstu-sii/uborochka-xd8j/actions/runs/50638754681/job/156253972561"
+    },
+    {
+      "id": 156253972457,
+      "name": "Critical Path Tests",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-20T14:40:36Z",
+      "completed_at": "2026-12-20T14:40:57Z",
+      "url": "https://github.com/vstu-sii/uborochka-xd8j/actions/runs/50638754681/job/156253972457"
+    },
+    {
+      "id": 156253972452,
+      "name": "Security Replay (offline)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-20T14:40:36Z",
+      "completed_at": "2026-12-20T14:40:47Z",
+      "url": "https://github.com/vstu-sii/uborochka-xd8j/actions/runs/50638754681/job/156253972452"
+    },
+    {
+      "id": 156254125418,
+      "name": "Quality Verdict",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-20T14:41:03Z",
+      "completed_at": "2026-12-20T14:41:06Z",
+      "url": "https://github.com/vstu-sii/uborochka-xd8j/actions/runs/50638754681/job/156254125418"
+    }
+  ],
+  "artifacts": [
+    "test-results",
+    "security-reports",
+    "eval-report"
+  ],
+  "other_green_workflows_on_same_sha": [
+    {
+      "workflow": "Evals CI",
+      "run_id": 50638754674,
+      "run_number": 2,
+      "conclusion": "success",
+      "url": "https://github.com/vstu-sii/uborochka-xd8j/actions/runs/50638754674"
+    },
+    {
+      "workflow": "CI",
+      "run_id": 50638754622,
+      "run_number": 20,
+      "conclusion": "success",
+      "url": "https://github.com/vstu-sii/uborochka-xd8j/actions/runs/50638754622"
+    }
+  ]
+}

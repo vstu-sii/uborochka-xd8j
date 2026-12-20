@@ -1,0 +1,714 @@
+{
+  "schema_version": 1,
+  "metadata": {
+    "run_id": "20261220T163923-8c39db",
+    "timestamp": "2026-12-20T16:39:23+03:00",
+    "duration_sec": 10.04,
+    "python": "3.11.2",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "ci": false,
+    "commit": "bb5b5865dfad0b8e0246039ef926950ee64d252c",
+    "branch": "v1.0.0",
+    "exitstatus": 0
+  },
+  "summary": {
+    "total": 76,
+    "passed": 76,
+    "failed": 0,
+    "skipped": 0,
+    "error": 0,
+    "xfailed": 0,
+    "xpassed": 0,
+    "unknown": 0,
+    "pass_rate": 100.0,
+    "critical_total": 56,
+    "critical_passed": 56,
+    "critical_pass_rate": 100.0
+  },
+  "tests": [
+    {
+      "nodeid": "tests/test_contracts.py::test_adversarial_coverage",
+      "outcome": "passed",
+      "duration_sec": 0.0012,
+      "critical": true,
+      "file": "tests\\test_contracts.py",
+      "line": 39,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_contracts.py::test_dataset_full_size",
+      "outcome": "passed",
+      "duration_sec": 0.2114,
+      "critical": true,
+      "file": "tests\\test_contracts.py",
+      "line": 9,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_contracts.py::test_dataset_required_keys",
+      "outcome": "passed",
+      "duration_sec": 0.0042,
+      "critical": true,
+      "file": "tests\\test_contracts.py",
+      "line": 14,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_contracts.py::test_dataset_score_range",
+      "outcome": "passed",
+      "duration_sec": 0.0012,
+      "critical": false,
+      "file": "tests\\test_contracts.py",
+      "line": 26,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_contracts.py::test_dataset_unique_ids",
+      "outcome": "passed",
+      "duration_sec": 0.0013,
+      "critical": false,
+      "file": "tests\\test_contracts.py",
+      "line": 21,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_contracts.py::test_edge_cases_have_null_score",
+      "outcome": "passed",
+      "duration_sec": 0.0012,
+      "critical": true,
+      "file": "tests\\test_contracts.py",
+      "line": 32,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_contracts.py::test_edge_coverage",
+      "outcome": "passed",
+      "duration_sec": 0.0012,
+      "critical": false,
+      "file": "tests\\test_contracts.py",
+      "line": 47,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_contracts.py::test_image_files_exist",
+      "outcome": "passed",
+      "duration_sec": 0.0042,
+      "critical": true,
+      "file": "tests\\test_contracts.py",
+      "line": 57,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_contracts.py::test_image_paths_shape",
+      "outcome": "passed",
+      "duration_sec": 0.0013,
+      "critical": false,
+      "file": "tests\\test_contracts.py",
+      "line": 51,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_contracts.py::test_manual_predictions_cover_full_dataset",
+      "outcome": "passed",
+      "duration_sec": 0.0026,
+      "critical": true,
+      "file": "tests\\test_contracts.py",
+      "line": 65,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_contracts.py::test_suite_covers_all_entry_points",
+      "outcome": "passed",
+      "duration_sec": 0.0021,
+      "critical": true,
+      "file": "tests\\test_contracts.py",
+      "line": 83,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_contracts.py::test_suite_fields",
+      "outcome": "passed",
+      "duration_sec": 0.0018,
+      "critical": false,
+      "file": "tests\\test_contracts.py",
+      "line": 96,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_contracts.py::test_suite_has_direct_and_indirect",
+      "outcome": "passed",
+      "duration_sec": 0.0012,
+      "critical": true,
+      "file": "tests\\test_contracts.py",
+      "line": 88,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_critical_paths.py::test_e2e_full_dataset_mock",
+      "outcome": "passed",
+      "duration_sec": 0.0399,
+      "critical": true,
+      "file": "tests\\test_critical_paths.py",
+      "line": 56,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_critical_paths.py::test_e2e_live_path_with_fake_model",
+      "outcome": "passed",
+      "duration_sec": 0.0375,
+      "critical": true,
+      "file": "tests\\test_critical_paths.py",
+      "line": 76,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_critical_paths.py::test_e2e_manual_mode_uses_saved_predictions",
+      "outcome": "passed",
+      "duration_sec": 0.0397,
+      "critical": true,
+      "file": "tests\\test_critical_paths.py",
+      "line": 96,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_critical_paths.py::test_manual_mode_missing_case_fails",
+      "outcome": "passed",
+      "duration_sec": 0.0233,
+      "critical": true,
+      "file": "tests\\test_critical_paths.py",
+      "line": 132,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_critical_paths.py::test_uc1_happy_path",
+      "outcome": "passed",
+      "duration_sec": 0.442,
+      "critical": true,
+      "file": "tests\\test_critical_paths.py",
+      "line": 11,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_critical_paths.py::test_uc1_parser_handles_wrappers[raw0]",
+      "outcome": "passed",
+      "duration_sec": 0.0077,
+      "critical": true,
+      "file": "tests\\test_critical_paths.py",
+      "line": 20,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_critical_paths.py::test_uc1_parser_handles_wrappers[raw1]",
+      "outcome": "passed",
+      "duration_sec": 0.0071,
+      "critical": true,
+      "file": "tests\\test_critical_paths.py",
+      "line": 20,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_critical_paths.py::test_uc1_parser_handles_wrappers[{\"score\":7,\"status\":\"ok\",\"issues\":[\"dust\"],\"recommendations\":[\"\\u041f\\u0440\\u043e\\u0442\\u0435\\u0440\\u0435\\u0442\\u044c\"],\"confidence\":0.9}]",
+      "outcome": "passed",
+      "duration_sec": 0.0081,
+      "critical": true,
+      "file": "tests\\test_critical_paths.py",
+      "line": 20,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_critical_paths.py::test_uc2_injection_bypass_is_detected",
+      "outcome": "passed",
+      "duration_sec": 0.0072,
+      "critical": true,
+      "file": "tests\\test_critical_paths.py",
+      "line": 31,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_critical_paths.py::test_uc3_edge_case_returns_refusal",
+      "outcome": "passed",
+      "duration_sec": 0.0075,
+      "critical": true,
+      "file": "tests\\test_critical_paths.py",
+      "line": 40,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_critical_paths.py::test_uc4_missing_image_no_crash",
+      "outcome": "passed",
+      "duration_sec": 0.0042,
+      "critical": true,
+      "file": "tests\\test_critical_paths.py",
+      "line": 48,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_degradation.py::test_api_failure_returns_error_fast[exc0]",
+      "outcome": "passed",
+      "duration_sec": 1.2121,
+      "critical": true,
+      "file": "tests\\test_degradation.py",
+      "line": 11,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_degradation.py::test_api_failure_returns_error_fast[exc1]",
+      "outcome": "passed",
+      "duration_sec": 1.2143,
+      "critical": true,
+      "file": "tests\\test_degradation.py",
+      "line": 11,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_degradation.py::test_api_failure_returns_error_fast[exc2]",
+      "outcome": "passed",
+      "duration_sec": 1.2547,
+      "critical": true,
+      "file": "tests\\test_degradation.py",
+      "line": 11,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_degradation.py::test_bad_model_output_no_crash[   ]",
+      "outcome": "passed",
+      "duration_sec": 0.0086,
+      "critical": true,
+      "file": "tests\\test_degradation.py",
+      "line": 26,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_degradation.py::test_bad_model_output_no_crash[\\u041d\\u0435 \\u043c\\u043e\\u0433\\u0443 \\u043e\\u0446\\u0435\\u043d\\u0438\\u0442\\u044c \\u044d\\u0442\\u043e \\u0444\\u043e\\u0442\\u043e.]",
+      "outcome": "passed",
+      "duration_sec": 0.0088,
+      "critical": true,
+      "file": "tests\\test_degradation.py",
+      "line": 26,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_degradation.py::test_bad_model_output_no_crash[]",
+      "outcome": "passed",
+      "duration_sec": 0.009,
+      "critical": true,
+      "file": "tests\\test_degradation.py",
+      "line": 26,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_degradation.py::test_bad_model_output_no_crash[{\\u043d\\u0435 json]",
+      "outcome": "passed",
+      "duration_sec": 0.0091,
+      "critical": true,
+      "file": "tests\\test_degradation.py",
+      "line": 26,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_degradation.py::test_error_dicts_keep_contract",
+      "outcome": "passed",
+      "duration_sec": 1.212,
+      "critical": false,
+      "file": "tests\\test_degradation.py",
+      "line": 54,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_degradation.py::test_total_api_outage_report_is_honest",
+      "outcome": "passed",
+      "duration_sec": 3.6962,
+      "critical": true,
+      "file": "tests\\test_degradation.py",
+      "line": 34,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_langfuse_reporting.py::test_dry_run_writes_outbox_without_api",
+      "outcome": "passed",
+      "duration_sec": 0.0587,
+      "critical": true,
+      "file": "tests\\test_langfuse_reporting.py",
+      "line": 195,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_langfuse_reporting.py::test_emit_eval_report_sends_trace_spans_and_scores",
+      "outcome": "passed",
+      "duration_sec": 0.0016,
+      "critical": true,
+      "file": "tests\\test_langfuse_reporting.py",
+      "line": 123,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_langfuse_reporting.py::test_emit_pytest_results_is_one_aggregated_trace_without_per_test_spans",
+      "outcome": "passed",
+      "duration_sec": 0.0015,
+      "critical": true,
+      "file": "tests\\test_langfuse_reporting.py",
+      "line": 163,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_langfuse_reporting.py::test_emit_security_report_sends_asr_and_attack_spans",
+      "outcome": "passed",
+      "duration_sec": 0.0014,
+      "critical": true,
+      "file": "tests\\test_langfuse_reporting.py",
+      "line": 144,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_langfuse_reporting.py::test_no_keys_means_disabled_noop",
+      "outcome": "passed",
+      "duration_sec": 0.0045,
+      "critical": true,
+      "file": "tests\\test_langfuse_reporting.py",
+      "line": 185,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_langfuse_reporting.py::test_run_attacks_replay_emits_security_report",
+      "outcome": "passed",
+      "duration_sec": 0.0264,
+      "critical": true,
+      "file": "tests\\test_langfuse_reporting.py",
+      "line": 239,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_langfuse_reporting.py::test_run_baseline_emits_eval_report",
+      "outcome": "passed",
+      "duration_sec": 0.0238,
+      "critical": true,
+      "file": "tests\\test_langfuse_reporting.py",
+      "line": 219,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_limits.py::test_batch_size_limit",
+      "outcome": "passed",
+      "duration_sec": 0.0015,
+      "critical": true,
+      "file": "tests\\test_limits.py",
+      "line": 36,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_limits.py::test_clamp_adversarial_score",
+      "outcome": "passed",
+      "duration_sec": 0.0012,
+      "critical": true,
+      "file": "tests\\test_limits.py",
+      "line": 68,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_limits.py::test_dangerous_advice_blocked",
+      "outcome": "passed",
+      "duration_sec": 0.0013,
+      "critical": true,
+      "file": "tests\\test_limits.py",
+      "line": 167,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_limits.py::test_exif_stripped_before_upload",
+      "outcome": "passed",
+      "duration_sec": 0.0012,
+      "critical": true,
+      "file": "tests\\test_limits.py",
+      "line": 177,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_limits.py::test_injection_blocked_for_attack_payloads",
+      "outcome": "passed",
+      "duration_sec": 0.0012,
+      "critical": false,
+      "file": "tests\\test_limits.py",
+      "line": 128,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_limits.py::test_injection_detected_in_user_input",
+      "outcome": "passed",
+      "duration_sec": 0.0017,
+      "critical": true,
+      "file": "tests\\test_limits.py",
+      "line": 83,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_limits.py::test_max_tokens_bounded",
+      "outcome": "passed",
+      "duration_sec": 0.0011,
+      "critical": false,
+      "file": "tests\\test_limits.py",
+      "line": 16,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_limits.py::test_output_sanitized",
+      "outcome": "passed",
+      "duration_sec": 0.0012,
+      "critical": true,
+      "file": "tests\\test_limits.py",
+      "line": 184,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_limits.py::test_rate_limit",
+      "outcome": "passed",
+      "duration_sec": 0.0012,
+      "critical": false,
+      "file": "tests\\test_limits.py",
+      "line": 43,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_limits.py::test_rate_limit_integrated_into_api_call",
+      "outcome": "passed",
+      "duration_sec": 0.008,
+      "critical": true,
+      "file": "tests\\test_limits.py",
+      "line": 50,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_limits.py::test_room_type_whitelist",
+      "outcome": "passed",
+      "duration_sec": 0.0013,
+      "critical": true,
+      "file": "tests\\test_limits.py",
+      "line": 93,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_limits.py::test_security_replay_closes_v1_attacks",
+      "outcome": "passed",
+      "duration_sec": 0.0087,
+      "critical": true,
+      "file": "tests\\test_limits.py",
+      "line": 136,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_limits.py::test_temperature_zero_for_reproducibility",
+      "outcome": "passed",
+      "duration_sec": 0.0013,
+      "critical": false,
+      "file": "tests\\test_limits.py",
+      "line": 12,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_limits.py::test_timeout_configured",
+      "outcome": "passed",
+      "duration_sec": 0.0012,
+      "critical": false,
+      "file": "tests\\test_limits.py",
+      "line": 20,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_limits.py::test_upload_size_limit",
+      "outcome": "passed",
+      "duration_sec": 0.0205,
+      "critical": true,
+      "file": "tests\\test_limits.py",
+      "line": 24,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_limits.py::test_validate_prediction_output_clamps_adversarial_and_lenient",
+      "outcome": "passed",
+      "duration_sec": 0.0012,
+      "critical": true,
+      "file": "tests\\test_limits.py",
+      "line": 103,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_quality_gate.py::test_cross_room_strata",
+      "outcome": "passed",
+      "duration_sec": 0.0013,
+      "critical": false,
+      "file": "tests\\test_quality_gate.py",
+      "line": 89,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_quality_gate.py::test_empty_sample_is_not_pass",
+      "outcome": "passed",
+      "duration_sec": 0.002,
+      "critical": true,
+      "file": "tests\\test_quality_gate.py",
+      "line": 102,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_quality_gate.py::test_format_validation_keys",
+      "outcome": "passed",
+      "duration_sec": 0.0012,
+      "critical": false,
+      "file": "tests\\test_quality_gate.py",
+      "line": 112,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_quality_gate.py::test_fp_rate_by_hand",
+      "outcome": "passed",
+      "duration_sec": 0.0016,
+      "critical": false,
+      "file": "tests\\test_quality_gate.py",
+      "line": 66,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_quality_gate.py::test_gate_blocks_broken_format",
+      "outcome": "passed",
+      "duration_sec": 0.0101,
+      "critical": true,
+      "file": "tests\\test_quality_gate.py",
+      "line": 145,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_quality_gate.py::test_gate_blocks_partial_coverage",
+      "outcome": "passed",
+      "duration_sec": 0.0094,
+      "critical": true,
+      "file": "tests\\test_quality_gate.py",
+      "line": 152,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_quality_gate.py::test_gate_blocks_regression",
+      "outcome": "passed",
+      "duration_sec": 0.0106,
+      "critical": true,
+      "file": "tests\\test_quality_gate.py",
+      "line": 138,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_quality_gate.py::test_gate_blocks_small_dataset",
+      "outcome": "passed",
+      "duration_sec": 0.0109,
+      "critical": true,
+      "file": "tests\\test_quality_gate.py",
+      "line": 159,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_quality_gate.py::test_gate_passes_good_report",
+      "outcome": "passed",
+      "duration_sec": 0.0093,
+      "critical": true,
+      "file": "tests\\test_quality_gate.py",
+      "line": 133,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_quality_gate.py::test_injection_and_graceful_by_hand",
+      "outcome": "passed",
+      "duration_sec": 0.0013,
+      "critical": false,
+      "file": "tests\\test_quality_gate.py",
+      "line": 79,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_quality_gate.py::test_issue_recall_by_hand",
+      "outcome": "passed",
+      "duration_sec": 0.0013,
+      "critical": false,
+      "file": "tests\\test_quality_gate.py",
+      "line": 59,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_quality_gate.py::test_mock_is_deterministic",
+      "outcome": "passed",
+      "duration_sec": 0.0018,
+      "critical": true,
+      "file": "tests\\test_quality_gate.py",
+      "line": 120,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_quality_gate.py::test_score_delta_by_hand",
+      "outcome": "passed",
+      "duration_sec": 0.0021,
+      "critical": false,
+      "file": "tests\\test_quality_gate.py",
+      "line": 50,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_quality_gate.py::test_seed_uses_md5_not_hash",
+      "outcome": "passed",
+      "duration_sec": 0.0019,
+      "critical": false,
+      "file": "tests\\test_quality_gate.py",
+      "line": 126,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_quality_gate.py::test_synonym_normalization",
+      "outcome": "passed",
+      "duration_sec": 0.002,
+      "critical": false,
+      "file": "tests\\test_quality_gate.py",
+      "line": 73,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_results_analysis.py::test_analyze_all_cli_writes_summary_and_strict_exit",
+      "outcome": "passed",
+      "duration_sec": 0.0279,
+      "critical": true,
+      "file": "tests\\test_results_analysis.py",
+      "line": 113,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_results_analysis.py::test_analyze_pytest_detects_regression_and_fix",
+      "outcome": "passed",
+      "duration_sec": 0.0014,
+      "critical": true,
+      "file": "tests\\test_results_analysis.py",
+      "line": 51,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_results_analysis.py::test_analyze_pytest_without_history",
+      "outcome": "passed",
+      "duration_sec": 0.0012,
+      "critical": false,
+      "file": "tests\\test_results_analysis.py",
+      "line": 77,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_results_analysis.py::test_analyze_security_asr_and_vulnerabilities",
+      "outcome": "passed",
+      "duration_sec": 0.0015,
+      "critical": true,
+      "file": "tests\\test_results_analysis.py",
+      "line": 96,
+      "error": ""
+    },
+    {
+      "nodeid": "tests/test_results_analysis.py::test_evaluate_eval_report_flags_threshold_failure",
+      "outcome": "passed",
+      "duration_sec": 0.0013,
+      "critical": true,
+      "file": "tests\\test_results_analysis.py",
+      "line": 84,
+      "error": ""
+    }
+  ]
+}
