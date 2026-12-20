@@ -3,9 +3,9 @@
 **Роль:** QUALITY & SAFETY (Хозяин спринта)  
 **Дата проверки:** 2026-12-20  
 **Проверяемая версия:** релизный тег `v1.0.0` → `bb5b5865dfad0b8e0246039ef926950ee64d252c`  
-**HEAD ветки `Quality55555`:** базируется на `7cd06ed` (merge PR #17 в `main`); эта ветка содержит этот коммит и финальное обновление доказательств CI. После тега `v1.0.0` — артефакты прогона, отчётность, материалы для демо, merge `origin/main` и файлы скелета; код и тесты Лабы 5 не менялись  
+**HEAD ветки `Quality5555555555`:** от `main` `0aa66ff` (docs-only merge PR #19); `main` и `Quality55555` указывают на `0aa66ff`; после тега `v1.0.0` — артефакты прогона, отчётность, материалы для демо, merge `origin/main` и файлы скелета; код и тесты Лабы 5 не менялись  
 **Финальный тег:** `v1.0.1` (annotated, объект `1177bc72e5af649ee4a188d4c10098843bf16a32`) → `7cd06ed288cbc19b82ddfe0dde5b90661468bc54`  
-**Статус:** самопроверка пройдена, расхождений в цифрах не найдено; реальный `Quality Gates` на теге `v1.0.1` — run `50640112285`, success (5/5 job'ов); PR #17 смержен
+**Статус:** самопроверка пройдена, расхождений в цифрах не найдено; реальный `Quality Gates` на теге `v1.0.1` — run `50640112285`, success (5/5 job'ов); PR #17 и docs-only PR #19 смержены; CI на `main` `0aa66ff` зелёный (run `50640649157`)
 
 ---
 
@@ -94,7 +94,10 @@
 | На коммите `7cd06ed` в `main`: `Quality Gates` (run `50640079554`), `Evals CI` (`50640079548`), `CI` (`50640079557`) — success | GitHub API | все `completed` / `success` | ✅ |
 | Реальный GitHub Actions `Quality Gates` на PR #17: 5/5 job'ов success (run `50638754681` на `8610d2c`, run `50639152183` на `053e210`) | `quality_gates_run.json`, GitHub API runs/jobs | оба `pull_request`, conclusion `success`; все job'ы success | ✅ |
 | Тег `v1.0.1` — annotated, указывает на `7cd06ed288cbc19b82ddfe0dde5b90661468bc54` | объект тега `1177bc72e5af649ee4a188d4c10098843bf16a32`; `git ls-remote` deref = `7cd06ed…` | ✅ |
-| Ветка `Quality55555` на GitHub | `refs/heads/Quality55555` | указывает на `7cd06ed` (совпадает с `main` после merge) | ✅ |
+| Ветка `Quality55555` на GitHub | `refs/heads/Quality55555` | указывает на `0aa66ff` (совпадает с `main` после merge PR #19) | ✅ |
+| Docs-only PR #19 (`Quality55555 → main`) смержен: merge-коммит `0aa66ff` | GitHub API `pulls/19` | `state=closed`, `merged=true`, `merge_commit_sha=0aa66ff...` | ✅ |
+| На коммите `0aa66ff` в `main`: `Quality Gates` (run `50640649157`), `Evals CI` (`50640649199`), `CI` (`50640649202`) — success | GitHub API | все `completed` / `success`; `Quality Gates` — 5/5 job'ов | ✅ |
+| Ветка `Quality5555555555` (новая PR-ветка) | локально | создана от `main` `0aa66ff`, содержит docs-коммит с финальной фиксацией статуса; не запушена | ✅ |
 | Тег `v1.0.0` — annotated, указывает на `bb5b5865dfad0b8e0246039ef926950ee64d252c` | объект тега `925b9167ff766b4cf354f7184d18013da9891641`; `git rev-list -n 1 v1.0.0` = `bb5b586…` | ✅ |
 | Код и тесты Лабы 5 не менялись после тега | `git diff --name-only v1.0.0..HEAD` — `docs/**`, `tests/**/results/**` и файлы скелета из `origin/main` (merge `8610d2c`: `.github/`, `src/`, `frontend/`, `Dockerfile` и т.п.) | ✅ |
 | Рабочее дерево чистое до начала самопроверки | `git status --porcelain` пуст | ✅ |
@@ -140,7 +143,7 @@
 - [x] Открыт PR #17 `Quality5 → main`; реальный `Quality Gates` на PR-коммитах `8610d2c` (run `50638754681`) и `053e210` (run `50639152183`) — 5/5 job'ов success.
 - [x] PR #17 смержен в `main` (merge-коммит `7cd06ed`, 20.12.2026 17:52:47 МСК).
 - [x] Создан и запушен финальный annotated-тег `v1.0.1` на `7cd06ed`; `Quality Gates` на теге — run `50640112285`, 5/5 job'ов success.
-- [x] Ветка `Quality55555` запушена (указывает на `7cd06ed`).
+- [x] Ветка `Quality55555` запушена; docs-only PR #19 смержен в `main` (`0aa66ff`), CI на `0aa66ff` зелёный.
 - [ ] Снять реальные скриншоты по чек-листу `trust-facts.md` §3.2 (терминал, пороги, CI, по возможности Langfuse UI).
 - [ ] При желании — повторить live v3 перед демо и/или переотправить v3-trace в Langfuse, когда доступ восстановится.
 
