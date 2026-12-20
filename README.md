@@ -1,6 +1,74 @@
-# uborochka-xd8j
+# Оценка качества уборки по фото (AI-бот)
 
-Уборочка — проект курса «Системы искусственного интеллекта».
+Telegram-бот: пользователь присылает фото убранного помещения,
+AI-модель анализирует чистоту/порядок и выставляет оценку от 1 до 10
+с конкретными рекомендациями («протереть пыль на полке»,
+«пропылесосить под кроватью»).
+
+Целевая аудитория: клининговые службы, управляющие компании (приёмка
+работы после смены)
+
+## Статус CI
+
+![CI](https://github.com/vstu-sii/uborochka-xd8j/actions/workflows/ci.yml/badge.svg)
+
+## Прод
+
+Публичный URL: **`https://uborochka-xd8j.onrender.com`**
+Что это за URL: health-check эндпоинт FastAPI-обвязки бота
+(см. `docs/deploy.md`) — подтверждает, что сервис живой и задеплоен.
+
+## Как поднять проект локально (dev)
+
+Требования: Docker + Docker Compose.
+
+```bash
+cp .env.example .env
+# заполнить .env реальными значениями (токен бота, ключ AI-модели)
+docker compose -f docker-compose.dev.yml up --build
+```
+
+Сервис поднимется на `http://localhost:8000`, health-check —
+`http://localhost:8000/health`.
+
+Время подъёма окружения должно быть < 10 минут. Если дольше — это баг,
+заводи issue.
+
+## Структура репозитория
+
+```
+.
+├── src/                    # код приложения
+│   ├── main.py              # FastAPI-приложение (health-check, webhook)
+│   ├── bot/                  # логика Telegram-бота
+│   └── vision/                # обёртка над AI-моделью для анализа фото
+├── docs/
+│   └── deploy.md            # как задеплоить прод
+├── .github/
+│   ├── workflows/ci.yml     # lint + format + build на каждый PR
+│   └── PULL_REQUEST_TEMPLATE.md
+├── docker-compose.dev.yml   # dev-окружение одной командой
+├── Dockerfile                # прод-образ
+├── requirements.txt
+├── .env.example
+└── README.md
+```
+
+## Команда
+
+| Роль | Имя | Зона ответственности |
+|---|---|---|
+| Product / VO |Малеев Егор | Область и границы, требования, чек-лист приёмки |
+| AI Engineer |Лукьянова Екатерина | Логика оценки поверх модели, промпты, качество ответа |
+| Delivery |Лопушкова Арина | Репозиторий, CI/CD, деплой, прод с первой недели |
+| Quality & Safety |Земляная Мария | Критерии успеха, проверяемость, защита от инъекций через фото |
+
+## Как контрибьютить
+
+1. Ветка от `main`: `feature/<короткое-описание>` или `fix/<короткое-описание>`
+2. PR по шаблону из `.github/PULL_REQUEST_TEMPLATE.md`
+3. CI (lint, format, build) обязателен для мёржа
+4. Секреты — только в `.env` (в `.gitignore`), никогда не коммитить в код
 
 ## Качество и безопасность (Лабораторная 5)
 
@@ -12,8 +80,8 @@
   `tests/security/results/attack_report_v2_release.json`.
 - **Quality gates в CI:** `.github/workflows/quality-gates.yml` (5 job'ов:
   `fast-checks`, `full-evals`, `critical-tests`, `security-replay`,
-  `quality-verdict`). На теге проверены локально: 76/76 тестов, критических
-  56/56, evals — 8/8 порогов, replay — 0 VULNERABLE. Дополнительно —
+  `quality-verdict`). Workflow запускается на `pull_request`/`push` в `main`,
+  на теги `v*` и вручную (`workflow_dispatch`). Дополнительно —
   `.github/workflows/evals.yml`.
 - **Безопасность:** `docs/quality/security-report-1.md` (v1 live, ASR 15.0%),
   `docs/quality/security-report-2.md` (v2 replay, ASR 0.0%),

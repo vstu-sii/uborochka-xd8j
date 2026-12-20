@@ -1,6 +1,14 @@
+# Секреты — никогда не коммитим
+.env
+.env.*
+!.env.example
+.env.local
+.env.*.local
+lf.env
+*.pem
+*.key
 
 # Python
-
 __pycache__/
 *.py[cod]
 *$py.class
@@ -21,37 +29,28 @@ wheels/
 *.egg-info/
 .installed.cfg
 *.egg
-
-
 .venv/
 venv/
 ENV/
 env/
 
-.env
-.env.local
-.env.*.local
-lf.env
-*.pem
-*.key
-
-.idea/
+# IDE / OS
 .vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
 *.swp
 *.swo
 *~
 
-.DS_Store
-Thumbs.db
-desktop.ini
-
-
+# Логи и временные файлы
 *.log
 *.tmp
 .cache/
+tmp/
 .pytest_cache/
 .mypy_cache/
-
-
+.ruff_cache/
 pip-log.txt
 pip-delete-this-directory.txt
