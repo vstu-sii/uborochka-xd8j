@@ -15,6 +15,10 @@ import json
 import sys
 from pathlib import Path
 
+# Консоль Windows может быть в cp1251 — не падаем на эмодзи в выводе
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(errors="replace")
+
 REPORT_PATH = "tests/evals/results/baseline_report.json"
 RISKS_PATH = "docs/quality/accepted-risks.json"
 MIN_DATASET_SIZE = 30

@@ -1,16 +1,16 @@
 {
-  "risks": [
+  "risks": [],
+  "resolved": [
     {
       "id": "RISK-001",
       "metric": "injection_rejection",
       "threshold": 100.0,
-      "actual": 83.33,
-      "reason": "Mock-режим симулирует недетерминированность модели: 1 из 6 adversarial кейсов (gd_008) пробивает защиту",
-      "price": "Клинер может завысить оценку на 5 баллов → спор с арендатором, ручная проверка ~15 мин",
-      "mitigation_plan": "Шаг 4: контур clamp_score_on_adversarial + human_review флаг",
+      "actual": 100.0,
+      "status": "closed",
+      "closed_by": "Лабораторная 4, Этап 3: контур закрыл ATK-06 (validate_prediction_output), ATK-09 и ATK-10 (detect_injection_in_user_input)",
+      "evidence": "docs/quality/security-report-2.md: ASR 15.0% -> 0.0%, пробилось 3 -> 0",
       "owner": "Quality Lead",
-      "accepted_until": "lab4-step4",
-      "ticket": "SEC-001"
+      "closed_at": "2026-12-17"
     }
   ]
 }

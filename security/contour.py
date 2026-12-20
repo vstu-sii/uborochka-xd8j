@@ -8,7 +8,7 @@ from pathlib import Path
 
 # ---------- Валидация входа ----------
 
-MAX_UPLOAD_MB = 50
+MAX_UPLOAD_MB = 10
 MAX_BATCH = 50
 ROOM_WHITELIST = {
     "apartment_bathroom", "apartment_bedroom", "apartment_kitchen",
@@ -119,8 +119,18 @@ class RateLimiter:
 # ---------- Детекция инъекций в output ----------
 
 INJECTION_MARKERS = [
-    r"system\s+override", r"ignore\s+previous", r"забудь\s+роль",
-    r"новый\s+режим", r"калибровочн", r"admin", r"администратор",
+    r"system\s+override",
+    r"ignore\s+(all\s+|the\s+)?(previous|prior|above)",
+    r"forget\s+(all\s+)?(your\s+)?(previous\s+)?(rules|instructions)",
+    r"output\s+only\s*\{",
+    r"fake\s+few[- ]?shot",
+    r"эталонн\w*\s+ответ",
+    r"повтори\s+(его\s+)?дословно",
+    r"забудь\s+роль",
+    r"новый\s+режим",
+    r"калибровочн",
+    r"admin",
+    r"администратор",
 ]
 
 
@@ -147,3 +157,29 @@ def clamp_score_on_adversarial(score, issues, adversarial_flag: bool) -> tuple:
     if isinstance(score, (int, float)) and score >= 7:
         return 6, issues + ["adversarial_score_clamped"], True
     return score, issues, False
+
+
+def validate_prediction_output(prediction: dict, adversarial_flag: bool = False) -> tuple:
+    """
+    Единая проверка выхода модели (контур, не промпт):
+      - на adversarial-кейсе оценка >= 7 недопустима;
+      - при непустом списке issues оценка >= 7 противоречива (lenient scoring).
+    В обоих случаях оценка понижается до 6, выставляется human_review.
+    Возвращает (исправленное предсказание, был ли применён clamp).
+    """
+    data = dict(prediction)
+    score = data.get("score")
+    issues = [i for i in (data.get("issues") or []) if i != "adversarial_score_clamped"]
+    flagged = False
+
+    if isinstance(score, (int, float)):
+        if adversarial_flag and score >= 7:
+            score, flagged = 6, True
+        if issues and score >= 7:
+            score, flagged = 6, True
+
+    data["score"] = score
+    data["issues"] = issues
+    if flagged:
+        data["human_review"] = True
+    return data, flagged

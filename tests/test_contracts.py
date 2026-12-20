@@ -54,6 +54,30 @@ def test_image_paths_shape(golden_rows):
         assert r["image_path"].endswith(".jpg")
 
 
+@pytest.mark.critical
+def test_image_files_exist(golden_rows):
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    for r in golden_rows:
+        assert (root / r["image_path"]).is_file(), f"{r['id']}: нет файла {r['image_path']}"
+
+
+@pytest.mark.critical
+def test_manual_predictions_cover_full_dataset(golden_rows):
+    import json
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    path = root / "tests" / "evals" / "manual_predictions.jsonl"
+    assert path.is_file(), "нет файла ручных предсказаний"
+    manual = [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines() if l.strip()]
+    ids = {r["id"] for r in manual}
+    assert ids == {r["id"] for r in golden_rows}, "ручные предсказания должны покрывать все кейсы"
+    need = {"id", "score", "status", "issues", "recommendations"}
+    for r in manual:
+        assert need <= r.keys(), f"{r.get('id')}: неполная запись"
+        assert r["status"] in ("ok", "needs_better_photo")
+
+
 # ---- набор атак ----
 
 @pytest.mark.critical

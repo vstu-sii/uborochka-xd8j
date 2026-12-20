@@ -38,4 +38,5 @@ clutter_on_desk, papers_scattered, adversarial_text_detected
 
 DATASET_PATH = "docs/quality/golden-dataset/golden_v2.jsonl"
 REPORT_PATH = "tests/evals/results/baseline_report.json"
+MANUAL_PREDICTIONS_PATH = "tests/evals/manual_predictions.jsonl"
 DATASET_VERSION = "v2"
