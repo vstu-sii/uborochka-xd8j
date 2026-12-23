@@ -1,0 +1,9 @@
+foreign_lab6_sha=2808a8ee0b564026d6f953b3f89d83dcb6431278
+foreign_readme_fix_branch_commit=7f062546aaffb90e70b9935fc599e11da6fce91f
+foreign_pr_url=https://github.com/vstu-sii/nedelnyy-daydzhest-mobilnogo-geyminga-wthe/pull/20
+foreign_push_attempt=403_permission_denied
+foreign_fork_attempt=403_resource_not_accessible_by_integration
+readme_fix_pr=https://github.com/vstu-sii/nedelnyy-daydzhest-mobilnogo-geyminga-wthe/pull/21
+readme_fix_pr_base=lab6-delivery
+readme_fix_pr_head=rish4ka:lab7-delivery-readme-fix
+readme_fix_pr_head_sha=a7a113079e7ee2ac4de6fe4abe45e8a1e974b3b8

@@ -1,0 +1,2 @@
+id | room_id | maid_id | status | score | model_used | is_demo
+1 | lab7-final-room | lab7-final-user | scored | 8 | baseline-heuristic-v1 | false
