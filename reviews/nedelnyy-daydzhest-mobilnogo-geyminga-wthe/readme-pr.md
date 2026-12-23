@@ -20,6 +20,20 @@ integration`.
 
 Настоящая ссылка на PR не создана и намеренно не выдумана.
 
+После создания fork фактическая повторная проверка 2026-12-23 дала:
+
+- fork доступен и учётная запись fork owner имеет permission `ADMIN`;
+- HTTPS push ветки в fork получил `403: Permission denied`;
+- `gh auth setup-git` не изменил результат;
+- GitHub API создания ветки получил
+  `403: Resource not accessible by integration`;
+- SSH-авторизация GitHub получила `Permission denied (publickey)`;
+- ветка `lab7-delivery-readme-fix` в fork отсутствует;
+- PR в исходный репозиторий не создан.
+
+Из-за отсутствия write authorization ветку нельзя опубликовать только этими
+credentials. README patch остаётся локальным commit в отдельном clone.
+
 ## Что сделать вручную
 
 1. Создать fork репозитория в аккаунте пользователя.
