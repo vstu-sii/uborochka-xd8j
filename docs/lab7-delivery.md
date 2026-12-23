@@ -57,12 +57,17 @@ proxy для локального UI, dev `.env.dev.example` отсутству�
 
 ## README PR
 
-Branch в отдельном clone: `lab7-delivery-readme-fix`.
-Commit: `7f06254`, изменён только `README.md`.
-Прямой push получил `403`, fork через GitHub API получил `403` по правам
-аккаунта. Настоящая ссылка PR отсутствует и не выдумана.
+Пользователь вручную создал и открыл README PR:
+[Недельный дайджест мобильного гейминга #21](https://github.com/vstu-sii/nedelnyy-daydzhest-mobilnogo-geyminga-wthe/pull/21).
 
-Ручная инструкция: [`readme-pr.md`](../reviews/nedelnyy-daydzhest-mobilnogo-geyminga-wthe/readme-pr.md).
+- Base: `lab6-delivery`
+- Head: `rish4ka:lab7-delivery-readme-fix`
+- State: open
+- Changed files: только `README.md`
+- Merge: не выполнялся
+
+Подробности подготовки и ручного способа:
+[`readme-pr.md`](../reviews/nedelnyy-daydzhest-mobilnogo-geyminga-wthe/readme-pr.md).
 
 ## Свой production
 
@@ -93,6 +98,8 @@ Production SHA совпадает с существующим тегом
   в отведённом Docker network timeout.
 - Полный app/DB UI smoke после clean deploy не подтверждён из-за
   инфраструктурного Docker network timeout.
+- Извлечённое из tag `final` дерево прошло `docker compose config --quiet`
+  отдельно от production.
 
 Это ограничение окружения сохранено отдельно от ошибок кода. Production и БД не
 изменялись.
@@ -107,10 +114,10 @@ Production SHA совпадает с существующим тегом
 - README содержит localhost endpoints, Docker Compose и миграции.
 - Выпускной source archive находится в `dist/uborochka-final-source.tar.gz`;
   SHA-256 фиксируется вместе с evidence.
-
-Возможный final tag будет точным названием `final`. До публикации в отчёте
-будет указан candidate SHA и факт совпадения/mismatch с production.
-Релизный тег не публикуется без этого отчёта.
+- Аннотированный tag `final` опубликован и указывает на
+  `85c7d5575295fa08ce605662c2a8b84a8aaf22a1`.
+- Production `/health` остаётся на
+  `9a18d638749d7bcd7a621bdf20ab373fa677738b`; tag и production не совпадают.
 
 ## Карта артефактов
 
@@ -130,5 +137,5 @@ README.md
 |---|---|
 | Чужой проект развёрнут по README с протоколом затыков | Выполнено с ограничением: isolated attempt, production not reached |
 | Infra-review с значимостью, примером и исправлением | Выполнено |
-| PR с README fix подготовлен; push/fork blocked permissions | Выполнено с ограничением; ссылка PR отсутствует |
-| Финальный release/tag и archive собственного проекта | В процессе: production проверен, candidate tag/archive и publish требуют фиксации SHA |
+| PR с README fix отправлен рецензируемой команде | Выполнено: [PR #21](https://github.com/vstu-sii/nedelnyy-daydzhest-mobilnogo-geyminga-wthe/pull/21), base `lab6-delivery`, head `rish4ka:lab7-delivery-readme-fix`, один README |
+| Финальный release/tag и archive собственного проекта | Выполнено с ограничением: tag `final` опубликован на `85c7d5575295fa08ce605662c2a8b84a8aaf22a1`, production остаётся на другом Lab6 SHA |

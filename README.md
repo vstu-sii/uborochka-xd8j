@@ -200,6 +200,9 @@ inspection flow, поэтому сохраняет guards,
 ветка `lab6-delivery`, SHA `2808a8ee0b564026d6f953b3f89d83dcb6431278`.
 Рецензия и доказательства находятся в
 [reviews/nedelnyy-daydzhest-mobilnogo-geyminga-wthe/](reviews/nedelnyy-daydzhest-mobilnogo-geyminga-wthe/).
+README fix отправлен пользователем вручную:
+[PR #21 рецензируемого репозитория](https://github.com/vstu-sii/nedelnyy-daydzhest-mobilnogo-geyminga-wthe/pull/21),
+изменён только README.md.
 
 Для воспроизводимого запуска без production секретов используйте
 `.env.example`, фиксированный PostgreSQL digest и hash-lock

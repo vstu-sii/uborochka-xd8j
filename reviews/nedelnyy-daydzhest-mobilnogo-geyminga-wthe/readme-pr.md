@@ -2,7 +2,15 @@
 
 Подготовлена документационная ветка `lab7-delivery-readme-fix` в отдельном
 клоне рецензируемого репозитория. Base: `lab6-delivery`.
-Commit ветки: `7f06254` и diff содержит только `README.md`.
+Локальный commit ветки: `7f06254`; diff содержит только `README.md`.
+Вручную созданный fork branch содержит README-файл и открыт PR:
+
+- [Исходный PR #21](https://github.com/vstu-sii/nedelnyy-daydzhest-mobilnogo-geyminga-wthe/pull/21)
+- Base: `lab6-delivery`
+- Head: `rish4ka:lab7-delivery-readme-fix`
+- State: open
+- Изменённый файл в PR: `README.md` only
+- Merge: не выполнялся
 
 Изменения покрывают:
 
@@ -18,40 +26,27 @@ Commit ветки: `7f06254` и diff содержит только `README.md`.
 Fork через `gh repo fork` также получил `403: Resource not accessible by
 integration`.
 
-Настоящая ссылка на PR не создана и намеренно не выдумана.
+Статус правок после ручного создания подтверждён через GitHub API:
+PR head commit `a7a113079e7ee2ac4de6fe4abe45e8a1e974b3b8`, base SHA совпадает
+с проверенным `2808a8ee0b564026d6f953b3f89d83dcb6431278`, а PR files содержит
+только `README.md`.
 
-После создания fork фактическая повторная проверка 2026-12-23 дала:
+Предыдущие ошибки `403` относились к попыткам автоматического push/fork до
+того, как пользователь создал и загрузил ветку вручную. Они не означают, что
+текущий PR изменяет application code или production.
 
-- fork доступен и учётная запись fork owner имеет permission `ADMIN`;
-- HTTPS push ветки в fork получил `403: Permission denied`;
-- `gh auth setup-git` не изменил результат;
-- GitHub API создания ветки получил
-  `403: Resource not accessible by integration`;
-- SSH-авторизация GitHub получила `Permission denied (publickey)`;
-- ветка `lab7-delivery-readme-fix` в fork отсутствует;
-- PR в исходный репозиторий не создан.
+## Подготовленный вариант названия и описания
 
-Из-за отсутствия write authorization ветку нельзя опубликовать только этими
-credentials. README patch остаётся локальным commit в отдельном clone.
+Title:
+`Lab7: Fix deployment instructions after Delivery review`
 
-## Что сделать вручную
+Описание должно ссылаться на результаты проверки и содержать конкретные
+изменения README, не требуя review production или application code:
 
-1. Создать fork репозитория в аккаунте пользователя.
-2. В локальном clone добавить fork remote:
-
-```bash
-cd /tmp/nedelnyy-daydzhest-review
-git remote add fork <HTTPS_OR_SSH_FORK_URL>
-git push fork lab7-delivery-readme-fix
+```markdown
+Исправления README по результатам Delivery-рецензирования ветки lab6-delivery.
+Зафиксированы Compose build troubleshooting, обязательная миграция
+004_model_usage.sql, полный набор dev-переменных, health/generate команды и
+ограничение Nginx proxy на production endpoint.
+Изменён только README.md; application code и production не изменялись.
 ```
-
-3. Открыть PR:
-
-- base: `lab6-delivery`;
-- head: `<fork-owner>:lab7-delivery-readme-fix`;
-- title: `Lab7: Fix deployment instructions after Delivery review`;
-- описание: кратко указать проверенный SHA
-  `2808a8ee0b564026d6f953b3f89d83dcb6431278`, реальную проблему с 004 migration,
-  Nginx production proxy, `.env.dev`, unpinned dependencies и exact output.
-
-После создания заменить этот раздел настоящей ссылкой PR.
