@@ -15,13 +15,12 @@ AI-модель анализирует чистоту/порядок и выст
 ## Прод
 
 Публичный URL Render: **[uborochka-xd8j.onrender.com](https://uborochka-xd8j.onrender.com)**.
-Read-only проверки 2026-12-10 подтвердили UI, `/health` и `/live`; health
+Read-only проверки 2026-12-23 подтвердили UI, `/health` и `/live`; health
 сообщает SHA `9a18d638749d7bcd7a621bdf20ab373fa677738b`, совпадающий с
 аннотированным тегом [`lab6-delivery-release`](docs/evidence/lab6/production-release.md).
-По сообщению пользователя, Render deployment стал `Live` 10.12.2026 в 17:49:59
-UTC, а Auto-Deploy выключен. Production logs, переданные пользователем,
-показывают отказ GigaChat и успешный Pillow fallback с `degraded=true`;
-подробности, provenance и ограничения приведены в
+Render deployment остаётся `Live`; production `/live` доступен. Production
+logs могут показывать GigaChat fallback с `degraded=true`; подробности,
+provenance и ограничения приведены в
 [production evidence](docs/evidence/lab6/production-release.md). GigaChat
 primary сейчас не работает; его credentials не исправлялись.
 
@@ -33,6 +32,25 @@ primary сейчас не работает; его credentials не исправ
 cp .env.example .env
 # локально секреты не нужны для baseline-эвристики; GigaChat включается отдельно
 docker compose up --build
+```
+
+Для чистой машины без кеша используйте отдельный project/volume и проверяйте
+Compose перед запуском:
+
+```bash
+docker compose -p uborochka-local -f compose.yml config --quiet
+docker compose -p uborochka-local -f compose.yml up -d --build
+docker compose -p uborochka-local -f compose.yml ps
+curl --fail --max-time 10 http://localhost:8000/health
+curl --fail --max-time 10 http://localhost:8000/live
+```
+
+Если Docker daemon падает BuildKit шагом
+`failed to prepare ... parent snapshot`, можно временно использовать legacy
+builder на локальной машине:
+
+```bash
+DOCKER_BUILDKIT=0 docker compose -p uborochka-local -f compose.yml up -d --build
 ```
 
 Для разработки и запуска тестов используется Python 3.14.2 и dev-lock:
@@ -171,3 +189,19 @@ inspection flow, поэтому сохраняет guards,
 проверялись.
 Результаты проверки и текущий статус production:
 [evidence Lab 6](docs/evidence/lab6/delivery-check.md).
+
+## Lab 7: рецензирование Delivery
+
+Итоги рецензирования чужого проекта и проверка собственного релиза:
+[docs/lab7-delivery.md](docs/lab7-delivery.md).
+
+Проверенный внешний проект:
+[Недельный дайджест мобильного гейминга](https://github.com/vstu-sii/nedelnyy-daydzhest-mobilnogo-geyminga-wthe),
+ветка `lab6-delivery`, SHA `2808a8ee0b564026d6f953b3f89d83dcb6431278`.
+Рецензия и доказательства находятся в
+[reviews/nedelnyy-daydzhest-mobilnogo-geyminga-wthe/](reviews/nedelnyy-daydzhest-mobilnogo-geyminga-wthe/).
+
+Для воспроизводимого запуска без production секретов используйте
+`.env.example`, фиксированный PostgreSQL digest и hash-lock
+`requirements.txt`. README-команды запуска и проверки образуют единую точку
+старта; production URL не подменяет изолированный локальный Compose.

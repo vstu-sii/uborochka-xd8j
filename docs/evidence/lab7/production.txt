@@ -1,0 +1,19 @@
+/
+status 200
+content-type text/html; charset=utf-8
+bytes 4222
+/health
+status 200
+content-type application/json
+bytes 72
+{"status":"healthy","commit":"9a18d638749d7bcd7a621bdf20ab373fa677738b"}
+/live
+status 200
+content-type application/json
+bytes 18
+{"status":"alive"}
+/openapi.json
+status 200
+content-type application/json
+bytes 2525
+{"openapi":"3.1.0","info":{"title":"Cleaning Quality Bot","version":"0.1.0"},"paths":{"/":{"get":{"summary":"Root","operationId":"root__get","responses":{"200":{"description":"Successful Response","content":{"application/json":{"schema":{}}}}}}},"/health":{"get":{"summary":"Health","operationId":"health_health_get","responses":{"200":{"description":"Successful Response","content":{"application/json":{"schema":{"additionalProperties":true,"type":"object","title":"Response Health Health Get"}}}}}}},"/live":{"get":{"summary":"Live","operationId":"live_live_get","responses":{"200":{"description":"Successful Response","content":{"application/json":{"schema":{"additionalProperties":true,"type":"object","title":"Response Live Live Get"}}}}}}},"/inspection":{"post":{"summary":"Inspect Photo","operationId":"inspect_photo_inspection_post","requestBody":{"content":{"multipart/form-data":{"schema":{"$ref":"#/components/schemas/Body_inspect_photo_inspection_post"}}},"required":true},"responses":{"200":{"description":"Successful Response","content":{"application/json":{"schema":{"additionalProperties":true,"type":"object","title":"Response Inspect Photo Inspection Post"}}}},"422":{"description":"Validation Error","content":{"application/json":{"schema":{"$ref":"#/components/schemas/HTTPValidationError"}}}}}}},"/webhook/telegram":{"post":{"summary":"Telegram Webhook","operationId":"telegram_webhook_webhook_telegram_post","responses":{"200":{"description":"Successful Response","content":{"application/json":{"schema":{"additionalProperties":{"type":"string"},"type":"object","title":"Response Telegram Webhook Webhook Telegram Post"}}}}}}}},"components":{"schemas":{"Body_inspect_photo_inspection_post":{"properties":{"photo":{"type":"string","format":"binary","title":"Photo"},"room_id":{"type":"string","maxLength":100,"minLength":1,"title":"Room Id"},"maid_id":{"type":"string","maxLength":100,"minLength":1,"title":"Maid Id"}},"type":"object","required":["photo","room_id","maid_id"],"title":"Body_inspect_photo_inspection_post"},"HTTPValidationError":{"properties":{"detail":{"items":{"$ref":"#/components/schemas/ValidationError"},"type":"array","title":"Detail"}},"type":"object","title":"HTTPValidationError"},"ValidationError":{"properties":{"loc":{"items":{"anyOf":[{"type":"string"},{"type":"integer"}]},"type":"array","title":"Location"},"msg":{"type":"string","title":"Message"},"type":{"type":"string","title":"Error Type"}},"type":"object","required":["loc","msg","type"],"title":"ValidationError"}}}}

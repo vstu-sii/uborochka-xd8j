@@ -1,0 +1,8 @@
+start_epoch=1798028013
+config_rc=0
+up_rc=1
+elapsed_seconds=4
+build_no_cache_rc=1
+legacy_build_rc=0
+compose_up_legacy_rc=1
+elapsed_total_seconds=232

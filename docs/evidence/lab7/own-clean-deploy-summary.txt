@@ -1,0 +1,6 @@
+own_start_epoch=1798028828
+own_config_rc=0
+own_up_rc=1
+own_elapsed_seconds=16
+own_up_legacy_rc=1
+own_elapsed_total_seconds=229
