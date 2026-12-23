@@ -217,3 +217,6 @@ mkdir -p dist
 git archive --format=tar HEAD | gzip -n > dist/uborochka-final-source.tar.gz
 sha256sum dist/uborochka-final-source.tar.gz
 ```
+
+Фактический isolated full-check с tag `final` и Pillow baseline сохранён в
+[docs/evidence/lab7/final-tag-fullcheck.md](docs/evidence/lab7/final-tag-fullcheck.md).

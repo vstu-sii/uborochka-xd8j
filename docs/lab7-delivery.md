@@ -100,6 +100,25 @@ Production SHA совпадает с существующим тегом
   инфраструктурного Docker network timeout.
 - Извлечённое из tag `final` дерево прошло `docker compose config --quiet`
   отдельно от production.
+- Полный isolated final-tag photo flow зафиксирован в
+  [`final-tag-fullcheck.md`](evidence/lab7/final-tag-fullcheck.md).
+- Полный isolated check с тега `final` выполнен 2026-12-23:
+  PostgreSQL был healthy, все migrations `0001_init.sql`,
+  `0002_prototype_inspections.sql`, `0003_usage_limits.sql` применены
+  непосредственно к изолированной БД.
+- API final image запущен отдельно на host network после диагностического
+  compose migration timeout; startup completed.
+- `/health` — HTTP 200 `{"status":"healthy","commit":null}`;
+  `/live` — HTTP 200 `{"status":"alive"}`.
+- Синтетическое фото `room-needs-attention.png` отправлено один раз в
+  `/inspection` с бесплатным Pillow baseline:
+  HTTP 200, `status=scored`, `score=8`,
+  `model_used=baseline-heuristic-v1`, `provider=baseline`,
+  `degraded=false`, `tokens_used=0`.
+- В изолированной PostgreSQL сохранена строка assessment:
+  `room_id=lab7-final-room`, `maid_id=lab7-final-user`,
+  `status=scored`, `score=8`, `model_used=baseline-heuristic-v1`,
+  `is_demo=false`.
 
 Это ограничение окружения сохранено отдельно от ошибок кода. Production и БД не
 изменялись.
@@ -118,6 +137,11 @@ Production SHA совпадает с существующим тегом
   `85c7d5575295fa08ce605662c2a8b84a8aaf22a1`.
 - Production `/health` остаётся на
   `9a18d638749d7bcd7a621bdf20ab373fa677738b`; tag и production не совпадают.
+- Официальное Lab7 задания требует финальный релизный tag, живой production,
+  и проверенную инструкцию поднятия через год. В предоставленном тексте DoD
+  нет явного обязательства, что SHA production должен совпадать с tag `final`.
+  Поэтому mismatch фиксируется как фактическая ограниченная расхождение версий,
+  но не классифицируется как нарушение документа explicit requirement.
 
 ## Карта артефактов
 
@@ -139,3 +163,4 @@ README.md
 | Infra-review с значимостью, примером и исправлением | Выполнено |
 | PR с README fix отправлен рецензируемой команде | Выполнено: [PR #21](https://github.com/vstu-sii/nedelnyy-daydzhest-mobilnogo-geyminga-wthe/pull/21), base `lab6-delivery`, head `rish4ka:lab7-delivery-readme-fix`, один README |
 | Финальный release/tag и archive собственного проекта | Выполнено с ограничением: tag `final` опубликован на `85c7d5575295fa08ce605662c2a8b84a8aaf22a1`, production остаётся на другом Lab6 SHA |
+| PostgreSQL, миграции, API и baseline-photo проверены на final tag | Выполнено с ограничением сети Compose: migrations и app/DB/photo flow фактически проверены через изолированный container DB и host-network app |
