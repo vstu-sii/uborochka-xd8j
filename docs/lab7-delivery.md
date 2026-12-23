@@ -105,6 +105,8 @@ Production SHA совпадает с существующим тегом
 - Compose миграции применяются в app/migrate service.
 - `.env.example` содержит только имена placeholder значений.
 - README содержит localhost endpoints, Docker Compose и миграции.
+- Выпускной source archive находится в `dist/uborochka-final-source.tar.gz`;
+  SHA-256 фиксируется вместе с evidence.
 
 Возможный final tag будет точным названием `final`. До публикации в отчёте
 будет указан candidate SHA и факт совпадения/mismatch с production.

@@ -205,3 +205,12 @@ inspection flow, поэтому сохраняет guards,
 `.env.example`, фиксированный PostgreSQL digest и hash-lock
 `requirements.txt`. README-команды запуска и проверки образуют единую точку
 старта; production URL не подменяет изолированный локальный Compose.
+
+Выпускной source archive собирается из Git tree без `.env`, `.venv`,
+пользовательских данных и временных review-клонов:
+
+```bash
+mkdir -p dist
+git archive --format=tar HEAD | gzip -n > dist/uborochka-final-source.tar.gz
+sha256sum dist/uborochka-final-source.tar.gz
+```
